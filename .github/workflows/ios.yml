@@ -1,0 +1,67 @@
+name: iOS
+
+# Builds the app and runs unit tests on every PR touching app code.
+#
+# Requirements / assumptions (adjust if CI fails on the runner):
+#   * The app targets iOS 26, which needs the Xcode 26 toolchain. That ships on
+#     the `macos-26` runner image. If that label is unavailable to this repo,
+#     switch `runs-on` to the newest available macOS image and add a
+#     `maxim-lobanov/setup-xcode` step pinning Xcode 26.
+#   * Builds require a *shared* scheme — committed at
+#     Lovelog.xcodeproj/xcshareddata/xcschemes/Lovelog.xcscheme.
+#   * UI tests (LovelogUITests) are skipped here (slow/flaky on simulators);
+#     run them on a nightly/manual workflow instead.
+
+on:
+  pull_request:
+    paths:
+      - "Lovelog/**"
+      - "Lovelog.xcodeproj/**"
+      - "LovelogTests/**"
+      - "LovelogUITests/**"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build & unit test
+    runs-on: macos-26
+    env:
+      DESTINATION: "platform=iOS Simulator,name=iPhone 16"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios || true
+
+      - name: Resolve Swift packages
+        run: xcodebuild -resolvePackageDependencies -project Lovelog.xcodeproj -scheme Lovelog
+
+      - name: Build & test (unit only)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Lovelog.xcodeproj \
+            -scheme Lovelog \
+            -destination "$DESTINATION" \
+            -skip-testing:LovelogUITests \
+            -resultBundlePath TestResults.xcresult \
+            clean test
+
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-results
+          path: TestResults.xcresult
+          if-no-files-found: ignore

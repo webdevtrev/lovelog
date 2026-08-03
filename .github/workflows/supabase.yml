@@ -1,0 +1,60 @@
+name: Supabase
+
+# Validates that migrations apply cleanly on a fresh database and runs the
+# pgTAP RLS/constraint suite (LL-016). No-ops until a Supabase project exists
+# in the repo (supabase/config.toml).
+
+on:
+  pull_request:
+    paths:
+      - "supabase/**"
+      - ".github/workflows/supabase.yml"
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+      - ".github/workflows/supabase.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrations:
+    name: migrations + pgTAP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect Supabase project
+        id: detect
+        run: |
+          if [ -f supabase/config.toml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No supabase/config.toml yet — nothing to validate. Skipping."
+          fi
+
+      - name: Install Supabase CLI
+        if: steps.detect.outputs.present == 'true'
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start local stack (applies migrations on a fresh DB)
+        if: steps.detect.outputs.present == 'true'
+        run: supabase start
+
+      - name: Lint database schema
+        if: steps.detect.outputs.present == 'true'
+        run: supabase db lint --level warning
+
+      - name: Run pgTAP tests (if any exist)
+        if: steps.detect.outputs.present == 'true'
+        run: |
+          if ls supabase/tests/*.sql >/dev/null 2>&1; then
+            supabase test db
+          else
+            echo "No pgTAP tests under supabase/tests/ yet — skipping (added in LL-016)."
+          fi

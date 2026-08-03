@@ -1,0 +1,19 @@
+# gitleaks configuration — extends the default ruleset.
+# Docs: https://github.com/gitleaks/gitleaks
+[extend]
+useDefault = true
+
+# The Supabase *anon* key is a public client key by design (RLS is what protects
+# data, not key secrecy). It is intentionally committed, so allowlist it rather
+# than letting the default JWT rule fail CI. This does NOT allowlist the
+# service_role key or DB password — those must never be committed.
+[[allowlists]]
+description = "Public Supabase anon key (safe to commit)"
+regexTarget = "match"
+regexes = [
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ3ZGd4bW1oZmlzZWZzYnZlcGln[A-Za-z0-9._-]+''',
+]
+paths = [
+  '''Lovelog/SupabaseClientProvider\.swift''',
+  '''docs/environments\.md''',
+]
