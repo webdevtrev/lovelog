@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Log — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAF0;
+    --card:#FBFAFC;
+    --ink:#211D2A;
+    --ink-soft:#5A5564;
+    --hairline:#DBD6E2;
+    --rose:#B15366;
+    --rose-tint:#F3E1E3;
+    --teal:#2E6B66;
+    --teal-tint:#E1EBE8;
+    --plum:#6B4A6E;
+    --gold:#B4842D;
+    --gold-tint:#F4E9D3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter',sans-serif; padding:48px 24px 96px; line-height:1.5;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+  h1.title{font-family:'Fraunces',serif; font-weight:600; font-size:40px; letter-spacing:-0.5px; margin:0 0 4px;}
+  .kicker{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 28px;}
+  .intro{font-size:16px; color:var(--ink-soft); max-width:620px; margin:0 0 56px;}
+  section{margin-bottom:64px;}
+  h2.section{font-family:'Fraunces',serif; font-weight:500; font-size:22px; margin:0 0 6px; display:flex; align-items:baseline; gap:10px;}
+  h2.section .num{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--rose); font-weight:500;}
+  .section-note{font-size:14px; color:var(--ink-soft); margin:0 0 24px; max-width:600px;}
+
+  /* color swatches */
+  .swatch-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px;}
+  .swatch{border-radius:16px; overflow:hidden; border:1px solid var(--hairline);}
+  .swatch .fill{height:72px;}
+  .swatch .label{background:var(--card); padding:10px 14px;}
+  .swatch .name{font-size:13px; font-weight:600; margin:0;}
+  .swatch .hex{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); margin:2px 0 0;}
+  .swatch .use{font-size:12px; color:var(--ink-soft); margin:6px 0 0;}
+
+  /* type specimen */
+  .specimen{background:var(--card); border:1px solid var(--hairline); border-radius:20px; padding:28px 32px; margin-bottom:14px;}
+  .specimen .sample{font-family:'Fraunces',serif;}
+  .specimen .meta{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--rose); text-transform:uppercase; letter-spacing:0.06em; margin:0 0 8px;}
+  .specimen.body .sample{font-family:'Inter',sans-serif;}
+  .specimen.mono .sample{font-family:'IBM Plex Mono',monospace;}
+
+  /* spacing scale */
+  .space-row{display:flex; align-items:center; gap:16px; margin-bottom:10px;}
+  .space-bar{background:var(--rose); border-radius:3px; height:10px;}
+  .space-row .l{font-family:'IBM Plex Mono',monospace; font-size:12px; width:56px; color:var(--ink-soft);}
+
+  /* signature */
+  .signature{display:flex; gap:32px; align-items:center; flex-wrap:wrap; background:var(--card); border:1px solid var(--hairline); border-radius:20px; padding:28px 32px;}
+  .ring{width:76px; height:76px; border-radius:50%; padding:4px;
+    background:conic-gradient(var(--rose) 0deg 176deg, var(--plum) 176deg 184deg, var(--teal) 184deg 360deg);}
+  .ring .inner{width:100%; height:100%; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:20px;}
+  .ring-solo{width:76px; height:76px; border-radius:50%; padding:4px; background:var(--gold);}
+  .sig-caption{font-size:13px; color:var(--ink-soft); max-width:220px;}
+  .sig-caption b{color:var(--ink); font-weight:600;}
+
+  /* buttons */
+  .btn-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+  .btn{font-family:'Inter',sans-serif; font-weight:600; font-size:15px; border-radius:14px; padding:13px 22px; border:none; cursor:default;}
+  .btn-primary{background:var(--rose); color:#fff;}
+  .btn-secondary{background:transparent; color:var(--ink); border:1.5px solid var(--hairline);}
+  .btn-text{background:none; color:var(--rose); font-weight:600; padding:13px 4px;}
+
+  /* idea cards */
+  .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .idea-card{background:var(--card); border:1px solid var(--hairline); border-radius:20px; padding:18px 20px; position:relative; overflow:hidden;}
+  .idea-card::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--creator-color);}
+  .idea-card .title{font-family:'Fraunces',serif; font-weight:500; font-size:17px; margin:6px 0 4px;}
+  .idea-card .meta{font-size:13px; color:var(--ink-soft); margin:0 0 12px;}
+  .badge{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.03em; padding:4px 10px; border-radius:100px;}
+  .badge-idea{background:var(--teal-tint); color:var(--teal);}
+  .badge-review{background:var(--gold-tint); color:var(--gold);}
+  .badge-done{background:var(--rose-tint); color:var(--rose);}
+
+  /* stars */
+  .stars{display:flex; gap:4px; margin:10px 0 0;}
+  .star{width:16px; height:16px;}
+
+  /* tab bar — liquid glass */
+  .tabbar-stage{
+    position:relative; border-radius:26px; overflow:hidden; height:220px;
+    background:
+      radial-gradient(circle at 25% 20%, rgba(255,255,255,0.25), transparent 45%),
+      linear-gradient(135deg, var(--rose) 0%, var(--plum) 50%, var(--teal) 100%);
+    display:flex; align-items:flex-end; justify-content:center; padding-bottom:22px;
+  }
+  .tabbar{
+    position:relative; display:flex; gap:4px; padding:6px;
+    max-width:360px; border-radius:999px;
+    background:rgba(255,255,255,0.28);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.55);
+    box-shadow:
+      0 12px 28px rgba(20,16,28,0.28),
+      inset 0 1px 0 rgba(255,255,255,0.65),
+      inset 0 -1px 0 rgba(0,0,0,0.08);
+  }
+  .tab{
+    flex:1; text-align:center; font-size:11px; color:rgba(255,255,255,0.9);
+    padding:9px 14px; border-radius:999px; position:relative; transition:background 0.2s;
+  }
+  .tab .icon{width:18px; height:18px; margin:0 auto 3px; border-radius:50%; background:rgba(255,255,255,0.55);}
+  .tab.active{
+    background:rgba(255,255,255,0.92); color:var(--rose); font-weight:600;
+    box-shadow:0 2px 6px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .tab.active .icon{background:var(--rose);}
+  .tab .badge-dot{position:absolute; top:2px; right:16px; width:8px; height:8px; border-radius:50%; background:var(--gold); border:1.5px solid rgba(255,255,255,0.9);}
+
+  /* empty state */
+  .empty{background:var(--card); border:1px dashed var(--hairline); border-radius:20px; padding:40px 32px; text-align:center;}
+  .empty h3{font-family:'Fraunces',serif; font-weight:500; font-size:19px; margin:0 0 6px;}
+  .empty p{font-size:14px; color:var(--ink-soft); margin:0 0 18px;}
+
+  footer{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); text-align:center; margin-top:32px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Love Log — v1</p>
+  <h1 class="title">Design system</h1>
+  <p class="intro">Two colors becoming one, not one color plus a guest. Every paired surface carries a quiet trace of both partners; every solo surface stands on its own. The system is built for iOS, follows Apple's Human Interface Guidelines for structure and touch targets, and adds one custom voice — a warm display serif — reserved for the moments that are actually about the relationship.</p>
+
+  <section>
+    <h2 class="section"><span class="num">01</span> Color</h2>
+    <p class="section-note">Paper and ink form a quiet dusk-grey base — not the cream/clay palette every relationship app defaults to. Rose and harbor are the two default partner colors (each user can pick their own from a broader set in-app); plum is the color they make together and appears only on shared surfaces.</p>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="fill" style="background:var(--paper)"></div><div class="label"><p class="name">Paper</p><p class="hex">#EDEAF0</p><p class="use">Page background — dusk, not cream</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--card)"></div><div class="label"><p class="name">Card</p><p class="hex">#FBFAFC</p><p class="use">Raised surfaces, sheets</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--ink)"></div><div class="label"><p class="name">Ink</p><p class="hex">#211D2A</p><p class="use">Primary text</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--rose)"></div><div class="label"><p class="name">Clay rose</p><p class="hex">#B15366</p><p class="use">Default partner A, primary actions</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--teal)"></div><div class="label"><p class="name">Harbor teal</p><p class="hex">#2E6B66</p><p class="use">Default partner B, completed state</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--plum)"></div><div class="label"><p class="name">Dusk plum</p><p class="hex">#6B4A6E</p><p class="use">Shared / couple-only accent</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--gold)"></div><div class="label"><p class="name">Warm gold</p><p class="hex">#B4842D</p><p class="use">Needs review, gentle nudges</p></div></div>
+      <div class="swatch"><div class="fill" style="background:var(--hairline)"></div><div class="label"><p class="name">Hairline</p><p class="hex">#DBD6E2</p><p class="use">Borders, dividers</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">02</span> Typography</h2>
+    <p class="section-note">Inter carries the interface — lists, buttons, descriptions — with the same clean humanist proportions as the iOS system font. Fraunces only appears where the app is speaking about the relationship itself: names, anniversaries, timeline dividers, empty-state headlines. Plex Mono handles anything numeric or timestamped.</p>
+    <div class="specimen"><p class="meta">Fraunces 600 · 34px · Display</p><p class="sample" style="font-size:34px; font-weight:600; margin:0;">Three years together</p></div>
+    <div class="specimen"><p class="meta">Fraunces 500 · 22px · Section voice</p><p class="sample" style="font-size:22px; font-weight:500; margin:0;">Our first spring</p></div>
+    <div class="specimen body"><p class="meta">Inter 400 · 17px · Body</p><p class="sample" style="font-size:17px; margin:0;">Picnic at the botanical garden, then the 6pm showing at the second-run theater.</p></div>
+    <div class="specimen body"><p class="meta">Inter 600 · 15px · UI label</p><p class="sample" style="font-size:15px; font-weight:600; margin:0;">Mark as completed</p></div>
+    <div class="specimen mono"><p class="meta">IBM Plex Mono 500 · 12px · Data</p><p class="sample" style="font-size:12px; margin:0;">completed · jul 12 2026 · 4.5 avg</p></div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">03</span> Spacing</h2>
+    <p class="section-note">An 8pt grid, matching iOS layout conventions.</p>
+    <div class="space-row"><span class="l">4</span><div class="space-bar" style="width:4px"></div></div>
+    <div class="space-row"><span class="l">8</span><div class="space-bar" style="width:8px"></div></div>
+    <div class="space-row"><span class="l">12</span><div class="space-bar" style="width:12px"></div></div>
+    <div class="space-row"><span class="l">16</span><div class="space-bar" style="width:16px"></div></div>
+    <div class="space-row"><span class="l">24</span><div class="space-bar" style="width:24px"></div></div>
+    <div class="space-row"><span class="l">32</span><div class="space-bar" style="width:32px"></div></div>
+    <div class="space-row"><span class="l">48</span><div class="space-bar" style="width:48px"></div></div>
+    <p class="section-note" style="margin-top:18px;">Corner radius: 20px on cards and sheets, 14px on buttons and inputs, full round on avatars and badges — soft enough to read as a squircle without a custom mask.</p>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">04</span> The signature: the seam</h2>
+    <p class="section-note">The one recurring, memorable device. A couple's avatar ring blends both partners' colors into a soft seam rather than a hard split — neither partner's color dominates. Idea cards don't use this blend; their top edge stays a solid single color, since an idea always has one author even inside a shared plan. Solo users get a single-color ring in their own chosen color; nothing borrows a partner's color that doesn't exist yet.</p>
+    <div class="signature">
+      <div class="ring"><div class="inner">JM</div></div>
+      <div class="sig-caption"><b>Paired.</b> Rose seams into plum, plum seams into teal — the blend is the mark of a couple, used only after pairing is accepted.</div>
+      <div class="ring-solo"><div class="inner" style="width:100%;height:100%;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:20px;">R</div></div>
+      <div class="sig-caption"><b>Solo.</b> One color, one ring — solo is a complete look, not a placeholder for pairing.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">05</span> Buttons</h2>
+    <div class="btn-row">
+      <button class="btn btn-primary">Save idea</button>
+      <button class="btn btn-secondary">Not now</button>
+      <button class="btn btn-text">Share to community</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">06</span> Idea cards</h2>
+    <p class="section-note">Every idea belongs to a couple — there's no solo variant to distinguish, so the card doesn't carry a "solo" badge or a different border treatment. The top edge is a solid 3px bar in whichever partner's color created the idea — not a blend, since the idea itself belongs to one author even when both partners can act on it. Status reads through the badge text, never through card color alone.</p>
+    <div class="card-grid">
+      <div class="idea-card" style="--creator-color:var(--rose);">
+        <span class="badge badge-idea">planned</span>
+        <p class="title">Rooftop dinner, downtown</p>
+        <p class="meta">Sat, Aug 2 · added by Jordan</p>
+      </div>
+      <div class="idea-card" style="--creator-color:var(--teal);">
+        <span class="badge badge-review">needs review</span>
+        <p class="title">Hike to the overlook</p>
+        <p class="meta">Completed jul 12 · your review pending</p>
+        <div class="stars">
+          <svg class="star" viewBox="0 0 20 20" fill="var(--gold)"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"/></svg>
+          <svg class="star" viewBox="0 0 20 20" fill="var(--hairline)"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"/></svg>
+          <svg class="star" viewBox="0 0 20 20" fill="var(--hairline)"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"/></svg>
+        </div>
+      </div>
+      <div class="idea-card" style="--creator-color:var(--rose);">
+        <span class="badge badge-idea">planned</span>
+        <p class="title">Try the new ramen place</p>
+        <p class="meta">No date set · added by Jordan</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">07</span> Tab bar</h2>
+    <p class="section-note">Native Liquid Glass (iOS 26): a floating pill that blurs and refracts whatever scrolls beneath it, rather than a flat bar docked to the screen edge. The active tab gets its own frosted-white capsule inside the bar. The "needs review" badge stays a quiet dot on the glass, never a red alarm number — no push notifications, no guilt.</p>
+    <div class="tabbar-stage">
+      <div class="tabbar">
+        <div class="tab active"><div class="icon"></div>Plan</div>
+        <div class="tab"><div class="icon"></div>Review<div class="badge-dot"></div></div>
+        <div class="tab"><div class="icon"></div>Discover</div>
+        <div class="tab"><div class="icon"></div>Us</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section"><span class="num">08</span> Empty state</h2>
+    <div class="empty">
+      <h3>Nothing planned yet</h3>
+      <p>Save the first idea you'd like to try together — or on your own.</p>
+      <button class="btn btn-primary">Add an idea</button>
+    </div>
+  </section>
+
+  <footer>Love Log · SwiftUI · Supabase · Fraunces / Inter / IBM Plex Mono</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+// Config.example.xcconfig — committed template (LL-001 / LL-013)
+//
+// Copy this to an environment-specific, GITIGNORED file and fill in real values:
+//   cp Config.example.xcconfig Config.dev.xcconfig
+//   cp Config.example.xcconfig Config.prod.xcconfig
+//
+// Config*.xcconfig is gitignored (except this example). Wiring these into
+// Info.plist + SupabaseClientProvider is done in LL-013.
+
+// Base API URL for the Supabase project, WITHOUT the https:// scheme.
+// (Xcode xcconfig treats `//` as a comment, so store the host only and
+//  prepend the scheme in code / Info.plist.)
+SUPABASE_URL_HOST = your-project-ref.supabase.co
+
+// Public anon / publishable client key for the project.
+SUPABASE_ANON_KEY = your-anon-key-here

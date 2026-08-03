@@ -1,0 +1,33 @@
+# === macOS ===
+.DS_Store
+
+# === Xcode ===
+## User settings & per-user schemes
+xcuserdata/
+*.xcuserstate
+## Build products
+build/
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# === Swift Package Manager ===
+.swiftpm/
+.build/
+
+# === Secrets / environment config (see docs/environments.md) ===
+## Real xcconfig with Supabase URL + keys — commit Config.example.xcconfig only
+Config*.xcconfig
+!Config.example.xcconfig
+
+# === Supabase CLI ===
+## `supabase init` already writes supabase/.gitignore for .branches/.temp/.env*;
+## these are here as a backstop in case that file is edited.
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+supabase/.env.local
+supabase/.env.*.local
