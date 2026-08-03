@@ -6,24 +6,11 @@
 //
 
 
-// MARK: - RootView decides what to show
+// MARK: - RootView decides what view to show
 import SwiftUI
 
 struct RootView: View {
-    @EnvironmentObject private var session: SupabaseAuthStore
 
     var body: some View {
-        
-            switch session.auth {
-            case .unknown:
-                SplashCheckingView()               // optional loading screen
-            case .onboardingNeeded:
-                OnboardingView()
-            case .signedOut:
-                AuthGateView(onSignIn: test) // your login/pair screen
-            case .signedIn:
-                ContentView()
-            }
-        
     }
 }
