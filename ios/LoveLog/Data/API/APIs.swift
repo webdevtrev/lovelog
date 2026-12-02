@@ -1,0 +1,297 @@
+import Foundation
+import Supabase
+
+// One function per RPC or query. Stores call these; views never touch Supabase. Every function
+// returns typed models and throws only `AppError`. The rule each RPC enforces lives in
+// supabase/migrations (see docs/data-model.md), never here.
+
+// MARK: - Profiles and lookups
+
+struct ProfileAPI: Sendable {
+    let client: SupabaseClient
+
+    func palette() async throws -> [PaletteColor] {
+        try await client.perform { try await client.from("palette_colors").select().order("sort_order").execute().value }
+    }
+
+    func categories() async throws -> [IdeaCategory] {
+        try await client.perform { try await client.from("categories").select().order("sort_order").execute().value }
+    }
+
+    /// The signed-in person's own profile, or nil before the name step has created it.
+    func myProfile(authUserId: UUID) async throws -> Profile? {
+        try await client.perform {
+            let rows: [Profile] = try await client.from("profiles").select()
+                .eq("auth_user_id", value: authUserId.uuidString).limit(1).execute().value
+            return rows.first
+        }
+    }
+
+    func profiles(ids: [UUID]) async throws -> [Profile] {
+        try await client.perform {
+            try await client.from("profiles").select().in("id", values: ids.map(\.uuidString)).execute().value
+        }
+    }
+
+    /// Onboarding step 1: creates the profile with a default color (the color step sets the real one).
+    func createProfile(authUserId: UUID, name: String) async throws -> Profile {
+        struct Insert: Encodable, Sendable { var authUserId: UUID; var name: String; var color = "rose"; var onboardingStep = "name" }
+        return try await client.perform {
+            try await client.from("profiles").insert(Insert(authUserId: authUserId, name: name))
+                .select().single().execute().value
+        }
+    }
+
+    func updateProfile(id: UUID, name: String? = nil, handle: String? = nil, onboardingStep: OnboardingStep? = nil) async throws -> Profile {
+        struct Update: Encodable, Sendable { var name: String?; var handle: String?; var onboardingStep: OnboardingStep? }
+        return try await client.perform {
+            try await client.from("profiles").update(Update(name: name, handle: handle, onboardingStep: onboardingStep))
+                .eq("id", value: id.uuidString).select().single().execute().value
+        }
+    }
+
+    func setMyColor(_ key: String) async throws {
+        try await client.perform { _ = try await client.rpc("set_my_color", params: ["p_color": key]).execute() }
+    }
+
+    func handleAvailable(_ handle: String) async throws -> Bool {
+        try await client.perform { try await client.rpc("handle_available", params: ["p_handle": handle]).execute().value }
+    }
+}
+
+// MARK: - Pairing
+
+struct PairingAPI: Sendable {
+    let client: SupabaseClient
+
+    func searchProfiles(_ query: String) async throws -> [ProfileHit] {
+        try await client.perform { try await client.rpc("search_profiles", params: ["p_query": query]).execute().value }
+    }
+
+    /// Couples I'm part of in any state, including pending requests and the archive.
+    func myCouples() async throws -> [Couple] {
+        try await client.perform { try await client.from("couples").select().order("created_at", ascending: false).execute().value }
+    }
+
+    @discardableResult
+    func sendRequest(to profileId: UUID, claims placeholderId: UUID? = nil) async throws -> UUID {
+        var built: RPCArgs = ["p_to": .uuid(profileId)]
+        if let placeholderId { built["p_claims_placeholder"] = .uuid(placeholderId) }
+        let args = built
+        return try await client.perform { try await client.rpc("send_pair_request", params: args).execute().value }
+    }
+
+    func cancelRequest(_ coupleId: UUID) async throws {
+        try await client.perform { _ = try await client.rpc("cancel_pair_request", params: ["p_couple": coupleId.uuidString.lowercased()]).execute() }
+    }
+
+    /// Returns the id of the couple that is now active (or the declined request).
+    @discardableResult
+    func respond(to coupleId: UUID, accept: Bool, keepMyColor: Bool = false) async throws -> UUID {
+        let args: RPCArgs = ["p_couple": .uuid(coupleId), "p_accept": .bool(accept), "p_keep_my_color": .bool(keepMyColor)]
+        return try await client.perform { try await client.rpc("respond_pair_request", params: args).execute().value }
+    }
+
+    @discardableResult
+    func addOfflinePartner(name: String) async throws -> UUID {
+        try await client.perform { try await client.rpc("add_offline_partner", params: ["p_name": name]).execute().value }
+    }
+
+    func swapColors() async throws {
+        try await client.perform { _ = try await client.rpc("swap_colors").execute() }
+    }
+
+    func endCouple() async throws {
+        try await client.perform { _ = try await client.rpc("end_couple").execute() }
+    }
+
+    func updateDates(coupleId: UUID, datingSince: Date?, engagedOn: Date?, marriedOn: Date?) async throws {
+        struct Dates: Encodable, Sendable { var datingSince: Date?; var engagedOn: Date?; var marriedOn: Date? }
+        try await client.perform {
+            _ = try await client.from("couples").update(Dates(datingSince: datingSince, engagedOn: engagedOn, marriedOn: marriedOn))
+                .eq("id", value: coupleId.uuidString).execute()
+        }
+    }
+}
+
+// MARK: - Ideas
+
+struct IdeasAPI: Sendable {
+    let client: SupabaseClient
+
+    /// Everything I can read: solo, couple (including the archive) and published ideas.
+    func list() async throws -> [Idea] {
+        try await client.perform { try await client.from("ideas").select().order("created_at", ascending: false).execute().value }
+    }
+
+    func idea(id: UUID) async throws -> Idea {
+        try await client.perform { try await client.from("ideas").select().eq("id", value: id.uuidString).single().execute().value }
+    }
+
+    func create(_ idea: NewIdea) async throws -> Idea {
+        try await client.perform { try await client.from("ideas").insert(idea).select().single().execute().value }
+    }
+
+    func update(id: UUID, _ changes: IdeaUpdate) async throws -> Idea {
+        try await client.perform {
+            try await client.from("ideas").update(changes).eq("id", value: id.uuidString).select().single().execute().value
+        }
+    }
+
+    func delete(id: UUID) async throws {
+        try await client.perform { _ = try await client.from("ideas").delete().eq("id", value: id.uuidString).execute() }
+    }
+
+    /// "We did this". `completedAt` defaults to now on the server.
+    func complete(id: UUID, at date: Date? = nil) async throws {
+        var built: RPCArgs = ["p_idea": .uuid(id)]
+        if let date { built["p_completed_at"] = .date(date) }
+        let args = built
+        try await client.perform { _ = try await client.rpc("complete_idea", params: args).execute() }
+    }
+
+    func shareWithPartner(id: UUID) async throws {
+        try await client.perform { _ = try await client.rpc("share_idea_with_partner", params: ["p_idea": id.uuidString.lowercased()]).execute() }
+    }
+}
+
+// MARK: - Reviews and photos
+
+struct ReviewsAPI: Sendable {
+    let client: SupabaseClient
+
+    func pending() async throws -> [PendingReview] {
+        try await client.perform { try await client.from("pending_reviews").select().execute().value }
+    }
+
+    /// Reviews I'm allowed to read; a partner's appears only after I've saved mine.
+    func reviews(ideaIds: [UUID]) async throws -> [Review] {
+        try await client.perform {
+            try await client.from("reviews").select().in("idea_id", values: ideaIds.map(\.uuidString)).execute().value
+        }
+    }
+
+    func create(_ review: NewReview) async throws -> Review {
+        try await client.perform { try await client.from("reviews").insert(review).select().single().execute().value }
+    }
+
+    func update(id: UUID, rating: Int, body: String?) async throws -> Review {
+        struct Update: Encodable, Sendable { var rating: Int; var body: String? }
+        return try await client.perform {
+            try await client.from("reviews").update(Update(rating: rating, body: body))
+                .eq("id", value: id.uuidString).select().single().execute().value
+        }
+    }
+
+    func delete(id: UUID) async throws {
+        try await client.perform { _ = try await client.from("reviews").delete().eq("id", value: id.uuidString).execute() }
+    }
+
+    func photos(reviewIds: [UUID]) async throws -> [ReviewPhoto] {
+        try await client.perform {
+            try await client.from("review_photos").select().in("review_id", values: reviewIds.map(\.uuidString))
+                .order("position").execute().value
+        }
+    }
+
+    func addPhoto(_ photo: NewReviewPhoto) async throws -> ReviewPhoto {
+        try await client.perform { try await client.from("review_photos").insert(photo).select().single().execute().value }
+    }
+
+    func removePhoto(id: UUID) async throws {
+        try await client.perform { _ = try await client.from("review_photos").delete().eq("id", value: id.uuidString).execute() }
+    }
+
+    /// Lets my partner include this photo when they publish the memory.
+    func setShareable(photoId: UUID, _ shareable: Bool) async throws {
+        try await client.perform {
+            _ = try await client.from("review_photos").update(["shareable": shareable]).eq("id", value: photoId.uuidString).execute()
+        }
+    }
+}
+
+// MARK: - Community
+
+struct CommunityAPI: Sendable {
+    let client: SupabaseClient
+
+    func publish(ideaId: UUID, photoIds: [UUID]) async throws {
+        let args: RPCArgs = ["p_idea": .uuid(ideaId), "p_photo_ids": .uuids(photoIds)]
+        try await client.perform { _ = try await client.rpc("publish_idea", params: args).execute() }
+    }
+
+    func unpublish(ideaId: UUID) async throws {
+        try await client.perform { _ = try await client.rpc("unpublish_idea", params: ["p_idea": ideaId.uuidString.lowercased()]).execute() }
+    }
+
+    func discover(near: GeoPoint? = nil, radiusMeters: Double? = nil, limit: Int = 30, offset: Int = 0) async throws -> [DiscoverIdea] {
+        var built: RPCArgs = ["p_limit": .integer(limit), "p_offset": .integer(offset)]
+        if let near { built["p_near"] = .string(near.ewkt) }
+        if let radiusMeters { built["p_radius_m"] = .double(radiusMeters) }
+        let args = built
+        return try await client.perform { try await client.rpc("discover_ideas", params: args).execute().value }
+    }
+
+    /// nil when the idea isn't visible to me.
+    func stats(ideaId: UUID) async throws -> CommunityStats? {
+        try await client.perform {
+            let rows: [CommunityStats] = try await client.rpc("community_stats", params: ["p_idea": ideaId.uuidString.lowercased()]).execute().value
+            return rows.first
+        }
+    }
+
+    @discardableResult
+    func addToMyPlans(sourceId: UUID) async throws -> UUID {
+        try await client.perform { try await client.rpc("add_to_my_plans", params: ["p_source": sourceId.uuidString.lowercased()]).execute().value }
+    }
+
+    func recordView(ideaId: UUID) async throws {
+        try await client.perform { _ = try await client.rpc("record_idea_view", params: ["p_idea": ideaId.uuidString.lowercased()]).execute() }
+    }
+
+    func report(_ report: NewReport) async throws {
+        try await client.perform { _ = try await client.from("reports").insert(report).execute() }
+    }
+
+    func blockOwners(ofIdea ideaId: UUID) async throws {
+        try await client.perform { _ = try await client.rpc("block_idea_owners", params: ["p_idea": ideaId.uuidString.lowercased()]).execute() }
+    }
+
+    func blocks() async throws -> [Block] {
+        try await client.perform { try await client.from("blocks").select().execute().value }
+    }
+
+    func unblock(profileId: UUID) async throws {
+        try await client.perform { _ = try await client.from("blocks").delete().eq("blocked_id", value: profileId.uuidString).execute() }
+    }
+}
+
+// MARK: - Account
+
+struct AccountAPI: Sendable {
+    let client: SupabaseClient
+
+    /// Deletes the signed-in person's account. The Apple token is revoked first by an Edge Function (P1.5).
+    func deleteMyAccount() async throws {
+        try await client.perform { _ = try await client.rpc("delete_my_account").execute() }
+    }
+}
+
+/// Everything a store may need, built from one client.
+struct APIs: Sendable {
+    let profiles: ProfileAPI
+    let pairing: PairingAPI
+    let ideas: IdeasAPI
+    let reviews: ReviewsAPI
+    let community: CommunityAPI
+    let account: AccountAPI
+
+    init(client: SupabaseClient) {
+        profiles = .init(client: client)
+        pairing = .init(client: client)
+        ideas = .init(client: client)
+        reviews = .init(client: client)
+        community = .init(client: client)
+        account = .init(client: client)
+    }
+}
