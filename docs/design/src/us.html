@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+  body{margin:0;}
+  a{color:#B15366;}
+  a:hover{color:#8f4152;}
+</style>
+</helmet>
+
+<div style="background:#EDEAF0;min-height:100vh;padding:56px 40px 110px;font-family:'Inter',sans-serif;box-sizing:border-box;">
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5564;margin:0 0 8px;">Love Log · Us tab</p>
+  <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-0.5px;color:#211D2A;margin:0 0 10px;">Us view</h1>
+  <p style="font-size:15px;color:#5A5564;max-width:600px;margin:0 0 48px;line-height:1.55;">Home for the relationship itself and the account: who you're paired with, how long you've been together, the pairing request flow, and adding a partner who isn't on the app yet. No streaks or stats pressure — just the facts of the relationship.</p>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Paired — Jordan (rose) &amp; Sam (harbor teal)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:56px;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Profile</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 20px;">Us</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:16px;">
+              <div style="display:flex;justify-content:center;align-items:center;margin-bottom:14px;">
+                <div style="width:52px;height:52px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid #FBFAFC;z-index:1;">J</div>
+                <div style="width:52px;height:52px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid #FBFAFC;margin-left:-14px;">S</div>
+              </div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 4px;">Jordan &amp; Sam</p>
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#5A5564;margin:0 0 2px;">Engaged</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Together since May 14, 2025 · engaged July 7, 2026</p>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-bottom:28px;">
+              <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px;text-align:center;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:#211D2A;margin:0 0 2px;">24</p>
+                <p style="font-size:12px;color:#5A5564;margin:0;">dates lived</p>
+              </div>
+              <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px;text-align:center;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:#211D2A;margin:0 0 2px;">1 yr</p>
+                <p style="font-size:12px;color:#5A5564;margin:0;">together</p>
+              </div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Account</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;overflow:hidden;margin-bottom:20px;">
+              <div style="padding:15px 16px;border-bottom:1px solid #DBD6E2;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit profile</span><span style="color:#5A5564;">›</span></div>
+              <div style="padding:15px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Relationship dates</span><span style="color:#5A5564;">›</span></div>
+            </div>
+
+            <p style="font-size:13px;color:#B15366;text-align:center;margin:0;">Unpair from Sam</p>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Unpair confirmation</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;position:relative;background:rgba(33,29,42,0.45);">
+            <div style="position:absolute;left:0;right:0;bottom:0;background:#FBFAFC;border-radius:24px 24px 0 0;padding:22px 22px 34px;box-sizing:border-box;">
+              <div style="width:36px;height:4px;background:#DBD6E2;border-radius:100px;margin:0 auto 18px;"></div>
+
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:#211D2A;margin:0 0 8px;text-align:center;">Unpair from Sam?</p>
+              <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0 0 20px;text-align:center;">Nothing is deleted. Your 24 shared dates move to an archive you can both still look back on, read-only.</p>
+
+              <div style="background:#FFFFFF;border:1px solid #DBD6E2;border-radius:14px;overflow:hidden;margin-bottom:24px;">
+                <div style="padding:12px 16px;border-bottom:1px solid #DBD6E2;font-size:13px;color:#211D2A;line-height:1.45;">Shared dates and both reviews stay viewable in Memories → Archive</div>
+                <div style="padding:12px 16px;border-bottom:1px solid #DBD6E2;font-size:13px;color:#211D2A;line-height:1.45;">Your solo ideas and new plans are yours alone again</div>
+                <div style="padding:12px 16px;font-size:13px;color:#211D2A;line-height:1.45;">If you pair with Sam again, everything reopens</div>
+              </div>
+
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;margin-bottom:10px;">Unpair</div>
+              <p style="font-size:14px;color:#5A5564;text-align:center;margin:0;">Cancel</p>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Solo — Riley (clay rose)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Profile — unpaired</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 20px;">Us</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:16px;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">R</div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 4px;">Riley</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Not paired yet</p>
+            </div>
+
+            <div style="background:#F3E1E3;border-radius:20px;padding:20px 18px;margin-bottom:28px;">
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 6px;">Pair with your partner</p>
+              <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0 0 14px;">Everything you've saved stays yours — pairing just adds a shared list and independent reviews.</p>
+              <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:12px;padding:12px 14px;font-size:14px;color:#5A5564;margin-bottom:10px;">Search by name or handle…</div>
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:15px;padding:13px;border-radius:12px;margin-bottom:12px;">Send pairing request</div>
+              <p style="font-size:13px;color:#5A5564;line-height:1.45;margin:0 0 8px;text-align:center;">Partner not on Love Log?</p>
+              <div style="background:#FBFAFC;border:1px solid #DBD6E2;color:#211D2A;text-align:center;font-weight:600;font-size:15px;padding:12px;border-radius:12px;">Add them on this phone</div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Account</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;overflow:hidden;">
+              <div style="padding:15px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit profile</span><span style="color:#5A5564;">›</span></div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Outgoing request pending</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 20px;">Us</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:16px;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">R</div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 4px;">Riley</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Not paired yet</p>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Pairing request</p>
+            <div style="background:#F3E1E3;border-radius:20px;padding:20px 18px;margin-bottom:28px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <div style="width:40px;height:40px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:16px;display:flex;align-items:center;justify-content:center;">M</div>
+                <div style="flex:1;">
+                  <p style="font-size:15px;font-weight:600;color:#211D2A;margin:0;">Waiting on Morgan</p>
+                  <p style="font-size:12px;color:#5A5564;margin:0;">@morgan.lee · sent 2 days ago</p>
+                </div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;padding:4px 9px;border-radius:100px;background:#FBFAFC;color:#86601F;flex-shrink:0;">pending</span>
+              </div>
+              <div style="background:#FBFAFC;border:1px solid #DBD6E2;color:#5A5564;text-align:center;font-weight:600;font-size:14px;padding:11px;border-radius:12px;">Cancel request</div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Account</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;overflow:hidden;">
+              <div style="padding:15px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit profile</span><span style="color:#5A5564;">›</span></div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Incoming request</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 20px;">Us</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:24px;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">R</div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 4px;">Riley</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Not paired yet</p>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Pairing request</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;padding:20px 18px;margin-bottom:28px;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <div style="width:40px;height:40px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:16px;display:flex;align-items:center;justify-content:center;">M</div>
+                <div>
+                  <p style="font-size:15px;font-weight:600;color:#211D2A;margin:0;">Morgan wants to pair</p>
+                  <p style="font-size:12px;color:#5A5564;margin:0;">@morgan.lee</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div style="flex:1;background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:14px;padding:11px;border-radius:12px;">Accept</div>
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;color:#5A5564;text-align:center;font-weight:600;font-size:14px;padding:11px;border-radius:12px;">Decline</div>
+              </div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Account</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;overflow:hidden;">
+              <div style="padding:15px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit profile</span><span style="color:#5A5564;">›</span></div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Add partner on this phone</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;position:relative;background:rgba(33,29,42,0.45);">
+            <div style="position:absolute;left:0;right:0;bottom:0;top:70px;background:#FBFAFC;border-radius:24px 24px 0 0;padding:16px 22px 34px;box-sizing:border-box;display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;">
+                <span style="font-size:15px;color:#5A5564;">Cancel</span>
+                <span style="font-size:16px;font-weight:600;color:#211D2A;">Add your partner</span>
+                <span style="font-size:15px;font-weight:600;color:#B15366;">Add</span>
+              </div>
+              <p style="font-size:14px;color:#5A5564;line-height:1.5;margin:0 0 20px;">They don't need the app. You can both plan and review on this phone, and if they download Love Log later, everything syncs to their account.</p>
+              <label style="display:block;font-size:12px;font-weight:600;color:#5A5564;margin:0 0 6px;">Their name</label>
+              <div style="background:#FFFFFF;border:1px solid #DBD6E2;border-radius:12px;padding:12px 14px;font-size:15px;color:#211D2A;margin-bottom:18px;">Morgan</div>
+              <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #DBD6E2;border-radius:14px;padding:12px 14px;margin-bottom:24px;">
+                <div style="width:30px;height:30px;border-radius:50%;background:#2E6B66;flex-shrink:0;"></div>
+                <p style="font-size:14px;color:#211D2A;margin:0;flex:1;line-height:1.4;">Morgan gets <span style="font-weight:600;">harbor teal</span><br><span style="font-size:12px;color:#5A5564;">You're clay rose</span></p>
+                <span style="font-size:14px;font-weight:600;color:#B15366;">Swap</span>
+              </div>
+              <div style="background:#EDEAF0;border-radius:12px;padding:12px 14px;font-size:13px;color:#5A5564;line-height:1.45;">Reviews they write here are marked "written on Riley's phone" until they join.</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Partner on this phone (offline)</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 110px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 20px;">Us</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:16px;">
+              <div style="display:flex;justify-content:center;align-items:center;margin-bottom:14px;">
+                <div style="width:52px;height:52px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid #FBFAFC;z-index:1;">R</div>
+                <div style="width:52px;height:52px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:20px;display:flex;align-items:center;justify-content:center;border:3px solid #FBFAFC;margin-left:-14px;">M</div>
+              </div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 6px;">Riley &amp; Morgan</p>
+              <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#EDEAF0;color:#5A5564;">Morgan is on this phone</span>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;padding:18px;margin-bottom:28px;">
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 6px;">When Morgan gets the app</p>
+              <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0 0 14px;">Send them a pairing request and their profile, reviews, and your shared plans move to their phone — as if they'd been on it all along.</p>
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:15px;padding:12px;border-radius:12px;">Find Morgan on Love Log</div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 10px;">Account</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;overflow:hidden;margin-bottom:20px;">
+              <div style="padding:15px 16px;border-bottom:1px solid #DBD6E2;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit profile</span><span style="color:#5A5564;">›</span></div>
+              <div style="padding:15px 16px;border-bottom:1px solid #DBD6E2;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Edit Morgan</span><span style="color:#5A5564;">›</span></div>
+              <div style="padding:15px 16px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:15px;color:#211D2A;">Relationship dates</span><span style="color:#5A5564;">›</span></div>
+            </div>
+            <p style="font-size:13px;color:#B42318;text-align:center;margin:0;">Remove Morgan</p>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

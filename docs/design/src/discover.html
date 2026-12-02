@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;}
+  a{color:#B15366;}
+  a:hover{color:#8f4152;}
+</style>
+</helmet>
+
+<div style="background:#EDEAF0;min-height:100vh;padding:56px 40px 110px;font-family:'Inter',sans-serif;box-sizing:border-box;">
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5564;margin:0 0 8px;">Love Log · Discover tab</p>
+  <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-0.5px;color:#211D2A;margin:0 0 10px;">Discover view</h1>
+  <p style="font-size:15px;color:#5A5564;max-width:600px;margin:0 0 48px;line-height:1.55;">A feed of dates other couples chose to share — title, photos, location, and their average rating. Adding one copies it straight into your own Plan tab. Every shared idea has a ··· menu to report it or block the couple who shared it; blocked couples disappear from your feed and map. Same experience whether you're paired or solo.</p>
+
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Feed</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Discover</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 16px;">Ideas other couples have shared.</p>
+
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+              <div style="display:flex;align-items:center;gap:6px;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:100px;padding:9px 14px;width:fit-content;">
+                <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                <span style="font-size:13px;font-weight:600;color:#211D2A;">Sort: Nearest</span>
+                <svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:100px;padding:9px 14px;width:fit-content;">
+                <svg width="13" height="13" viewBox="0 0 20 20"><path d="M10 1c-3.3 0-6 2.7-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.3-2.7-6-6-6zm0 8.2a2.2 2.2 0 110-4.4 2.2 2.2 0 010 4.4z" fill="#5A5564"></path></svg>
+                <span style="font-size:13px;font-weight:600;color:#211D2A;">Map</span>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:16px;">
+              <div style="height:130px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);position:relative;"><div style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;" aria-label="More options"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="8" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="14" cy="2" r="1.8" fill="#5A5564"></circle></svg></div></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Sunset ferry to Bainbridge</p>
+                  <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:8px;">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <span style="font-size:13px;color:#5A5564;">4.8</span>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0 0 8px;">Bainbridge Island · 8.2 mi away · shared by Ava &amp; Noah</p>
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#E1EBE8;color:#2E6B66;">outdoors</span>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:16px;">
+              <div style="height:130px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);position:relative;"><div style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;" aria-label="More options"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="8" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="14" cy="2" r="1.8" fill="#5A5564"></circle></svg></div></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Pasta-making class</p>
+                  <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:8px;">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <span style="font-size:13px;color:#5A5564;">4.6</span>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0 0 8px;">Capitol Hill · 1.4 mi away · shared by Priya &amp; Alex</p>
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F3E1E3;color:#B15366;">dinner</span>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;">
+              <div style="height:130px;background:repeating-linear-gradient(45deg,#F4E9D3,#F4E9D3 6px,#FBFAFC 6px,#FBFAFC 12px);position:relative;"><div style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;" aria-label="More options"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="8" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="14" cy="2" r="1.8" fill="#5A5564"></circle></svg></div></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Arcade &amp; milkshakes</p>
+                  <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:8px;">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <span style="font-size:13px;color:#5A5564;">4.3</span>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0 0 8px;">Fremont · 3.7 mi away · shared by Theo</p>
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F4E9D3;color:#86601F;">playful</span>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-top:16px;">
+              <div style="height:130px;background:repeating-linear-gradient(45deg,#DEDCE6,#DEDCE6 6px,#FBFAFC 6px,#FBFAFC 12px);position:relative;"><div style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;" aria-label="More options"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="8" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="14" cy="2" r="1.8" fill="#5A5564"></circle></svg></div></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Cook a new recipe together</p>
+                  <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:8px;">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <span style="font-size:13px;color:#5A5564;">4.5</span>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0 0 8px;">No location · shared by Priya &amp; Alex</p>
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F3E1E3;color:#B15366;">dinner</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Map view</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#E4E7DC;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:
+            linear-gradient(100deg, transparent 0 30%, #CFE0D6 30% 34%, transparent 34% 100%),
+            linear-gradient(10deg, transparent 0 55%, #CFE0D6 55% 58%, transparent 58% 100%),
+            linear-gradient(160deg, transparent 0 70%, #D9DCCB 70% 100%);
+          "></div>
+          <div style="position:absolute;inset:0;background-image:linear-gradient(#D3D6C8 1px,transparent 1px),linear-gradient(90deg,#D3D6C8 1px,transparent 1px);background-size:34px 34px;opacity:0.5;"></div>
+
+          <div style="position:absolute;top:58px;left:20px;right:20px;">
+            <div style="display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:100px;padding:11px 16px;box-shadow:0 6px 16px rgba(20,16,28,0.12);">
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#5A5564" stroke-width="1.6"></circle><path d="M14 14l4 4" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round"></path></svg>
+              <span style="font-size:14px;color:#5A5564;">Search this area</span>
+            </div>
+          </div>
+
+          <div style="position:absolute;top:190px;left:70px;display:flex;flex-direction:column;align-items:center;">
+            <div style="background:#B15366;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:100px;white-space:nowrap;box-shadow:0 4px 10px rgba(177,83,102,0.35);">4.6 ★</div>
+            <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #B15366;margin-top:-1px;"></div>
+          </div>
+          <div style="position:absolute;top:130px;right:60px;display:flex;flex-direction:column;align-items:center;">
+            <div style="background:#2E6B66;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:100px;white-space:nowrap;box-shadow:0 4px 10px rgba(46,107,102,0.35);">4.8 ★</div>
+            <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #2E6B66;margin-top:-1px;"></div>
+          </div>
+          <div style="position:absolute;top:330px;left:150px;display:flex;flex-direction:column;align-items:center;">
+            <div style="background:#86601F;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:100px;white-space:nowrap;box-shadow:0 4px 10px rgba(180,132,45,0.35);">4.3 ★</div>
+            <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #B4842D;margin-top:-1px;"></div>
+          </div>
+          <div style="position:absolute;top:420px;right:110px;display:flex;flex-direction:column;align-items:center;">
+            <div style="background:#8A5FBF;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:100px;white-space:nowrap;box-shadow:0 4px 10px rgba(138,95,191,0.35);">4.9 ★</div>
+            <div style="width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #8A5FBF;margin-top:-1px;"></div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:96px;padding:0 16px;overflow-x:auto;white-space:nowrap;">
+            <div style="display:inline-flex;gap:10px;">
+              <div style="display:inline-block;width:230px;background:#FBFAFC;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(20,16,28,0.16);white-space:normal;vertical-align:top;">
+                <div style="height:80px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="padding:10px 12px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:14px;color:#211D2A;margin:0 0 2px;">Pasta-making class</p>
+                  <p style="font-size:12px;color:#5A5564;margin:0;">Capitol Hill · 1.4 mi · 4.6 ★</p>
+                </div>
+              </div>
+              <div style="display:inline-block;width:230px;background:#FFFFFF;border:2px solid #B15366;border-radius:16px;overflow:hidden;box-shadow:0 10px 22px rgba(20,16,28,0.2);white-space:normal;vertical-align:top;">
+                <div style="height:80px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="padding:10px 12px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:14px;color:#211D2A;margin:0 0 2px;">Sunset ferry to Bainbridge</p>
+                  <p style="font-size:12px;color:#5A5564;margin:0;">Bainbridge Island · 8.2 mi · 4.8 ★</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Idea detail</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;box-sizing:border-box;">
+            <div style="height:260px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 8px,#FBFAFC 8px,#FBFAFC 16px);position:relative;">
+              <div style="position:absolute;top:58px;left:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 1L1 8l7 7" stroke="#5A5564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;top:58px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;" aria-label="More options"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="8" cy="2" r="1.8" fill="#5A5564"></circle><circle cx="14" cy="2" r="1.8" fill="#5A5564"></circle></svg></div>
+              <div style="position:absolute;bottom:10px;right:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;background:rgba(0,0,0,0.35);padding:3px 9px;border-radius:100px;">1 / 4</div>
+            </div>
+
+            <div style="padding:22px 20px 100px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:#211D2A;margin:0;">Sunset ferry to Bainbridge</p>
+                <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;margin-top:6px;">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                  <span style="font-size:14px;color:#211D2A;font-weight:600;">4.8</span>
+                </div>
+              </div>
+              <p style="font-size:14px;color:#5A5564;margin:0 0 18px;">Bainbridge Island, WA · 8.2 mi away</p>
+
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;">
+                <div style="width:24px;height:24px;border-radius:50%;background:#8A5FBF;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">A</div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Shared by Ava &amp; Noah · done it 12 times</p>
+              </div>
+
+              <p style="font-size:16px;color:#211D2A;line-height:1.55;margin:0 0 22px;">Round-trip ferry ride timed for sunset — grab a coffee on board and watch the skyline light up on the way back.</p>
+
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5A5564;margin:0 0 10px;">Photos</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              </div>
+            </div>
+
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 20px 26px;background:linear-gradient(to top,#EDEAF0 60%,rgba(237,234,240,0));">
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;">Add to my plans</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">More options — report or block</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;position:relative;background:rgba(33,29,42,0.45);">
+            <div style="position:absolute;left:10px;right:10px;bottom:34px;">
+              <div style="background:rgba(251,250,252,0.96);border-radius:16px;overflow:hidden;margin-bottom:8px;">
+                <p style="font-size:13px;color:#5A5564;text-align:center;margin:0;padding:14px 16px;border-bottom:1px solid #DBD6E2;">Sunset ferry to Bainbridge · shared by Ava &amp; Noah</p>
+                <div style="font-size:17px;color:#B42318;text-align:center;padding:16px;border-bottom:1px solid #DBD6E2;">Report this idea</div>
+                <div style="font-size:17px;color:#B42318;text-align:center;padding:16px;">Block Ava &amp; Noah</div>
+              </div>
+              <div style="background:#FBFAFC;border-radius:16px;font-size:17px;font-weight:600;color:#211D2A;text-align:center;padding:16px;">Cancel</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Report — pick a reason</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;position:relative;background:rgba(33,29,42,0.45);">
+            <div style="position:absolute;left:0;right:0;bottom:0;top:120px;background:#FBFAFC;border-radius:24px 24px 0 0;padding:16px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+                <span style="font-size:15px;color:#5A5564;">Cancel</span>
+                <span style="font-size:16px;font-weight:600;color:#211D2A;">Report idea</span>
+                <span style="width:46px;"></span>
+              </div>
+              <p style="font-size:14px;color:#5A5564;line-height:1.5;margin:0 0 16px;">What's wrong with it? We review every report within 24 hours. Ava &amp; Noah won't know who reported it.</p>
+              <div style="background:#FFFFFF;border:1px solid #DBD6E2;border-radius:14px;overflow:hidden;">
+                <div style="padding:14px 16px;border-bottom:1px solid #DBD6E2;font-size:15px;color:#211D2A;">Inappropriate photos</div>
+                <div style="padding:14px 16px;border-bottom:1px solid #DBD6E2;font-size:15px;color:#211D2A;">Spam or advertising</div>
+                <div style="padding:14px 16px;border-bottom:1px solid #DBD6E2;font-size:15px;color:#211D2A;">Unsafe or dangerous</div>
+                <div style="padding:14px 16px;border-bottom:1px solid #DBD6E2;font-size:15px;color:#211D2A;">Harassment or hate</div>
+                <div style="padding:14px 16px;font-size:15px;color:#211D2A;">Something else</div>
+              </div>
+              <div style="flex:1;"></div>
+              <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#211D2A;margin-bottom:14px;"><span style="width:20px;height:20px;border-radius:6px;background:#B15366;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Also block Ava &amp; Noah</label>
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;">Send report</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

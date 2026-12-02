@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;}
+  a{color:#B15366;}
+  a:hover{color:#8f4152;}
+</style>
+</helmet>
+
+<div style="background:#EDEAF0;min-height:100vh;padding:56px 40px 110px;font-family:'Inter',sans-serif;box-sizing:border-box;">
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5564;margin:0 0 8px;">Love Log · Review tab</p>
+  <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-0.5px;color:#211D2A;margin:0 0 10px;">Review view</h1>
+  <p style="font-size:15px;color:#5A5564;max-width:600px;margin:0 0 48px;line-height:1.55;">Completed dates waiting on a review. Each person reviews independently — a date clears from this list only once you've left your own review. Your partner's review stays hidden until you've saved yours, so neither rating nudges the other. With a partner on this phone, the form hands off to them after you save.</p>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Paired — Jordan (rose) &amp; Sam (harbor teal)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:56px;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Needs review</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Review</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">2 dates waiting on your thoughts.</p>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-top:3px solid #2E6B66;border-radius:20px;padding:16px 18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F4E9D3;color:#86601F;">needs review</span>
+                <div style="width:22px;height:22px;border-radius:50%;background:#2E6B66;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div>
+              </div>
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 4px;">Hike to the overlook</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Completed Jul 12 · Sam already reviewed</p>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-top:3px solid #B15366;border-radius:20px;padding:16px 18px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F4E9D3;color:#86601F;">needs review</span>
+                <div style="width:22px;height:22px;border-radius:50%;background:#DBD6E2;color:#5A5564;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">·</div>
+              </div>
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 4px;">Botanical garden picnic</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Completed Jul 6 · waiting on both of you</p>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Empty state</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Review</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">You're all caught up.</p>
+
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 24px 0;">
+              <div style="width:64px;height:64px;border-radius:50%;background:#E1EBE8;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <svg width="26" height="26" viewBox="0 0 20 20" fill="none"><path d="M4 10.5l4 4 8-9" stroke="#2E6B66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:19px;color:#211D2A;margin:0 0 8px;">Nothing to review</p>
+              <p style="font-size:14px;color:#5A5564;line-height:1.5;margin:0;">Once you complete a planned date, it'll show up here for you to reflect on.</p>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Review form</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 30px;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <span style="font-size:16px;color:#B15366;font-weight:600;">Cancel</span>
+              <span style="font-size:16px;color:#211D2A;font-weight:600;">Your review</span>
+              <span style="font-size:16px;color:#B15366;font-weight:700;">Save</span>
+            </div>
+
+            <p style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#211D2A;margin:0 0 2px;">Hike to the overlook</p>
+            <p style="font-size:13px;color:#5A5564;margin:0 0 22px;">Completed Jul 12 · Discovery Park</p>
+
+            <div style="background:#E1EBE8;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;margin-bottom:24px;">
+              <div style="width:24px;height:24px;border-radius:50%;background:#2E6B66;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;flex-shrink:0;">S</div>
+              <p style="font-size:13px;color:#2E6B66;line-height:1.45;margin:0;">Sam has reviewed this one. You'll see their rating and thoughts once you save yours.</p>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 10px;">Your rating</p>
+            <div style="display:flex;gap:6px;margin-bottom:24px;">
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">What stood out?</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:15px;color:#5A5564;min-height:84px;">Tell your side of it…</div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Photos</p>
+            <div style="display:flex;gap:8px;margin-bottom:28px;">
+              <div style="width:64px;height:64px;border-radius:12px;border:1.5px dashed #DBD6E2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" viewBox="0 0 22 22"><path d="M11 2v18M2 11h18" stroke="#5A5564" stroke-width="2" stroke-linecap="round"></path></svg>
+              </div>
+              <div style="width:64px;height:64px;border-radius:12px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);flex-shrink:0;"></div>
+            </div>
+
+            <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;">Save review</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Solo — Riley (clay rose)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Needs review</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Review</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">1 date waiting on your thoughts.</p>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-top:3px solid #B15366;border-radius:20px;padding:16px 18px;">
+              <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#F4E9D3;color:#86601F;margin-bottom:8px;">needs review</span>
+              <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 4px;">Museum morning</p>
+              <p style="font-size:13px;color:#5A5564;margin:0;">Completed Jun 30</p>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Review form</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 30px;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <span style="font-size:16px;color:#B15366;font-weight:600;">Cancel</span>
+              <span style="font-size:16px;color:#211D2A;font-weight:600;">Your review</span>
+              <span style="font-size:16px;color:#B15366;font-weight:700;">Save</span>
+            </div>
+
+            <p style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#211D2A;margin:0 0 2px;">Museum morning</p>
+            <p style="font-size:13px;color:#5A5564;margin:0 0 24px;">Completed Jun 30 · Frye Art Museum</p>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 10px;">Your rating</p>
+            <div style="display:flex;gap:6px;margin-bottom:24px;">
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">What stood out?</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:15px;color:#5A5564;min-height:84px;">Tell your side of it…</div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Photos</p>
+            <div style="display:flex;gap:8px;margin-bottom:28px;">
+              <div style="width:64px;height:64px;border-radius:12px;border:1.5px dashed #DBD6E2;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" viewBox="0 0 22 22"><path d="M11 2v18M2 11h18" stroke="#5A5564" stroke-width="2" stroke-linecap="round"></path></svg>
+              </div>
+            </div>
+
+            <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;">Save review</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:56px 0 18px;">Partner on this phone — Riley (clay rose) &amp; Morgan (offline, harbor teal)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">After Riley saves — hand off</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;position:relative;background:rgba(33,29,42,0.45);">
+            <div style="position:absolute;left:0;right:0;bottom:0;background:#FBFAFC;border-radius:24px 24px 0 0;padding:22px 22px 34px;box-sizing:border-box;text-align:center;">
+              <div style="width:36px;height:4px;background:#DBD6E2;border-radius:100px;margin:0 auto 22px;"></div>
+              <div style="width:56px;height:56px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">M</div>
+              <p style="font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:#211D2A;margin:0 0 8px;">Your review is saved. Morgan's turn?</p>
+              <p style="font-size:14px;color:#5A5564;line-height:1.5;margin:0 0 24px;">Pass the phone to Morgan so they can rate it their own way. Your review stays hidden from them until they finish.</p>
+              <div style="background:#B15366;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;margin-bottom:8px;">Hand to Morgan</div>
+              <div style="color:#5A5564;text-align:center;font-weight:600;font-size:15px;padding:12px;">Morgan will do it later</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Morgan's review — on Riley's phone</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 30px;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <span style="font-size:16px;color:#2E6B66;font-weight:600;">Cancel</span>
+              <span style="font-size:16px;color:#211D2A;font-weight:600;">Morgan's review</span>
+              <span style="font-size:16px;color:#2E6B66;font-weight:700;">Save</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;background:#E1EBE8;border-radius:14px;padding:12px 14px;margin-bottom:20px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:#2E6B66;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;flex-shrink:0;">M</div>
+              <p style="font-size:13px;color:#2E6B66;line-height:1.45;margin:0;">Reviewing as Morgan · saved as "written on Riley's phone" until Morgan joins</p>
+            </div>
+
+            <p style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#211D2A;margin:0 0 2px;">Museum morning</p>
+            <p style="font-size:13px;color:#5A5564;margin:0 0 24px;">Completed Jun 30 · Frye Art Museum</p>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 10px;">Morgan's rating</p>
+            <div style="display:flex;gap:6px;margin-bottom:24px;" role="img" aria-label="5 of 5 stars">
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+              <svg width="30" height="30" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">What stood out?</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:15px;color:#5A5564;min-height:84px;">Tell your side of it…</div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Photos</p>
+            <div style="display:flex;gap:8px;margin-bottom:28px;">
+              <div style="width:64px;height:64px;border-radius:12px;border:1.5px dashed #948D9E;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M2 11h18" stroke="#5A5564" stroke-width="2" stroke-linecap="round"></path></svg>
+              </div>
+            </div>
+
+            <div style="background:#2E6B66;color:#fff;text-align:center;font-weight:600;font-size:16px;padding:15px;border-radius:14px;">Save Morgan's review</div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

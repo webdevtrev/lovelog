@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+  body{margin:0;}
+  a{color:#B15366;}
+  a:hover{color:#8f4152;}
+</style>
+</helmet>
+
+<div style="background:#EDEAF0;min-height:100vh;padding:56px 40px 110px;font-family:'Inter',sans-serif;box-sizing:border-box;">
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5564;margin:0 0 8px;">Love Log · Memories tab</p>
+  <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-0.5px;color:#211D2A;margin:0 0 10px;">Memories view</h1>
+  <p style="font-size:15px;color:#5A5564;max-width:600px;margin:0 0 48px;line-height:1.55;">A timeline of dates you've actually lived — each one carries its rating, photos, and both people's reflections once reviewed. Only fully reviewed dates land here. Each partner's rating shows separately — never averaged. After unpairing, shared memories move to a read-only Archive both people keep.</p>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Paired — Jordan (rose) &amp; Sam (harbor teal)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:56px;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Timeline</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Memories</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 22px;">6 dates, and counting.</p>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 12px;">July 2026</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:16px;">
+              <div style="display:flex;gap:2px;height:120px;">
+                <div style="flex:2;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="flex:1;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              </div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Hike to the overlook</p>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jul 12 · Discovery Park</p>
+                <div style="display:flex;gap:16px;margin-top:10px;"><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Sam: 5 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#2E6B66;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Jordan: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#B15366;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div></div>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:24px;">
+              <div style="height:120px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Botanical garden picnic</p>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jul 6 · Volunteer Park</p>
+                <div style="display:flex;gap:16px;margin-top:10px;"><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Sam: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#2E6B66;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Jordan: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#B15366;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div></div>
+              </div>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 12px;">June 2026</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;">
+              <div style="height:120px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Farmers market Saturday</p>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jun 28 · Ballard Farmers Market</p>
+                <div style="display:flex;gap:16px;margin-top:10px;"><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Sam: 3 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#2E6B66;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Jordan: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#B15366;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Memory detail</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;box-sizing:border-box;">
+            <div style="height:260px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 8px,#FBFAFC 8px,#FBFAFC 16px);position:relative;">
+              <div style="position:absolute;top:58px;left:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 1L1 8l7 7" stroke="#5A5564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;top:58px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 13V3M6 7l4-4 4 4M4 13v3a2 2 0 002 2h8a2 2 0 002-2v-3" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;bottom:10px;right:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;background:rgba(0,0,0,0.35);padding:3px 9px;border-radius:100px;">1 / 3</div>
+            </div>
+
+            <div style="padding:22px 20px 30px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:#211D2A;margin:0;">Hike to the overlook</p>
+                <div style="display:flex;align-items:center;gap:6px;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:100px;padding:8px 14px;flex-shrink:0;margin-top:4px;">
+                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M10 13V3M6 7l4-4 4 4M4 13v3a2 2 0 002 2h8a2 2 0 002-2v-3" stroke="#B15366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="font-size:13px;font-weight:600;color:#B15366;">Publish</span>
+                </div>
+              </div>
+              <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">Jul 12, 2026 · Discovery Park, Seattle</p>
+
+              <div style="display:flex;gap:12px;margin-bottom:24px;">
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px 16px;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <div style="width:20px;height:20px;border-radius:50%;background:#2E6B66;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div>
+                    <p style="font-size:13px;font-weight:600;color:#211D2A;margin:0;">Sam</p>
+                    <div style="display:flex;gap:1px;margin-left:2px;">
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    </div>
+                  </div>
+                  <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0;">Perfect timing on the sunset — worth the climb.</p>
+                </div>
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px 16px;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <div style="width:20px;height:20px;border-radius:50%;background:#B15366;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div>
+                    <p style="font-size:13px;font-weight:600;color:#211D2A;margin:0;">Jordan</p>
+                    <div style="display:flex;gap:1px;margin-left:2px;">
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    </div>
+                  </div>
+                  <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0;">Cold at the top but glad we stuck it out.</p>
+                </div>
+              </div>
+
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5A5564;margin:0 0 10px;">Photos</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Memory detail — published (scrolls)</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;box-sizing:border-box;">
+            <div style="height:260px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 8px,#FBFAFC 8px,#FBFAFC 16px);position:relative;">
+              <div style="position:absolute;top:58px;left:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 1L1 8l7 7" stroke="#5A5564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;top:58px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 13V3M6 7l4-4 4 4M4 13v3a2 2 0 002 2h8a2 2 0 002-2v-3" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;bottom:10px;right:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#fff;background:rgba(0,0,0,0.35);padding:3px 9px;border-radius:100px;">1 / 3</div>
+            </div>
+
+            <div style="padding:22px 20px 40px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:#211D2A;margin:0;">Hike to the overlook</p>
+                <span style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 10px;border-radius:100px;background:#E1EBE8;color:#2E6B66;flex-shrink:0;margin-top:6px;">published</span>
+              </div>
+              <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">Jul 12, 2026 · Discovery Park, Seattle</p>
+
+              <div style="display:flex;gap:12px;margin-bottom:24px;">
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px 16px;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <div style="width:20px;height:20px;border-radius:50%;background:#2E6B66;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div>
+                    <p style="font-size:13px;font-weight:600;color:#211D2A;margin:0;">Sam</p>
+                    <div style="display:flex;gap:1px;margin-left:2px;">
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    </div>
+                  </div>
+                  <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0;">Perfect timing on the sunset — worth the climb.</p>
+                </div>
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px 16px;">
+                  <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                    <div style="width:20px;height:20px;border-radius:50%;background:#B15366;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div>
+                    <p style="font-size:13px;font-weight:600;color:#211D2A;margin:0;">Jordan</p>
+                    <div style="display:flex;gap:1px;margin-left:2px;">
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                      <svg width="10" height="10" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    </div>
+                  </div>
+                  <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0;">Cold at the top but glad we stuck it out.</p>
+                </div>
+              </div>
+
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5A5564;margin:0 0 10px;">Photos</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              </div>
+
+              <div style="height:1px;background:#DBD6E2;margin:28px 0 20px;"></div>
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5A5564;margin:0 0 12px;">In the community</p>
+
+              <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;padding:20px 18px;margin-bottom:20px;text-align:center;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:34px;color:#211D2A;margin:0 0 4px;">18</p>
+                <p style="font-size:13px;color:#5A5564;margin:0;">couples have added this to their own plans</p>
+              </div>
+
+              <div style="display:flex;gap:10px;margin-bottom:8px;">
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px;text-align:center;">
+                  <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 2px;">4.6</p>
+                  <p style="font-size:11px;color:#5A5564;margin:0;">avg. rating</p>
+                </div>
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px;text-align:center;">
+                  <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 2px;">240</p>
+                  <p style="font-size:11px;color:#5A5564;margin:0;">views</p>
+                </div>
+                <div style="flex:1;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px;text-align:center;">
+                  <p style="font-family:'Fraunces',serif;font-weight:600;font-size:20px;color:#211D2A;margin:0 0 2px;">7</p>
+                  <p style="font-size:11px;color:#5A5564;margin:0;">completed it</p>
+                </div>
+              </div>
+
+              <p style="font-size:13px;color:#B15366;text-align:center;margin:16px 0 0;padding:10px 0;">Unpublish from community</p>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Archive — after unpairing (read-only)</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 110px;box-sizing:border-box;">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;color:#B15366;font-size:16px;">
+              <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 1L1 8l7 7" stroke="#B15366" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Memories
+            </div>
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 16px;">Archive</h1>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+              <div style="display:flex;align-items:center;flex-shrink:0;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #FBFAFC;z-index:1;">J</div>
+                <div style="width:36px;height:36px;border-radius:50%;background:#2E6B66;color:#fff;font-family:'Fraunces',serif;font-size:15px;display:flex;align-items:center;justify-content:center;border:2px solid #FBFAFC;margin-left:-10px;">S</div>
+              </div>
+              <div style="flex:1;">
+                <p style="font-size:15px;font-weight:600;color:#211D2A;margin:0;">With Sam</p>
+                <p style="font-size:13px;color:#5A5564;margin:0;">May 2025 – Dec 2026 · 24 dates</p>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;gap:10px;background:#E1EBE8;border-radius:14px;padding:12px 14px;margin-bottom:22px;">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" stroke="#2E6B66" stroke-width="1.6"></rect><path d="M7 9V6a3 3 0 016 0v3" stroke="#2E6B66" stroke-width="1.6"></path></svg>
+              <p style="font-size:13px;color:#2E6B66;line-height:1.45;margin:0;">Read-only. Sam sees the same archive. Pair with Sam again and it all reopens.</p>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 12px;">July 2026</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:12px;">
+              <div style="height:96px;background:repeating-linear-gradient(45deg,#E1EBE8,#E1EBE8 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 4px;">Hike to the overlook</p>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jul 12 · Discovery Park</p>
+                <div style="display:flex;gap:16px;margin-top:10px;"><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Sam: 5 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#2E6B66;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Jordan: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#B15366;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div></div>
+              </div>
+            </div>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:24px;">
+              <div style="height:96px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0 0 4px;">Botanical garden picnic</p>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jul 6 · Volunteer Park</p>
+                <div style="display:flex;gap:16px;margin-top:10px;"><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Sam: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#2E6B66;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">S</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div><div style="display:flex;align-items:center;gap:5px;" role="img" aria-label="Jordan: 4 of 5 stars"><div style="width:16px;height:16px;border-radius:50%;background:#B15366;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">J</div><div style="display:flex;gap:1px;"><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#B4842D" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg><svg width="11" height="11" viewBox="0 0 20 20" fill="#948D9E" aria-hidden="true"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg></div></div></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#B15366;margin:0 0 18px;">Solo — Riley (clay rose)</p>
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Timeline</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 24px;box-sizing:border-box;">
+            <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:32px;color:#211D2A;margin:0 0 4px;">Memories</h1>
+            <p style="font-size:14px;color:#5A5564;margin:0 0 22px;">2 dates, and counting.</p>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#5A5564;margin:0 0 12px;">June 2026</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;margin-bottom:16px;">
+              <div style="height:120px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Museum morning</p>
+                  <div style="display:flex;gap:1px;flex-shrink:0;margin-left:8px;">
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jun 30 · Frye Art Museum</p>
+              </div>
+            </div>
+
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:20px;overflow:hidden;">
+              <div style="height:120px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              <div style="padding:14px 16px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+                  <p style="font-family:'Fraunces',serif;font-weight:500;font-size:17px;color:#211D2A;margin:0;">Rainy-day bakery tour</p>
+                  <div style="display:flex;gap:1px;flex-shrink:0;margin-left:8px;">
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="12" height="12" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;margin:0;">Jun 14 · Ballard</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;">
+            <div style="display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.7);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.8);box-shadow:0 12px 28px rgba(20,16,28,0.16),inset 0 1px 0 rgba(255,255,255,0.7);">
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Discover</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Plan</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Review</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;background:#fff;color:#B15366;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.1);"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#B15366;"></div>Memories</div>
+              <div style="text-align:center;font-size:10px;padding:9px 14px;border-radius:999px;color:#5A5564;"><div style="width:18px;height:18px;margin:0 auto 3px;border-radius:50%;background:#DBD6E2;"></div>Us</div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Memory detail</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;box-sizing:border-box;">
+            <div style="height:260px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 8px,#FBFAFC 8px,#FBFAFC 16px);position:relative;">
+              <div style="position:absolute;top:58px;left:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 1L1 8l7 7" stroke="#5A5564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="position:absolute;top:58px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 13V3M6 7l4-4 4 4M4 13v3a2 2 0 002 2h8a2 2 0 002-2v-3" stroke="#5A5564" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+
+            <div style="padding:22px 20px 30px;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px;">
+                <p style="font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:#211D2A;margin:0;">Museum morning</p>
+                <div style="display:flex;align-items:center;gap:6px;background:#FBFAFC;border:1px solid #DBD6E2;border-radius:100px;padding:8px 14px;flex-shrink:0;margin-top:4px;">
+                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M10 13V3M6 7l4-4 4 4M4 13v3a2 2 0 002 2h8a2 2 0 002-2v-3" stroke="#B15366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span style="font-size:13px;font-weight:600;color:#B15366;">Publish</span>
+                </div>
+              </div>
+              <p style="font-size:14px;color:#5A5564;margin:0 0 20px;">Jun 30, 2026 · Frye Art Museum, Seattle</p>
+
+              <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:16px;padding:14px 16px;margin-bottom:24px;">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+                  <div style="width:20px;height:20px;border-radius:50%;background:#B15366;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;">R</div>
+                  <p style="font-size:13px;font-weight:600;color:#211D2A;margin:0;">You</p>
+                  <div style="display:flex;gap:1px;margin-left:2px;">
+                    <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="10" height="10" viewBox="0 0 20 20" fill="#B4842D"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                    <svg width="10" height="10" viewBox="0 0 20 20" fill="#948D9E"><path d="M10 1l2.6 5.9L19 7.6l-4.7 4.3 1.3 6.6L10 15.3 4.4 18.5l1.3-6.6L1 7.6l6.4-.7z"></path></svg>
+                  </div>
+                </div>
+                <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0;">Small but worth the trip — going back for the permanent collection next time.</p>
+              </div>
+
+              <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5A5564;margin:0 0 10px;">Photos</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <div style="aspect-ratio:1;border-radius:10px;background:repeating-linear-gradient(45deg,#F3E1E3,#F3E1E3 6px,#FBFAFC 6px,#FBFAFC 12px);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

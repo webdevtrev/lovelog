@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;}
+  a{color:#B15366;}
+  a:hover{color:#8f4152;}
+</style>
+</helmet>
+
+<div style="background:#EDEAF0;min-height:100vh;padding:56px 40px 110px;font-family:'Inter',sans-serif;box-sizing:border-box;">
+
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#5A5564;margin:0 0 8px;">Love Log · Us tab → Account</p>
+  <h1 style="font-family:'Fraunces',serif;font-weight:600;font-size:36px;letter-spacing:-0.5px;color:#211D2A;margin:0 0 10px;">Edit profile view</h1>
+  <p style="font-size:15px;color:#5A5564;max-width:600px;margin:0 0 48px;line-height:1.55;">Reached from the Account section of the Us tab: your name, handle, and color, plus relationship dates for paired users.</p>
+
+  <div style="display:flex;gap:32px;flex-wrap:wrap;">
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Edit profile</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 30px;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+              <span style="font-size:16px;color:#B15366;font-weight:600;">Cancel</span>
+              <span style="font-size:16px;color:#211D2A;font-weight:600;">Edit profile</span>
+              <span style="font-size:16px;color:#B15366;font-weight:700;">Save</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:28px;">
+              <div style="width:76px;height:76px;border-radius:50%;background:#B15366;color:#fff;font-family:'Fraunces',serif;font-size:28px;display:flex;align-items:center;justify-content:center;">J</div>
+              <p style="font-size:12px;color:#5A5564;margin:10px 0 0;">Your initial, in your color</p>
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Name</p>
+            <div style="background:#FBFAFC;border:1.5px solid #B15366;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px;color:#211D2A;">Jordan</div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Handle</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:24px;font-size:15px;color:#5A5564;">@jordan</div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 10px;">Color</p>
+            <div style="display:flex;gap:12px;margin-bottom:10px;">
+              <div style="flex:1;background:#FFFFFF;border:1.5px solid #B15366;border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;">
+                <div style="position:absolute;top:10px;right:10px;"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#B15366" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+                <div style="width:36px;height:36px;border-radius:50%;background:#B15366;box-shadow:0 0 0 3px #FBFAFC,0 0 0 5px #B15366;"></div>
+                <div style="text-align:center;"><p style="font-size:14px;font-weight:600;color:#211D2A;margin:0;">Clay rose</p><p style="font-size:12px;color:#5A5564;margin:2px 0 0;">You</p></div>
+              </div>
+              <div style="flex:1;background:#FFFFFF;border:1px solid #DBD6E2;border-radius:16px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;">
+                <div style="position:absolute;top:10px;right:10px;"></div>
+                <div style="width:36px;height:36px;border-radius:50%;background:#2E6B66;"></div>
+                <div style="text-align:center;"><p style="font-size:14px;font-weight:600;color:#211D2A;margin:0;">Harbor teal</p><p style="font-size:12px;color:#5A5564;margin:2px 0 0;">Sam</p></div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:#5A5564;line-height:1.45;margin:0 0 28px;">Picking harbor teal swaps colors with Sam for both of you.</p>
+
+            <div style="height:1px;background:#DBD6E2;margin-bottom:20px;"></div>
+            <p style="font-size:13px;color:#B15366;text-align:center;margin:0;">Sign out</p>
+          </div>
+        </div>
+      </x-import>
+    </div>
+
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5A5564;margin:0 0 10px;">Relationship dates</p>
+      <x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%;position:relative;background:#EDEAF0;overflow:hidden;">
+          <div style="height:100%;overflow-y:auto;padding:58px 20px 30px;box-sizing:border-box;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+              <div style="width:36px;height:36px;border-radius:50%;background:#FBFAFC;border:1px solid #DBD6E2;display:flex;align-items:center;justify-content:center;"><svg width="10" height="16" viewBox="0 0 10 16"><path d="M8 1L1 8l7 7" stroke="#5A5564" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+              <span style="font-size:16px;color:#211D2A;font-weight:600;">Relationship dates</span>
+              <span style="font-size:16px;color:#B15366;font-weight:700;">Save</span>
+            </div>
+
+            <p style="font-size:13px;color:#5A5564;line-height:1.5;margin:0 0 24px;">Your relationship stage — engaged, married — is figured out from these automatically, so they never disagree.</p>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Together since</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px;color:#211D2A;display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="14" rx="2" stroke="#5A5564" stroke-width="1.4" fill="none"></rect><path d="M2 8h16M6 2v4M14 2v4" stroke="#5A5564" stroke-width="1.4"></path></svg>
+              May 14, 2025
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Engaged on</p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px;color:#211D2A;display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="14" rx="2" stroke="#5A5564" stroke-width="1.4" fill="none"></rect><path d="M2 8h16M6 2v4M14 2v4" stroke="#5A5564" stroke-width="1.4"></path></svg>
+              July 7, 2026
+            </div>
+
+            <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:#5A5564;margin:0 0 8px;">Married on <span style="text-transform:none;">· optional</span></p>
+            <div style="background:#FBFAFC;border:1px solid #DBD6E2;border-radius:14px;padding:14px 16px;font-size:15px;color:#5A5564;display:flex;align-items:center;gap:8px;">
+              <svg width="14" height="14" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="14" rx="2" stroke="#5A5564" stroke-width="1.4" fill="none"></rect><path d="M2 8h16M6 2v4M14 2v4" stroke="#5A5564" stroke-width="1.4"></path></svg>
+              Not set
+            </div>
+          </div>
+        </div>
+      </x-import>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+</body>
+</html>

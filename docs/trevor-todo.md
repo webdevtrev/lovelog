@@ -1,0 +1,57 @@
+# Trevor's to-do list
+
+Things only you can do. Claude can't reach the Apple portal, the Supabase dashboard or your secrets. Updated 2026-12-02, after Phase 0.
+
+## 1. Supabase projects (P0.2)
+
+- [x] Create one Supabase project: **dev** (`lovelog`, ref `uwwylqjbdbnwkuynskrt`, us-east-2). Prod waits until the app is headed for the App Store, so for now dev is the only hosted project.
+- [x] `supabase link` the dev project (done 2026-12-02; the link state in `supabase/.temp` is gitignored). Claude's sessions never link or push to a prod project when one exists later.
+- [ ] Read the seven migrations in `supabase/migrations/`, especially `20261202000700_schema_gaps.sql` (RLS, RPC and privilege changes).
+- [x] Push to **dev**: all seven migrations applied in order on 2026-12-02. Checked afterwards: all 16 public tables have RLS, `anon` holds no table privileges or function execute rights, `authenticated` has no TRUNCATE/REFERENCES/TRIGGER, the `review-photos` bucket is private, the palette and categories rows are in, and the `purge-review-photos` cron job is active. `supabase test db --linked` doesn't work (pgTAP isn't installed on the hosted project and the runner misbehaves), so the 402 tests run locally only.
+- [ ] Point the app at the hosted dev project when you want to try it on a device: put its URL and anon key in `ios/Config/Dev.xcconfig` (gitignored). It currently holds the local stack's values, which the contract tests and Maestro need, so keep the hosted values in a separate file or swap them back afterwards. Leave `Prod.xcconfig` as placeholders until prod exists. Use `$(SLASH)$(SLASH)` in URLs; see `Example.xcconfig`.
+
+## 2. Photo purge job (migration 0600)
+
+- [x] `pg_cron` and `pg_net` enabled themselves during the push.
+- [x] (done 2026-12-02) Create the two Vault secrets named in the header of `20261202000600_schedule_photo_purge.sql` (`project_url`, `service_role_key`) on the dev project (and on prod later).
+- [x] (done 2026-12-02; manual call returned 200, removed 0) Deploy the `purge-photos` Edge Function (`supabase functions deploy purge-photos`).
+- [x] The `purge-review-photos` cron job exists and is active (secrets and deploy are in; check `cron.job_run_details` after the first hourly run).
+
+## 3. Sign in with Apple (P0.10)
+
+Follow `docs/apple-signin.md`.
+
+- [ ] Apple Developer: App ID `com.webdevtrev.lovelog` with Sign in with Apple, App Group `group.com.webdevtrev.lovelog`, signing for team `6ZF4B2HB26`.
+- [ ] Create the Sign in with Apple key (`.p8`; never commit it) and note the Key ID and Team ID.
+- [ ] Turn on the Apple provider in the dev Supabase project and add the secrets (repeat for prod later).
+- [ ] Set the Edge Function secrets the Apple token and account-deletion functions will need (Phase 1).
+
+## 4. Local tools
+
+- [ ] Xcode → Settings → Intelligence → turn on external agents, so the `xcode` MCP works.
+- [ ] Keep disk space in mind (about 3 GB free). Run `supabase stop` when you're done working.
+- [ ] Docker socket for new shells: `export PATH="$HOME/.orbstack/bin:$PATH" DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock`.
+- [ ] If you want the claude-design connection back, run `/design-login` (it was rejected with a 403).
+
+## 5. Git and CI
+
+- [ ] Decide whether Claude should commit Phase 0 (task-ID prefixed messages, P0.1 through P0.11). The app icon PNGs are still untracked.
+- [ ] Push to GitHub and watch the first CI run (`.github/workflows/ci.yml`). The `macos-26` runner and the `Dev.xcconfig` substitution step are unverified.
+
+## 6. Decisions still open (from `docs/data-model.md`)
+
+- [ ] Published posts of a deleted account stay up for now; revisit before launch.
+- [ ] The community average may include the original couple's ratings; confirm before Phase 7.
+- [ ] Either partner can delete a shared memory; the app must confirm clearly.
+- [ ] `suspended_at` is readable by everyone on `profiles`; fixing it is deferred to Phase 6.
+- [ ] Admins read every idea through the blanket `is_admin()` clause in `ideas: read`; confirm that's acceptable.
+
+## 7. Before any release
+
+- [ ] Create the prod Supabase project, push the migrations after reading them, repeat the Vault secrets, Apple provider and Edge Function deploys there, and fill in `Prod.xcconfig`.
+- [ ] Real-device testing (Sign in with Apple, photos, VoiceOver, Dynamic Type XL, airplane mode, small screen).
+- [ ] Never ship the debug `-uiTestUser` sign-in. It is compiled out of Release builds; check that once on a Release archive.
+
+## How to use this list
+
+Claude keeps working through the plan in order and skips the items above. Tell it when one is done and it will pick up what that unlocks.
