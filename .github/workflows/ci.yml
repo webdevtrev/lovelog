@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 9 * * *"   # nightly: every Maestro flow
+
+jobs:
+  database:
+    name: pgTAP
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - run: supabase start -x studio,imgproxy,logflare,vector,edge-runtime
+      # pgTAP assumes an empty database, so skip the demo seed.
+      - run: supabase db reset --no-seed
+      - run: supabase test db
+
+  ios:
+    name: Swift tests + Maestro
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          brew install xcodegen supabase/tap/supabase
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Local Supabase with seed data
+        run: |
+          supabase start -x studio,imgproxy,logflare,vector,edge-runtime
+          supabase db reset
+          supabase status -o env > "$RUNNER_TEMP/supabase.env"
+      - name: Dev config
+        run: |
+          ANON=$(grep '^ANON_KEY=' "$RUNNER_TEMP/supabase.env" | cut -d= -f2 | tr -d '"')
+          cp ios/Config/Example.xcconfig ios/Config/Dev.xcconfig
+          sed -i '' "s|^SUPABASE_URL *=.*|SUPABASE_URL = http:\$(SLASH)/127.0.0.1:54321|; s|^SUPABASE_ANON_KEY *=.*|SUPABASE_ANON_KEY = $ANON|" ios/Config/Dev.xcconfig
+      - name: Generate project
+        run: cd ios && xcodegen generate
+      - name: Swift tests (unit, snapshot, contract)
+        run: |
+          xcodebuild test -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+      - name: Maestro flows (smoke now; flows 1–2 once they exist)
+        run: |
+          xcodebuild build -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev -derivedDataPath build \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+          xcrun simctl boot "iPhone 17 Pro" || true
+          xcrun simctl install booted build/Build/Products/Debug-Dev-iphonesimulator/LoveLog.app
+          maestro test maestro/flows

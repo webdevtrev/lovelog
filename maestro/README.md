@@ -1,0 +1,15 @@
+# Maestro flows
+
+Flows live in `maestro/flows/` (numbered like the ten in `docs/build-plan.md`; `00-smoke.yaml` is the Phase 0 stand-in for flow 1). They run against the **local** Supabase stack with the demo seed:
+
+```sh
+supabase start && supabase db reset        # seed loads here
+xcodebuild build -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev -destination 'id=<simulator id>'
+xcrun simctl install <simulator id> <DerivedData>/Build/Products/Debug-Dev-iphonesimulator/LoveLog.app
+maestro --device <simulator id> test maestro/flows
+```
+
+- Launch with `arguments: { uiTestUser: jordan }` to sign in as a seeded person (debug builds only; see `ios/LoveLog/App/DebugSignIn.swift`).
+- Flows change data, so run `supabase db reset` between full runs.
+- `maestro/partner/partner.mjs` plays the second person (invite, respond, review, reset) through the same API the app uses. It refuses to run against a hosted project.
+- **pgTAP needs an empty database:** use `supabase db reset --no-seed` before `supabase test db`, then `supabase db reset` again to get the demo data back.

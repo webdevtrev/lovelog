@@ -1,0 +1,20 @@
+# Smoke test: the debug build launches, signs in as a seeded person and reaches the local Supabase.
+# Flow 1 (sign in -> onboarding -> tabs) replaces this once the app shell exists (P1.2).
+appId: com.webdevtrev.lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- assertVisible:
+    id: component-catalog
+- extendedWaitUntil:
+    visible: "Signed in as Jordan.*"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Supabase reachable.*"
+    timeout: 10000
+- tapOn:
+    id: catalog-person-color
+- assertVisible:
+    id: catalog-primary
