@@ -1,0 +1,125 @@
+name: LoveLog
+options:
+  bundleIdPrefix: com.webdevtrev
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: 6ZF4B2HB26
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+configs:
+  Debug-Dev: debug
+  Release-Dev: release
+  Debug-Prod: debug
+  Release-Prod: release
+configFiles:
+  Debug-Dev: Config/Dev.xcconfig
+  Release-Dev: Config/Dev.xcconfig
+  Debug-Prod: Config/Prod.xcconfig
+  Release-Prod: Config/Prod.xcconfig
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.0.0
+  Nuke:
+    url: https://github.com/kean/Nuke
+    from: 12.0.0
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: 1.17.0
+targets:
+  LoveLog:
+    type: application
+    platform: iOS
+    sources:
+      - LoveLog
+    dependencies:
+      - package: Supabase
+      - package: Nuke
+        product: NukeUI
+      - target: LoveLogWidgets
+    entitlements:
+      path: LoveLog/LoveLog.entitlements
+    info:
+      path: LoveLog/Info.plist
+      properties:
+        CFBundleDisplayName: Love Log
+        UILaunchScreen: {}
+        SUPABASE_URL: $(SUPABASE_URL)
+        SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.webdevtrev.lovelog
+            CFBundleURLSchemes: [lovelog]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        UIAppFonts: [Fraunces.ttf, Inter.ttf, IBMPlexMono-Regular.ttf, IBMPlexMono-Medium.ttf]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug-Dev:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+        Debug-Prod:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+  LoveLogWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - LoveLogWidgets
+    entitlements:
+      path: LoveLogWidgets/LoveLogWidgets.entitlements
+    info:
+      path: LoveLogWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Love Log
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog.widgets
+        GENERATE_INFOPLIST_FILE: NO
+  LoveLogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - LoveLogTests
+    dependencies:
+      - target: LoveLog
+      - package: SnapshotTesting
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  LoveLog-Dev:
+    build:
+      targets:
+        LoveLog: all
+        LoveLogTests: [test]
+    run:
+      config: Debug-Dev
+    test:
+      config: Debug-Dev
+      targets: [LoveLogTests]
+    profile:
+      config: Release-Dev
+    archive:
+      config: Release-Dev
+  LoveLog-Prod:
+    build:
+      targets:
+        LoveLog: all
+    run:
+      config: Release-Prod
+    profile:
+      config: Release-Prod
+    archive:
+      config: Release-Prod
