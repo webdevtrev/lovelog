@@ -154,7 +154,7 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 
 ### Phase 2 — Solo loop (Plan → lived → reflect)
 
-- [ ] **P2.1 Tab shell.** `TabView` with Discover, Plan, Review, Memories, Us; tint = my color; quiet gold dot on Review from the `pending_reviews` count; Discover placeholder.
+- [x] **P2.1 Tab shell.** `TabView` with Discover, Plan, Review, Memories, Us; tint = my color; quiet gold dot on Review from the `pending_reviews` count; Discover placeholder.
 - [ ] **P2.2 Place search.** `MKLocalSearchCompleter` with debounce → `MKLocalSearch` for name, address, coordinates.
 - [ ] **P2.3 New / edit idea sheet.** Title, description, category, place, optional date; saves solo or to my couple automatically.
 - [ ] **P2.4 Plan list.** Upcoming (scheduled first, then newest) and Lived groups; IdeaCard; pull-to-refresh; empty state.
