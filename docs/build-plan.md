@@ -147,8 +147,8 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 - [x] **P1.2 `RootView`.** No session → welcome; no profile or `onboarding_step <> 'done'` → onboarding; else tabs. Sign-out and deletion route through it.
 - [x] **P1.3 Onboarding.** Name (prefilled) → handle with debounced `handle_available` → color (two cards; `set_my_color`) → pair step with three exits: send request, add partner on this phone, skip.
 - [x] **P1.4 Edit profile.** Name, handle, color, with the swap note when paired.
-- [ ] **P1.5 Delete account.** Typed confirmation → Edge Function revokes the Apple token (Apple requires this for Sign in with Apple apps) → `delete_my_account()` → local sign-out.
-- [ ] **P1.6 Sign out** clears stores, image cache and Keychain session.
+- [x] **P1.5 Delete account.** Typed confirmation → Edge Function revokes the Apple token (Apple requires this for Sign in with Apple apps) → `delete_my_account()` → local sign-out.
+- [x] **P1.6 Sign out** clears stores, image cache and Keychain session.
 
 **Done when:** Maestro flow 1 (sign in → onboarding → tabs) and flow 10 (delete account) pass.
 

@@ -26,6 +26,14 @@ struct AuthAPI: Sendable {
         }
     }
 
+    /// Hands Apple's one-time authorization code to the `apple-token` Edge Function, which keeps the refresh token
+    /// so account deletion can revoke it. Best effort: callers ignore failures.
+    func storeAppleToken(authorizationCode: String) async throws {
+        try await client.perform {
+            try await client.functions.invoke("apple-token", options: FunctionInvokeOptions(body: ["authorizationCode": authorizationCode]))
+        }
+    }
+
     /// The name Apple gave on first sign-in, for prefilling onboarding.
     func appleProvidedName() async throws -> String? {
         try await client.perform {
@@ -306,9 +314,10 @@ struct CommunityAPI: Sendable {
 struct AccountAPI: Sendable {
     let client: SupabaseClient
 
-    /// Deletes the signed-in person's account. The Apple token is revoked first by an Edge Function (P1.5).
+    /// Deletes the signed-in person's account. The `delete-account` Edge Function revokes the Apple token first
+    /// (and refuses to delete if Apple can't be reached, so the person can retry), then runs `delete_my_account()`.
     func deleteMyAccount() async throws {
-        try await client.perform { _ = try await client.rpc("delete_my_account").execute() }
+        try await client.perform { try await client.functions.invoke("delete-account") }
     }
 }
 

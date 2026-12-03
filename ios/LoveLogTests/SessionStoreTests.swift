@@ -84,3 +84,38 @@ struct SessionStoreTests {
         #expect(session.phase == .signedOut)
     }
 }
+
+@MainActor
+@Suite(.serialized, .enabled(if: SeedDB.isReachable && SeedDB.functionsServed, "needs `supabase start` and `supabase functions serve`"))
+struct DeleteAccountTests {
+    private func onboardedPerson() async throws -> (SessionStore, String) {
+        let tag = UUID().uuidString.prefix(8).lowercased()
+        let email = "del-\(tag)@lovelog.test"
+        let client = Backend.makeClient(authStorage: MemoryAuthStorage())
+        _ = try await client.auth.signUp(email: email, password: SeedDB.password)
+        let session = SessionStore(client: client)
+        await session.restore()
+        let profile = try await session.apis.profiles.createProfile(
+            authUserId: try #require(client.auth.currentUser?.id), name: "Gone", handle: "del\(tag)", onboardingStep: .done)
+        session.adopt(profile)
+        return (session, email)
+    }
+
+    @Test func deletingTheAccountEndsTheSessionAndTheLoginStopsWorking() async throws {
+        let (session, email) = try await onboardedPerson()
+        #expect(await session.deleteAccount() == nil)
+        #expect(session.phase == .signedOut)
+        #expect(session.palette.isEmpty)
+
+        let other = Backend.makeClient(authStorage: MemoryAuthStorage())
+        await #expect(throws: (any Error).self) { try await other.auth.signIn(email: email, password: SeedDB.password) }
+    }
+
+    @Test func aFailedDeleteLeavesThePersonSignedIn() async throws {
+        let (session, _) = try await onboardedPerson()
+        try await session.client.auth.signOut(scope: .local)      // no valid session: the function must refuse
+        let error = await session.deleteAccount()
+        #expect(error != nil)
+        #expect(session.phase != .signedOut)
+    }
+}

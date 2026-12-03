@@ -33,6 +33,7 @@ final class OnboardingStore {
     private var handleTask: Task<Void, Never>?
     private var searchTask: Task<Void, Never>?
     private var handleEdited = false
+    private var lastSuggestion = ""
 
     init(session: SessionStore, profile: Profile?) {
         self.session = session
@@ -65,13 +66,14 @@ final class OnboardingStore {
     }
 
     func handleChanged() {
-        handleEdited = true
+        if handle != lastSuggestion { handleEdited = true }   // our own suggestion echoing back isn't the person typing
         checkHandle()
     }
 
     private func suggestHandle() {
         let folded = name.folding(options: .diacriticInsensitive, locale: .current).lowercased()
         let suggestion = String(folded.filter { $0.isASCII && ($0.isLetter || $0.isNumber) }.prefix(30))
+        lastSuggestion = suggestion
         handle = suggestion
         checkHandle()
     }

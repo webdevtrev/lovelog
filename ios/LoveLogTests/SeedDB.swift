@@ -45,6 +45,24 @@ enum SeedDB {
         return reached.value
     }()
 
+    /// True when `supabase functions serve` is running, so Edge Function tests can run; they're skipped otherwise.
+    static let functionsServed: Bool = {
+        var request = URLRequest(url: AppConfig.supabaseURL.appendingPathComponent("functions/v1/delete-account"))
+        request.httpMethod = "POST"
+        request.setValue(AppConfig.supabaseAnonKey, forHTTPHeaderField: "apikey")
+        request.setValue("Bearer \(AppConfig.supabaseAnonKey)", forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = 4
+        let semaphore = DispatchSemaphore(value: 0)
+        let reached = LockedBox(false)
+        URLSession.shared.dataTask(with: request) { data, response, _ in
+            let body = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+            reached.value = (response as? HTTPURLResponse)?.statusCode == 401 && body.contains("not signed in")
+            semaphore.signal()
+        }.resume()
+        _ = semaphore.wait(timeout: .now() + 5)
+        return reached.value
+    }()
+
     struct Session {
         let client: SupabaseClient
         let apis: APIs

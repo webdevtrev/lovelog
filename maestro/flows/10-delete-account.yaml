@@ -1,0 +1,50 @@
+# Flow 10 (P1.5): delete the account with a typed confirmation, land on the welcome screen.
+# Needs `supabase functions serve` running. Creates its own brand-new account, so the seed is untouched.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: new
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-1
+    timeout: 15000
+- tapOn:
+    id: onboarding-name
+- inputText: Gone
+- extendedWaitUntil:
+    visible: "That handle is yours."
+    timeout: 8000
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-2
+    timeout: 8000
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-3
+    timeout: 8000
+- tapOn:
+    id: onboarding-skip
+- tapOn:
+    id: onboarding-start
+- extendedWaitUntil:
+    visible:
+      id: main-tabs
+    timeout: 8000
+- tapOn: "Us"
+- tapOn:
+    id: us-delete-account
+- assertVisible:
+    id: delete-account
+- tapOn:
+    id: delete-account-confirm
+- inputText: delete
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Sign in with Apple"
+    timeout: 15000

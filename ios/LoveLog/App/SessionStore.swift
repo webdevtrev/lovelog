@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Nuke
 import Supabase
 
 /// Where the app should be, decided from the session and the profile. Pure, so it is easy to test.
@@ -84,6 +85,9 @@ final class SessionStore {
         do {
             let userId = try await apis.auth.signInWithApple(credential, rawNonce: rawNonce)
             await load(authUserId: userId)
+            if let code = credential.authorizationCode {
+                Task { [apis] in try? await apis.auth.storeAppleToken(authorizationCode: code) }   // best effort, never blocks sign-in
+            }
             return nil
         } catch {
             return AppError(error)
@@ -102,8 +106,29 @@ final class SessionStore {
 
     func signOut() async {
         await apis.auth.signOut()
-        palette = []
+        clearLocalData()
         phase = .signedOut
+    }
+
+    /// Deletes the account on the server (Apple token revoked first), then clears this phone. Returns nil on success.
+    func deleteAccount() async -> AppError? {
+        do {
+            try await apis.account.deleteMyAccount()
+        } catch {
+            return AppError(error)
+        }
+        await apis.auth.signOut()
+        clearLocalData()
+        phase = .signedOut
+        return nil
+    }
+
+    /// Nothing of the previous person may survive on the phone: the palette, cached photos and URL responses.
+    /// (The Keychain session is removed by sign-out itself.)
+    private func clearLocalData() {
+        palette = []
+        ImagePipeline.shared.cache.removeAll()
+        URLCache.shared.removeAllCachedResponses()
     }
 
     private func load(authUserId: UUID) async {
@@ -127,7 +152,7 @@ final class SessionStore {
     }
 
     private func handleSignedOut() {
-        palette = []
+        clearLocalData()
         phase = .signedOut
     }
 }

@@ -25,7 +25,8 @@ Follow `docs/apple-signin.md`.
 - [ ] Create the Sign in with Apple key (`.p8`; never commit it) and note the Key ID and Team ID.
 - [ ] Turn on the Apple provider in the dev Supabase project: Enabled, Client IDs `webdevtrev.Lovelog,com.webdevtrev.lovelog`, Secret Key empty (details in `docs/apple-signin.md`). Repeat for prod later.
 - [ ] Registered App IDs for the widget and tests: Xcode's automatic signing should register `webdevtrev.Lovelog.widgets` on first device build; check it has the App Group.
-- [ ] Set the Edge Function secrets the Apple token and account-deletion functions will need (Phase 1).
+- [ ] Set the Edge Function secrets for `apple-token` and `delete-account` on the dev project: `supabase secrets set APPLE_TEAM_ID=6ZF4B2HB26 APPLE_KEY_ID=WNFA7P4YYZ APPLE_CLIENT_ID=webdevtrev.Lovelog APPLE_PRIVATE_KEY="$(cat /path/to/AuthKey_WNFA7P4YYZ.p8)"` (Claude never sees the `.p8`). Without them, accounts that signed in with Apple can't be deleted (the function refuses rather than skip the revoke).
+- [ ] Deploy both: `supabase functions deploy apple-token delete-account` (JWT verification stays on; unlike `purge-photos`, no `--no-verify-jwt`). Both are tested locally against a stub Apple server only; try a real sign-in and delete on a device.
 
 ## 4. Local tools
 

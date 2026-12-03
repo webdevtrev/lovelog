@@ -4,6 +4,7 @@ import SwiftUI
 struct UsView: View {
     @Environment(SessionStore.self) private var session
     @State private var editing = false
+    @State private var deleting = false
 
     var body: some View {
         NavigationStack {
@@ -34,6 +35,10 @@ struct UsView: View {
                     }
                     .buttonStyle(.plain).accessibilityIdentifier("us-edit-profile")
                     AppButton(title: "Sign out", kind: .text, id: "us-sign-out") { Task { await session.signOut() } }
+                    Divider().overlay(Palette.hairline)
+                    Button("Delete account", role: .destructive) { deleting = true }
+                        .font(AppFont.label).foregroundStyle(Palette.destructive)
+                        .frame(minHeight: Hit.minimum).accessibilityIdentifier("us-delete-account")
                 }
                 .padding(Spacing.m)
             }
@@ -42,6 +47,7 @@ struct UsView: View {
             .navigationBarTitleDisplayMode(.large)
         }
         .sheet(isPresented: $editing) { EditProfileView() }
+        .sheet(isPresented: $deleting) { DeleteAccountView() }
         .accessibilityIdentifier("tab-us")
     }
 }

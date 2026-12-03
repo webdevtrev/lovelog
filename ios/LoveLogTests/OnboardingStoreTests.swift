@@ -69,6 +69,22 @@ struct OnboardingStoreTests {
         #expect(partner.first?.color == "rose")             // the color Quinn didn't pick
     }
 
+    @Test func theSuggestedHandleFollowsTheNameUntilThePersonEditsIt() async throws {
+        let (session, _) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        for typed in ["Q", "Qu", "Quinn"] {
+            store.name = typed
+            store.nameChanged()
+            store.handleChanged()        // the view's onChange echoing the suggestion back
+        }
+        #expect(store.handle == "quinn")
+        store.handle = "mine"
+        store.handleChanged()
+        store.name = "Quinn Lee"
+        store.nameChanged()
+        #expect(store.handle == "mine")
+    }
+
     @Test func aTakenHandleIsReportedAndBlocksContinue() async throws {
         let (session, _) = try await freshSession()
         let store = OnboardingStore(session: session, profile: nil)
