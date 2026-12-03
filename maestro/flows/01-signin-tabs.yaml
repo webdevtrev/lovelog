@@ -17,7 +17,7 @@ appId: webdevtrev.Lovelog
 - assertVisible: "Us"
 - tapOn: "Us"
 - assertVisible:
-    id: us-empty
+    id: us-profile-card
 - tapOn:
     id: us-sign-out
 # the Apple button is UIKit-hosted, so Maestro sees its label rather than the accessibility id

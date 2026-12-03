@@ -62,7 +62,7 @@ private struct StepFrame<Content: View, Footer: View>: View {
     }
 }
 
-private struct ErrorLine: View {
+struct ErrorLine: View {
     let error: AppError?
     var body: some View {
         if let error {
@@ -73,7 +73,7 @@ private struct ErrorLine: View {
     }
 }
 
-private struct FieldLabel: View {
+struct FieldLabel: View {
     let text: String
     var body: some View { Text(text.uppercased()).font(AppFont.badge).foregroundStyle(Palette.inkSoft).tracking(0.8) }
 }
@@ -118,7 +118,7 @@ private struct NameStep: View {
     }
 }
 
-private struct HandleHint: View {
+struct HandleHint: View {
     let status: HandleStatus
     var body: some View {
         let (text, color): (String, Color) = switch status {
@@ -134,7 +134,7 @@ private struct HandleHint: View {
     }
 }
 
-private extension View {
+extension View {
     func fieldStyle() -> some View {
         self.font(AppFont.body).foregroundStyle(Palette.ink)
             .padding(.horizontal, Spacing.m).frame(minHeight: 52)

@@ -19,9 +19,7 @@ struct MainTabView: View {
                 PlaceholderTab(title: "Memories", message: "Reviewed dates and their photos will collect here.", id: "memories")
             }
             Tab("Us", systemImage: "heart") {
-                PlaceholderTab(title: "Us", message: "Your profile and your partner live here.", id: "us") {
-                    AppButton(title: "Sign out", kind: .secondary, id: "us-sign-out") { Task { await session.signOut() } }
-                }
+                UsView()
             }
         }
         .tint(session.personColor.color)

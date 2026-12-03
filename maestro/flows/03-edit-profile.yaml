@@ -1,0 +1,31 @@
+# P1.4: edit name and color from the Us tab.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible:
+      id: main-tabs
+    timeout: 15000
+- tapOn: "Us"
+- tapOn:
+    id: us-edit-profile
+- extendedWaitUntil:
+    visible:
+      id: edit-profile-name
+    timeout: 5000
+- tapOn:
+    id: edit-profile-color-teal
+- tapOn:
+    id: edit-profile-name
+- eraseText: 20
+- inputText: Riley R
+- tapOn:
+    id: edit-profile-save
+- extendedWaitUntil:
+    visible: "Riley R"
+    timeout: 5000
+- assertVisible:
+    id: us-profile-card
