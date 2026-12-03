@@ -155,7 +155,8 @@ struct IdeaDetailView: View {
                 note("You haven't reviewed yet", id: "review-mine-missing")
                 if canEdit { AppButton(title: "Write review", fullWidth: true, id: "idea-write-review") { reviewing = true } }
                 if let partner = session.partner, idea.coupleId != nil {
-                    note("\(partner.name)'s review stays hidden until you've saved yours", id: "review-partner-hidden")
+                    note(ReviewText.partnerStatus(partner.name, reviewed: store.reviewedBy.map { $0.contains(partner.id) }),
+                         id: "review-partner-status")
                 }
             } else if let partner = session.partner, idea.coupleId != nil, !reviews.contains(where: { $0.authorId == partner.id }) {
                 note("\(partner.name) hasn't reviewed yet", id: "review-partner-missing")

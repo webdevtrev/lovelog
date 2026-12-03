@@ -1,6 +1,6 @@
 # Love Log — Postgres data model (draft 1)
 
-Migrations live in `supabase/migrations/` (timestamped; referred to below as 0001–0006): `0001_love_log_schema.sql` (tables), `0002_love_log_functions.sql` (helpers + RPCs + derived reads), `0003_love_log_rls.sql` (row-level security), `0004_moderation_and_account_deletion.sql` (web admin moderation + account deletion), `0005_photo_storage.sql` (photo bucket + storage rules + purge queue), `0006_schedule_photo_purge.sql` (hourly cleanup job), `0007_schema_gaps.sql` (private ideas, search/handle RPCs, `apple_tokens`, one-active-couple guard, photo consent). Edge Function: `supabase/functions/purge-photos/index.ts`. Tested end-to-end on Postgres 16 + PostGIS with stubbed Supabase `auth` and `storage` schemas.
+Migrations live in `supabase/migrations/` (timestamped; referred to below as 0001–0006): `0001_love_log_schema.sql` (tables), `0002_love_log_functions.sql` (helpers + RPCs + derived reads), `0003_love_log_rls.sql` (row-level security), `0004_moderation_and_account_deletion.sql` (web admin moderation + account deletion), `0005_photo_storage.sql` (photo bucket + storage rules + purge queue), `0006_schedule_photo_purge.sql` (hourly cleanup job), `0007_schema_gaps.sql` (private ideas, search/handle RPCs, `apple_tokens`, one-active-couple guard, photo consent). `20261203000100_review_status.sql` (0008: `reviewed_by`). Edge Function: `supabase/functions/purge-photos/index.ts`. Tested end-to-end on Postgres 16 + PostGIS with stubbed Supabase `auth` and `storage` schemas.
 
 ## ERD
 
@@ -83,6 +83,7 @@ erDiagram
 | Mark done (either partner, unscheduled ok) | `complete_idea()` |
 | Needs review is computed | `pending_reviews` view (includes offline partner, excludes archive) |
 | Partner's review hidden until yours is saved | reviews SELECT policy via `has_reviewed()` |
+| But you can see that they've reviewed | `reviewed_by(ideas)` (0008): who has reviewed, nothing else; participants only, archive included |
 | Publish with photos from either review | `publish_idea(idea, photo_ids)`; `idea_shared_photos` |
 | Community stats (adds, completed, views, avg) | `community_stats()`; avg spans original + copies |
 | Discover list/map, nearest sort | `discover_ideas(near, radius)`; GiST index on published locations |

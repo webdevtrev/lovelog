@@ -113,6 +113,22 @@ struct ReviewFlowTests {
         try await riley.apis.ideas.delete(id: idea.id)
     }
 
+    @Test func samLearnsThatJordanReviewedButNotWhatTheySaid() async throws {
+        let sam = try await session("sam")
+        let list = ReviewStore()
+        await list.refresh(session: sam)
+        #expect(list.reviewers?[SeedDB.Idea.pottery] == [SeedDB.Person.jordan])
+        let detail = IdeaDetailStore(idea: try await sam.apis.ideas.idea(id: SeedDB.Idea.pottery))
+        await detail.load(session: sam)
+        #expect(detail.reviewedBy == [SeedDB.Person.jordan] && detail.reviews.value?.isEmpty == true)
+    }
+
+    @Test func nothingIsClaimedWhenTheAnswerIsUnknown() {
+        #expect(ReviewText.partnerStatus("Sam", reviewed: nil).contains("stays hidden"))
+        #expect(ReviewText.partnerStatus("Sam", reviewed: true).hasPrefix("Sam reviewed"))
+        #expect(ReviewText.partnerStatus("Sam", reviewed: false) == "Sam hasn't reviewed yet")
+    }
+
     @Test func aRefusedReviewSavesNothing() async throws {
         let riley = try await session("riley")
         let created = try await riley.apis.ideas.create(NewIdea(creatorId: try #require(riley.profile?.id), title: "Not lived yet"))

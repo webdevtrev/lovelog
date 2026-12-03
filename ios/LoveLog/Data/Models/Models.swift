@@ -191,6 +191,12 @@ struct PendingReview: Codable, Sendable, Hashable, Identifiable {
     var id: String { "\(ideaId)-\(reviewerId)" }
 }
 
+/// A row of `reviewed_by()`: the fact that someone has reviewed, nothing about what they said.
+struct ReviewMarker: Codable, Sendable, Hashable {
+    var ideaId: UUID
+    var authorId: UUID
+}
+
 struct CommunityStats: Codable, Sendable, Hashable {
     var addedCount: Int
     var completedCount: Int

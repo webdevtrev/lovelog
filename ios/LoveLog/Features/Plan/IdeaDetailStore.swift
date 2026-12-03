@@ -7,6 +7,8 @@ final class IdeaDetailStore {
     /// Only what I'm allowed to read: a partner's review appears after I've saved mine.
     private(set) var reviews: Loadable<[Review]> = .idle
     private(set) var isWorking = false
+    /// Everyone who has reviewed, readable or not. nil when that couldn't be asked.
+    private(set) var reviewedBy: Set<UUID>?
     private(set) var error: AppError?
     private(set) var isDeleted = false
 
@@ -30,6 +32,7 @@ final class IdeaDetailStore {
             if idea.status == .completed {
                 if reviews.value == nil { reviews = .loading }
                 reviews = .loaded(try await session.apis.reviews.reviews(ideaIds: [idea.id]))
+                reviewedBy = (try? await session.apis.reviews.reviewedBy(ideaIds: [idea.id])).map { Set($0.map(\.authorId)) }
             }
         } catch {
             if idea.status == .completed, reviews.value == nil { reviews = .failed(AppError(error)) }

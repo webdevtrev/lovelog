@@ -41,7 +41,7 @@ struct ReviewView: View {
                 ForEach(ideas) { idea in
                     Button { reviewing = idea } label: {
                         IdeaCard(title: idea.title,
-                                 meta: idea.completedAt.map { "Completed \(IdeaText.shortDate($0))" } ?? "Completed",
+                                 meta: meta(idea),
                                  badge: Badge(text: "needs review", style: .needsReview),
                                  creatorColor: PersonColor.named(session.person(idea.creatorId)?.color ?? "", palette: session.palette),
                                  id: "review-card-\(idea.id.uuidString.lowercased())")
@@ -50,5 +50,11 @@ struct ReviewView: View {
                 }
             }
         }
+    }
+
+    private func meta(_ idea: Idea) -> String {
+        let partner = idea.coupleId != nil && idea.coupleId == session.couple?.id ? session.partner : nil
+        let reviewed = partner.flatMap { partner in store.reviewers.map { $0[idea.id]?.contains(partner.id) == true } }
+        return ReviewText.cardLine(idea, partnerName: partner?.name, partnerReviewed: reviewed)
     }
 }

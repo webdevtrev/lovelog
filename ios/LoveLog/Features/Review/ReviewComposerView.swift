@@ -8,6 +8,7 @@ struct ReviewComposerView: View {
     @State private var picked: [PhotosPickerItem] = []
     @State private var isPreparing = false
     @State private var savedTick = 0
+    @State private var partnerReviewed: Bool?
 
     init(idea: Idea) { _store = State(initialValue: ReviewComposerStore(idea: idea)) }
 
@@ -20,7 +21,7 @@ struct ReviewComposerView: View {
                     Text(store.idea.title).font(AppFont.section).foregroundStyle(Palette.ink)
                     Text(ReviewText.completed(store.idea)).font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                     if let partner = session.partner, store.idea.coupleId != nil {
-                        Text("You'll see \(partner.name)'s rating and thoughts once you've saved yours.")
+                        Text(ReviewText.composerNote(partner.name, reviewed: partnerReviewed))
                             .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                             .padding(Spacing.m)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -61,6 +62,11 @@ struct ReviewComposerView: View {
         .interactiveDismissDisabled(store.isSaving)
         .sensoryFeedback(.success, trigger: savedTick)
         .onChange(of: picked) { Task { await takePicked() } }
+        .task {
+            guard let partner = session.partner, store.idea.coupleId != nil,
+                  let markers = try? await session.apis.reviews.reviewedBy(ideaIds: [store.idea.id]) else { return }
+            partnerReviewed = markers.contains { $0.authorId == partner.id }
+        }
     }
 
     private var photoStrip: some View {
@@ -135,6 +141,27 @@ enum ReviewText {
     static func completed(_ idea: Idea) -> String {
         [idea.completedAt.map { "Completed \(IdeaText.shortDate($0))" } ?? "Completed", idea.placeName]
             .compactMap { $0 }.joined(separator: " · ")
+    }
+
+    /// "Completed Jul 12 · Sam already reviewed". `partnerReviewed` is nil when unknown or there's no partner.
+    static func cardLine(_ idea: Idea, partnerName: String?, partnerReviewed: Bool?) -> String {
+        let done = idea.completedAt.map { "Completed \(IdeaText.shortDate($0))" } ?? "Completed"
+        guard let partnerName, let partnerReviewed else { return done }
+        return "\(done) · \(partnerReviewed ? "\(partnerName) already reviewed" : "waiting on both of you")"
+    }
+
+    static func composerNote(_ name: String, reviewed: Bool?) -> String {
+        reviewed == true ? "\(name) has reviewed this one. You'll see their rating and thoughts once you save yours."
+                         : "You'll see \(name)'s rating and thoughts once you've saved yours."
+    }
+
+    /// The line on idea detail while I haven't reviewed.
+    static func partnerStatus(_ name: String, reviewed: Bool?) -> String {
+        switch reviewed {
+        case true?: "\(name) reviewed · you'll see it after you add yours"
+        case false?: "\(name) hasn't reviewed yet"
+        case nil: "\(name)'s review stays hidden until you've saved yours"
+        }
     }
 
     static func waiting(_ count: Int) -> String {

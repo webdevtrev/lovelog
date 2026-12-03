@@ -51,8 +51,9 @@ Follow `docs/apple-signin.md`.
 
 ## 6b. From Phase 2 (2026-12-03)
 
-- [ ] The mockups say "Sam already reviewed" before you've saved yours, but row-level security hides that fact. The app says the partner's review stays hidden instead. Showing "already reviewed" needs a new migration (a small RPC returning only yes/no); decide if you want it.
-- [ ] Memories lists dates **you** have reviewed (the Memories mockup says "only fully reviewed dates"; flow 2 and the plan's "my rating" point the other way). Confirm.
+- [x] "Sam already reviewed": yes (decided 2026-12-03). Built as `reviewed_by()`.
+- [ ] Read `supabase/migrations/20261203000100_review_status.sql`, then apply it to dev with `supabase db push`. Until then the hosted app falls back to "stays hidden until you've saved yours".
+- [x] Memories lists dates you've reviewed; a partner who still owes a review finds it in their Review tab (confirmed 2026-12-03).
 - [ ] A partner on this phone has no way to review until Phase 3, so the Review list and dot count only your own reviews for now.
 - [ ] Saved reviews can't be edited yet (not listed in any Phase 2 task).
 - [ ] Device checks: airplane mode on every tab, calendar permission, camera-roll photos (HEIC), VoiceOver.

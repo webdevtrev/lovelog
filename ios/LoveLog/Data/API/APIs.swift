@@ -241,6 +241,12 @@ struct ReviewsAPI: Sendable {
         try await client.perform { try await client.from("pending_reviews").select().execute().value }
     }
 
+    /// Who has reviewed these dates of mine, including a partner whose review I can't read yet.
+    func reviewedBy(ideaIds: [UUID]) async throws -> [ReviewMarker] {
+        let args: RPCArgs = ["p_ideas": .uuids(ideaIds)]
+        return try await client.perform { try await client.rpc("reviewed_by", params: args).execute().value }
+    }
+
     /// Reviews I'm allowed to read; a partner's appears only after I've saved mine.
     func reviews(ideaIds: [UUID]) async throws -> [Review] {
         try await client.perform {
