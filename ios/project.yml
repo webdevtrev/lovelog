@@ -1,6 +1,6 @@
 name: LoveLog
 options:
-  bundleIdPrefix: com.webdevtrev
+  bundleIdPrefix: webdevtrev
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -46,6 +46,9 @@ targets:
       - target: LoveLogWidgets
     entitlements:
       path: LoveLog/LoveLog.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        com.apple.security.application-groups: [group.com.webdevtrev.lovelog]
     info:
       path: LoveLog/Info.plist
       properties:
@@ -54,14 +57,14 @@ targets:
         SUPABASE_URL: $(SUPABASE_URL)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
         CFBundleURLTypes:
-          - CFBundleURLName: com.webdevtrev.lovelog
+          - CFBundleURLName: webdevtrev.Lovelog
             CFBundleURLSchemes: [lovelog]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Light
         UIAppFonts: [Fraunces.ttf, Inter.ttf, IBMPlexMono-Regular.ttf, IBMPlexMono-Medium.ttf]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog
+        PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
       configs:
@@ -76,6 +79,8 @@ targets:
       - LoveLogWidgets
     entitlements:
       path: LoveLogWidgets/LoveLogWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.webdevtrev.lovelog]
     info:
       path: LoveLogWidgets/Info.plist
       properties:
@@ -84,7 +89,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog.widgets
         GENERATE_INFOPLIST_FILE: NO
   LoveLogTests:
     type: bundle.unit-test
@@ -96,7 +101,7 @@ targets:
       - package: SnapshotTesting
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.webdevtrev.lovelog.tests
+        PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog.tests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   LoveLog-Dev:

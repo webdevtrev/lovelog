@@ -21,9 +21,10 @@ Things only you can do. Claude can't reach the Apple portal, the Supabase dashbo
 
 Follow `docs/apple-signin.md`.
 
-- [ ] Apple Developer: App ID `com.webdevtrev.lovelog` with Sign in with Apple, App Group `group.com.webdevtrev.lovelog`, signing for team `6ZF4B2HB26`.
+- [ ] Apple Developer: App ID `webdevtrev.Lovelog` with Sign in with Apple, App Group `group.com.webdevtrev.lovelog`, signing for team `6ZF4B2HB26`.
 - [ ] Create the Sign in with Apple key (`.p8`; never commit it) and note the Key ID and Team ID.
-- [ ] Turn on the Apple provider in the dev Supabase project and add the secrets (repeat for prod later).
+- [ ] Turn on the Apple provider in the dev Supabase project: Enabled, Client IDs `webdevtrev.Lovelog,com.webdevtrev.lovelog`, Secret Key empty (details in `docs/apple-signin.md`). Repeat for prod later.
+- [ ] Registered App IDs for the widget and tests: Xcode's automatic signing should register `webdevtrev.Lovelog.widgets` on first device build; check it has the App Group.
 - [ ] Set the Edge Function secrets the Apple token and account-deletion functions will need (Phase 1).
 
 ## 4. Local tools
