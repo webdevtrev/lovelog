@@ -158,7 +158,7 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 - [x] **P2.2 Place search.** `MKLocalSearchCompleter` with debounce → `MKLocalSearch` for name, address, coordinates.
 - [x] **P2.3 New / edit idea sheet.** Title, description, category, place, optional date; saves solo or to my couple automatically.
 - [x] **P2.4 Plan list.** Upcoming (scheduled first, then newest) and Lived groups; IdeaCard; pull-to-refresh; empty state.
-- [ ] **P2.5 Idea detail.** Planned: **We did this** (`complete_idea`, optional "when was this?") and **Add to Calendar** (EventKit write-only). Completed: review status. Edit/delete rules.
+- [x] **P2.5 Idea detail.** Planned: **We did this** (`complete_idea`, optional "when was this?") and **Add to Calendar** (EventKit write-only). Completed: review status. Edit/delete rules.
 - [ ] **P2.6 Photo pipeline.** `PhotosPicker` up to 6 → ImageIO downsample + re-encode off the main actor → upload to `<author>/<review>/<uuid>.jpg` → insert `review_photos`; per-photo retry; a failed upload never leaves a half-saved review.
 - [ ] **P2.7 Review composer.** Stars (required), text, photos; saves review then photos; haptic on save.
 - [ ] **P2.8 Review tab.** List from `pending_reviews`; dot clears without relaunch.

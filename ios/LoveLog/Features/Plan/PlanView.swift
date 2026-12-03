@@ -22,6 +22,7 @@ struct PlanView: View {
             .refreshable { await refresh(force: true) }
             .overlay(alignment: .bottomTrailing) { addButton }
             .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: Idea.self) { IdeaDetailView(idea: $0) }
         }
         .accessibilityIdentifier("tab-plan")
         .task(id: TaskKey(version: session.changes.version(.plan), couple: session.couple?.id)) { await refresh() }
@@ -53,7 +54,8 @@ struct PlanView: View {
     }
 
     private func card(_ idea: Idea) -> some View {
-        IdeaSummaryCard(idea: idea)
+        NavigationLink(value: idea) { IdeaSummaryCard(idea: idea) }
+            .buttonStyle(.plain)
     }
 
     private var addButton: some View {
@@ -100,6 +102,14 @@ enum IdeaText {
             return Badge(text: idea.completedAt.map { "completed \(shortDate($0))" } ?? "completed", style: .lived)
         }
         return Badge(text: idea.scheduledAt.map(dayDate) ?? "No date set", style: .date)
+    }
+
+    /// "Added by you", or "Completed Jul 12 · added by Sam".
+    static func byline(_ idea: Idea, me: UUID?, name: String?) -> String {
+        let who = idea.creatorId == me ? "you" : name ?? "your partner"
+        guard idea.status == .completed else { return "Added by \(who)" }
+        let done = idea.completedAt.map { "Completed \(shortDate($0))" } ?? "Completed"
+        return idea.creatorId == me ? done : "\(done) · added by \(who)"
     }
 
     /// Solo people don't need to be told they added their own ideas.

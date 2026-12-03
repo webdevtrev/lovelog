@@ -32,3 +32,15 @@ appId: webdevtrev.Lovelog
 - extendedWaitUntil:
     visible: "Rooftop drinks.*"
     timeout: 10000
+- tapOn: "Rooftop drinks.*"
+- extendedWaitUntil:
+    visible:
+      id: idea-we-did-this
+    timeout: 10000
+- takeScreenshot: detail-planned
+- tapOn:
+    id: idea-we-did-this
+- extendedWaitUntil:
+    visible: "You haven't reviewed yet"
+    timeout: 10000
+- takeScreenshot: detail-completed

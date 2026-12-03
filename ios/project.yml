@@ -54,6 +54,7 @@ targets:
       properties:
         CFBundleDisplayName: Love Log
         UILaunchScreen: {}
+        NSCalendarsWriteOnlyAccessUsageDescription: Love Log adds the dates you choose to your calendar. It can't read your events.
         SUPABASE_URL: $(SUPABASE_URL)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
         CFBundleURLTypes:
