@@ -37,6 +37,15 @@ appId: webdevtrev.Lovelog
       id: main-tabs
     timeout: 8000
 - tapOn: "Us"
+# the account section sits below the fold now
+- swipe:
+    start: 50%, 75%
+    end: 50%, 20%
+- swipe:
+    start: 50%, 75%
+    end: 50%, 20%
+- waitForAnimationToEnd:
+    timeout: 3000
 - tapOn:
     id: us-delete-account
 - assertVisible:

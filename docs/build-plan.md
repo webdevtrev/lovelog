@@ -170,15 +170,15 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 
 ### Phase 3 — Pairing and partner on this phone
 
-- [ ] **P3.1 Search + send request** (`search_profiles`, `send_pair_request`); outgoing pending card with cancel.
-- [ ] **P3.2 Incoming request** on Us: accept / decline; color-clash screen when both have the same color (`respond_pair_request(…, keep_my_color)`).
-- [ ] **P3.3 Paired app state.** `SessionStore` loads couple + partner; queries widen to the couple; SeamRing on Us.
-- [ ] **P3.4 Share past ideas** checklist after accept, nothing pre-ticked, reachable later from Us (`share_idea_with_partner`).
-- [ ] **P3.5 Add partner on this phone** (`add_offline_partner`); Us shows "Morgan is on this phone"; edit or remove Morgan.
-- [ ] **P3.6 Hand-off review.** After my review saves, "Morgan's turn?" sheet → composer in Morgan's color writing `author_id = Morgan`; "written on Riley's phone" label wherever shown.
-- [ ] **P3.7 Claim.** "Find Morgan on Love Log" sends the request with `claims_placeholder`; Morgan's accept screen explains the sync.
-- [ ] **P3.8 Relationship dates** + derived stage on Us.
-- [ ] **P3.9 Unpair, Archive, re-pair.** `end_couple`; Memories → Archive (read-only); re-pair reopens history.
+- [x] **P3.1 Search + send request** (`search_profiles`, `send_pair_request`); outgoing pending card with cancel.
+- [x] **P3.2 Incoming request** on Us: accept / decline; color-clash screen when both have the same color (`respond_pair_request(…, keep_my_color)`).
+- [x] **P3.3 Paired app state.** `SessionStore` loads couple + partner; queries widen to the couple; SeamRing on Us.
+- [x] **P3.4 Share past ideas** checklist after accept, nothing pre-ticked, reachable later from Us (`share_idea_with_partner`).
+- [x] **P3.5 Add partner on this phone** (`add_offline_partner`); Us shows "Morgan is on this phone"; edit or remove Morgan.
+- [x] **P3.6 Hand-off review.** After my review saves, "Morgan's turn?" sheet → composer in Morgan's color writing `author_id = Morgan`; "written on Riley's phone" label wherever shown.
+- [x] **P3.7 Claim.** "Find Morgan on Love Log" sends the request with `claims_placeholder`; Morgan's accept screen explains the sync.
+- [x] **P3.8 Relationship dates** + derived stage on Us.
+- [x] **P3.9 Unpair, Archive, re-pair.** `end_couple`; Memories → Archive (read-only); re-pair reopens history.
 
 **Done when:** Maestro flows 3 (pairing + color clash), 4 (share past ideas), 5 (phone-only partner + claim) and 7 (unpair, archive, re-pair) pass, with the partner played by `maestro/partner`.
 

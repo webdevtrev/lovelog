@@ -1,0 +1,95 @@
+# Flow 7: unpair, the archive is read-only, pair again and history reopens.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible: ".*Together since February 14, 2023.*"
+    timeout: 10000
+- takeScreenshot: us-couple
+- scrollUntilVisible:
+    element:
+      id: us-relationship-dates
+- tapOn:
+    id: us-relationship-dates
+- extendedWaitUntil:
+    visible:
+      id: dates-cancel
+    timeout: 5000
+- takeScreenshot: dates
+- tapOn:
+    id: dates-cancel
+- scrollUntilVisible:
+    element:
+      id: us-unpair
+- tapOn:
+    id: us-unpair
+- extendedWaitUntil:
+    visible: "Unpair from Sam?"
+    timeout: 5000
+- takeScreenshot: unpair
+- tapOn:
+    id: unpair-confirm
+- extendedWaitUntil:
+    visible:
+      id: pair-search
+    timeout: 10000
+- tapOn: "Memories"
+- scrollUntilVisible:
+    element:
+      id: archive-row
+- takeScreenshot: memories-after-unpair
+- tapOn:
+    id: archive-row
+- extendedWaitUntil:
+    visible: "Pottery class.*"
+    timeout: 10000
+- takeScreenshot: archive
+- tapOn: "Pottery class.*"
+- extendedWaitUntil:
+    visible:
+      id: memory-title
+    timeout: 10000
+- assertNotVisible:
+    id: memory-more
+- takeScreenshot: archive-memory
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: sam, DO: invite, ARG: jordan }
+- stopApp
+- launchApp:
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible:
+      id: us-accept
+    timeout: 10000
+- tapOn:
+    id: us-accept
+- extendedWaitUntil:
+    visible: "You've paired with Sam before"
+    timeout: 10000
+- takeScreenshot: pair-again
+- tapOn:
+    id: accept-confirm
+- tapOn:
+    id: paired-continue
+- tapOn:
+    id: share-skip
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: "Pottery class.*"
+    timeout: 10000
+- assertNotVisible:
+    id: archive-row
+- takeScreenshot: reopened

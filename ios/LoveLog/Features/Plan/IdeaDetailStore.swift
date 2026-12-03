@@ -31,7 +31,8 @@ final class IdeaDetailStore {
             idea = try await session.apis.ideas.idea(id: idea.id)
             if idea.status == .completed {
                 if reviews.value == nil { reviews = .loading }
-                reviews = .loaded(try await session.apis.reviews.reviews(ideaIds: [idea.id]))
+                let readable = try await session.apis.reviews.reviews(ideaIds: [idea.id])
+                reviews = .loaded(ReviewText.visible(readable, me: session.profile?.id, phonePartner: session.offlinePartner?.id))
                 reviewedBy = (try? await session.apis.reviews.reviewedBy(ideaIds: [idea.id])).map { Set($0.map(\.authorId)) }
             }
         } catch {

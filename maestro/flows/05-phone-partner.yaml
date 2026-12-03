@@ -1,0 +1,118 @@
+# Flow 5: a partner on this phone, the hand-off review, then the partner claims the profile.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- scrollUntilVisible:
+    element:
+      id: us-add-on-phone
+- tapOn:
+    id: us-add-on-phone
+- tapOn:
+    id: phone-partner-name
+- inputText: "Alex"
+- takeScreenshot: add-phone-partner
+- tapOn:
+    id: phone-partner-action
+- extendedWaitUntil:
+    visible: "Alex is on this phone"
+    timeout: 10000
+- takeScreenshot: us-phone-partner
+- tapOn: "Plan"
+- tapOn:
+    id: plan-add
+- tapOn:
+    id: idea-editor-title
+- inputText: "Cider tasting"
+- tapOn:
+    id: idea-editor-action
+- extendedWaitUntil:
+    visible: "Cider tasting.*"
+    timeout: 10000
+- tapOn: "Cider tasting.*"
+- tapOn:
+    id: idea-we-did-this
+- extendedWaitUntil:
+    visible:
+      id: idea-write-review
+    timeout: 10000
+- tapOn:
+    id: idea-write-review
+- tapOn:
+    id: review-rating
+- tapOn:
+    id: review-composer-action
+- extendedWaitUntil:
+    visible:
+      id: handoff-title
+    timeout: 15000
+- takeScreenshot: handoff
+- tapOn:
+    id: handoff-accept
+- extendedWaitUntil:
+    visible:
+      id: review-acting-as
+    timeout: 10000
+- tapOn:
+    id: review-rating
+- tapOn:
+    id: review-text
+- inputText: "Dry one was best."
+- takeScreenshot: reviewing-as-partner
+- tapOn:
+    id: review-composer-action
+- extendedWaitUntil:
+    visible: ".*Written on your phone.*"
+    timeout: 15000
+- takeScreenshot: both-reviewed
+- tapOn:
+    point: 8%, 9%
+- tapOn: "Us"
+- scrollUntilVisible:
+    element:
+      id: us-claim
+- tapOn:
+    id: us-claim
+- tapOn:
+    id: pair-search
+- inputText: "cas"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: pair-send-casey
+    timeout: 10000
+- takeScreenshot: claim-search
+- tapOn:
+    id: pair-send-casey
+- extendedWaitUntil:
+    visible: ".*Waiting on Casey.*"
+    timeout: 10000
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: accept, ARG: keep-color }
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: assertSees, ARG: Cider tasting }
+- stopApp
+- launchApp:
+    arguments:
+      uiTestUser: riley
+# Casey is a real partner now, so Riley is offered the share step.
+- extendedWaitUntil:
+    visible:
+      id: share-title
+    timeout: 20000
+- tapOn:
+    id: share-skip
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible: "Riley & Casey"
+    timeout: 10000
+- assertNotVisible: ".*is on this phone"
+- takeScreenshot: us-claimed

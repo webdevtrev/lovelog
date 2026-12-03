@@ -57,7 +57,9 @@ jobs:
           supabase functions serve > "$RUNNER_TEMP/functions.log" 2>&1 &
           sleep 10
           # some flows change seeded data, so each starts from a fresh seed
+          ANON=$(grep '^ANON_KEY=' "$RUNNER_TEMP/supabase.env" | cut -d= -f2 | tr -d '"')
           for flow in maestro/flows/*.yaml; do
             supabase db reset
-            maestro test "$flow"
+            sleep 10   # the API needs a moment after a reset
+            maestro test -e SUPABASE_ANON_KEY="$ANON" "$flow"
           done

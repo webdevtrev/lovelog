@@ -18,6 +18,15 @@ appId: webdevtrev.Lovelog
 - tapOn: "Us"
 - assertVisible:
     id: us-profile-card
+# the account section sits below the fold now
+- swipe:
+    start: 50%, 75%
+    end: 50%, 20%
+- swipe:
+    start: 50%, 75%
+    end: 50%, 20%
+- waitForAnimationToEnd:
+    timeout: 3000
 - tapOn:
     id: us-sign-out
 # the Apple button is UIKit-hosted, so Maestro sees its label rather than the accessibility id

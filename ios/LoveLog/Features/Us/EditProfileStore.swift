@@ -92,6 +92,7 @@ final class EditProfileStore {
                 saved.color = colorKey
             }
             session.adopt(saved)
+            await session.refresh()                     // a color pick may have swapped my partner's too
             return true
         } catch {
             let app = AppError(error)

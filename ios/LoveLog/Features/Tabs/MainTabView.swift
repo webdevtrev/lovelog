@@ -6,6 +6,7 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var reviewDot = ReviewDotStore()
     @State private var selection = AppTab.discover
+    @State private var offeringShare = false
 
     var body: some View {
         // Right after onboarding the couple may not be loaded yet; no tab is shown on a guess.
@@ -50,12 +51,28 @@ struct MainTabView: View {
         .task { await session.refreshRelationship() }
         .task(id: session.changes.version(.reviews)) { await refreshDot() }
         .onChange(of: selection) { Task { await refreshDot() } }
-        .onChange(of: scenePhase) { if scenePhase == .active { Task { await refreshDot() } } }
+        .task(id: ShareKey(couple: session.couple?.id, busy: session.isPairingSheetOpen)) { await offerSharing() }
+        .sheet(isPresented: $offeringShare) { ShareIdeasView { offeringShare = false } }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { Task { await session.refresh(); await refreshDot() } }
+        }
+    }
+
+    private struct ShareKey: Equatable { let couple: UUID?; let busy: Bool }
+
+    /// Once per couple, and only if there is something to share. Whoever sent the request sees it when the
+    /// app notices the accept; whoever accepted sees it inside that sheet.
+    private func offerSharing() async {
+        guard let couple = session.couple?.id, let partner = session.partner, !partner.isPhoneOnly,
+              !session.isPairingSheetOpen, !ShareOffer.wasMade(couple), let me = session.profile?.id,
+              let solo = try? await session.apis.ideas.solo(me: me), !session.isPairingSheetOpen else { return }
+        ShareOffer.record(couple)
+        offeringShare = !solo.isEmpty
     }
 
     private func refreshDot() async {
         guard let me = session.profile?.id else { return }
-        await reviewDot.refresh(session.apis.reviews, me: me, changes: session.changes)
+        await reviewDot.refresh(session.apis.reviews, me: me, phonePartner: session.offlinePartner?.id, changes: session.changes)
     }
 }
 

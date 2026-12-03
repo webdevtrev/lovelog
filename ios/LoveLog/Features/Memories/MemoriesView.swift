@@ -3,6 +3,7 @@ import SwiftUI
 struct MemoriesView: View {
     @Environment(SessionStore.self) private var session
     @State private var store = MemoriesStore()
+    @State private var archive = ArchiveStore()
 
     var body: some View {
         NavigationStack {
@@ -10,12 +11,16 @@ struct MemoriesView: View {
                 LazyVStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Memories").font(AppFont.display).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
                     content
+                    ForEach(archive.entries) { entry in
+                        NavigationLink(value: entry) { ArchiveRow(entry: entry) }.buttonStyle(.plain)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Spacing.m)
             }
             .background(Palette.paper)
-            .refreshable { await store.refresh(session: session, force: true) }
+            .refreshable { await store.refresh(session: session, force: true); await archive.load(session: session) }
+            .navigationDestination(for: ArchiveEntry.self) { ArchiveView(entry: $0) }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in
                 if let memory = store.state.value?.first(where: { $0.id == id }) { MemoryDetailView(memory: memory) }
@@ -24,6 +29,7 @@ struct MemoriesView: View {
         .accessibilityIdentifier("tab-memories")
         .task(id: TaskKey(version: session.changes.version(.memories), couple: session.couple?.id)) {
             await store.refresh(session: session)
+            await archive.load(session: session)
         }
     }
 
@@ -63,7 +69,7 @@ struct MemoriesView: View {
     }
 }
 
-private struct MemoryCard: View {
+struct MemoryCard: View {
     @Environment(SessionStore.self) private var session
     let memory: Memory
 

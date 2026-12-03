@@ -7,6 +7,7 @@ struct IdeaDetailView: View {
     @State private var editing = false
     @State private var pickingDay = false
     @State private var reviewing = false
+    @State private var reviewingAsPartner: Profile?
     @State private var confirmingDelete = false
     @State private var day = Date.now
     @State private var calendarMessage: String?
@@ -53,6 +54,7 @@ struct IdeaDetailView: View {
         .sheet(isPresented: $editing, onDismiss: { Task { await store.load(session: session) } }) { IdeaEditorView(editing: idea) }
         .sheet(isPresented: $pickingDay) { daySheet }
         .sheet(isPresented: $reviewing) { ReviewComposerView(idea: idea) }
+        .sheet(item: $reviewingAsPartner) { ReviewComposerView(idea: idea, actingAs: $0) }
         .confirmationDialog("Delete “\(idea.title)”?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { Task { await store.delete(session: session) } }
         } message: {
@@ -154,12 +156,15 @@ struct IdeaDetailView: View {
             if mine == nil {
                 note("You haven't reviewed yet", id: "review-mine-missing")
                 if canEdit { AppButton(title: "Write review", fullWidth: true, id: "idea-write-review") { reviewing = true } }
-                if let partner = session.partner, idea.coupleId != nil {
+                if let partner = session.partner, !partner.isPhoneOnly, idea.coupleId != nil {
                     note(ReviewText.partnerStatus(partner.name, reviewed: store.reviewedBy.map { $0.contains(partner.id) }),
                          id: "review-partner-status")
                 }
             } else if let partner = session.partner, idea.coupleId != nil, !reviews.contains(where: { $0.authorId == partner.id }) {
                 note("\(partner.name) hasn't reviewed yet", id: "review-partner-missing")
+                if partner.id == session.offlinePartner?.id && canEdit && idea.coupleId == session.couple?.id {
+                    AppButton(title: "\(partner.name)'s turn", kind: .secondary, fullWidth: true, id: "idea-partner-review") { reviewingAsPartner = partner }
+                }
             }
         }
     }
@@ -173,6 +178,9 @@ struct IdeaDetailView: View {
                 StarRating(rating: review.rating, id: "review-stars-\(review.id.uuidString.lowercased())")
             }
             if let body = review.body { Text(body).font(AppFont.body).foregroundStyle(Palette.inkSoft) }
+            if let origin = ReviewText.writtenOn(review, session: session) {
+                Text(origin).font(AppFont.caption).foregroundStyle(Palette.inkSoft)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

@@ -63,7 +63,8 @@ struct MemoryDetailView: View {
     /// Fresh reviews and signed URLs. Offline, what the timeline already had stays on screen.
     private func reload() async {
         guard let idea = try? await session.apis.ideas.idea(id: memory.id),
-              let fresh = try? await Memory.load([idea], api: session.apis.reviews).first else { return }
+              let fresh = try? await Memory.load([idea], api: session.apis.reviews, me: session.profile?.id,
+                                                 phonePartner: session.offlinePartner?.id).first else { return }
         memory = fresh
         actions.adopt(idea)
         page = min(page, max(0, fresh.photos.count - 1))
@@ -113,6 +114,9 @@ struct MemoryDetailView: View {
             StarRating(rating: review.rating, displaySize: 12, id: "reflection-stars-\(review.id.uuidString.lowercased())")
             if let body = review.body {
                 Text(body).font(AppFont.caption).foregroundStyle(Palette.inkSoft).fixedSize(horizontal: false, vertical: true)
+            }
+            if let origin = ReviewText.writtenOn(review, session: session) {
+                Text(origin).font(AppFont.caption).foregroundStyle(Palette.inkSoft)
             }
         }
         .padding(Spacing.s)

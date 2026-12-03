@@ -36,6 +36,10 @@ final class SessionStore {
     /// saved as solo would never reach their partner.
     private(set) var isRelationshipKnown = false
     private(set) var relationshipError: AppError?
+    /// Past partners looked up for the archive, so their names and colors can be drawn.
+    private(set) var others: [UUID: Profile] = [:]
+    /// While a pairing sheet is up it handles the "share past ideas" step itself.
+    var isPairingSheetOpen = false
     /// What mutations have made stale. Replaced on sign-out so nothing carries over.
     private(set) var changes = ChangeLog()
 
@@ -71,7 +75,20 @@ final class SessionStore {
     var offlinePartner: Profile? { partner?.managedBy != nil && partner?.managedBy == profile?.id ? partner : nil }
 
     /// Looks up me or my partner by id, so colors and names always come from profiles.
-    func person(_ id: UUID) -> Profile? { [profile, partner].compactMap { $0 }.first { $0.id == id } }
+    func person(_ id: UUID) -> Profile? { [profile, partner].compactMap { $0 }.first { $0.id == id } ?? others[id] }
+
+    func remember(_ profiles: [Profile]) { for profile in profiles { others[profile.id] = profile } }
+
+    /// Reloads my profile and the relationship after anything that may have changed them: a pairing or color
+    /// call, pull-to-refresh, coming back to the app. Offline, whatever was on screen stays.
+    func refresh() async {
+        guard case .ready(let current) = phase else { return }
+        if let fresh = try? await apis.profiles.myProfile(authUserId: current.authUserId ?? UUID()), profile?.id == fresh.id {
+            if fresh.color != current.color { changes.invalidate(.plan, .reviews, .memories) }
+            phase = .ready(fresh)
+        }
+        await refreshRelationship()
+    }
 
     /// Reloads the couple and partner. On failure the last answer is kept; with no answer yet,
     /// `relationshipError` says why.
@@ -90,7 +107,10 @@ final class SessionStore {
         if let active { other = try await apis.profiles.profiles(ids: [active.partnerId(of: me)]).first }
         if let current = profile?.id, current != me { return }       // switched while loading
         guard client.auth.currentUser != nil else { return }        // signed out while loading
-        if isRelationshipKnown, couple?.id != active?.id { changes.invalidate(.plan, .reviews, .memories) }
+        // A claim keeps the couple but changes who the partner is, and a color swap repaints cards.
+        if isRelationshipKnown, couple?.id != active?.id || partner?.id != other?.id || partner?.color != other?.color {
+            changes.invalidate(.plan, .reviews, .memories)
+        }
         couple = active
         partner = other
         isRelationshipKnown = true
@@ -171,6 +191,8 @@ final class SessionStore {
         partner = nil
         isRelationshipKnown = false
         relationshipError = nil
+        others = [:]
+        isPairingSheetOpen = false
         changes = ChangeLog()
         ImagePipeline.shared.cache.removeAll()
         URLCache.shared.removeAllCachedResponses()

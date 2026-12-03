@@ -1,0 +1,76 @@
+# Flow 4: after pairing, share past ideas. Nothing is ticked to begin with.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- tapOn:
+    id: pair-search
+- inputText: "cas"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: pair-send-casey
+    timeout: 10000
+- tapOn:
+    id: pair-send-casey
+- extendedWaitUntil:
+    visible: ".*Waiting on Casey.*"
+    timeout: 10000
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: accept }
+- stopApp
+- launchApp:
+    arguments:
+      uiTestUser: riley
+# The sender is offered the share step when the app notices the accept.
+- extendedWaitUntil:
+    visible:
+      id: share-title
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Farmers market and coffee.*"
+    timeout: 10000
+- assertNotVisible:
+    id: share-confirm
+- takeScreenshot: share-nothing-ticked
+- tapOn: "Farmers market and coffee.*"
+- takeScreenshot: share-one-ticked
+- tapOn: "Share 1 idea"
+- extendedWaitUntil:
+    notVisible:
+      id: share-title
+    timeout: 10000
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: assertSees, ARG: Farmers market and coffee }
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: assertCannotSee, ARG: Solo museum afternoon }
+# Still reachable later, and not offered again on its own.
+- tapOn: "Us"
+- scrollUntilVisible:
+    element:
+      id: us-share-ideas
+- tapOn:
+    id: us-share-ideas
+- extendedWaitUntil:
+    visible: "Solo museum afternoon.*"
+    timeout: 10000
+- tapOn:
+    id: share-skip
+- stopApp
+- launchApp:
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: "Plan"
+    timeout: 15000
+- assertNotVisible:
+    id: share-title

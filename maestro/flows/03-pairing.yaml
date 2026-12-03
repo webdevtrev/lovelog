@@ -1,0 +1,76 @@
+# Flow 3: send a request and cancel it, then accept the scripted partner's request with a color clash.
+# Needs a fresh `supabase db reset` and `-e SUPABASE_ANON_KEY=...`.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- tapOn:
+    id: pair-search
+- inputText: "cas"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: pair-send-casey
+    timeout: 10000
+- takeScreenshot: pair-search
+- tapOn:
+    id: pair-send-casey
+- extendedWaitUntil:
+    visible: ".*Waiting on Casey.*"
+    timeout: 10000
+- takeScreenshot: pair-outgoing
+- tapOn:
+    id: us-cancel-request
+- extendedWaitUntil:
+    visible:
+      id: pair-search
+    timeout: 10000
+# The partner picks Riley's color, then invites Riley.
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: color, ARG: rose }
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: casey, DO: invite, ARG: riley }
+- stopApp
+- launchApp:
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible: ".*Casey wants to pair.*"
+    timeout: 10000
+- takeScreenshot: pair-incoming
+- tapOn:
+    id: us-accept
+- extendedWaitUntil:
+    visible: "You both picked clay rose"
+    timeout: 10000
+- takeScreenshot: pair-clash
+- tapOn:
+    id: accept-confirm
+- extendedWaitUntil:
+    visible: "You & Casey are paired"
+    timeout: 10000
+- takeScreenshot: pair-done
+- tapOn:
+    id: paired-continue
+- extendedWaitUntil:
+    visible:
+      id: share-title
+    timeout: 10000
+- tapOn:
+    id: share-skip
+- extendedWaitUntil:
+    visible: "Riley & Casey"
+    timeout: 10000
+- takeScreenshot: us-paired

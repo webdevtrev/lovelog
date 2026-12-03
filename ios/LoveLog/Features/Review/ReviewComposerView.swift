@@ -3,6 +3,23 @@ import SwiftUI
 
 struct ReviewComposerView: View {
     @Environment(SessionStore.self) private var session
+    private let idea: Idea
+    /// The partner on this phone, when it's their turn. nil: my own review.
+    @State private var actingAs: Profile?
+
+    init(idea: Idea, actingAs: Profile? = nil) {
+        self.idea = idea
+        _actingAs = State(initialValue: actingAs)
+    }
+
+    var body: some View {
+        ReviewForm(idea: idea, actingAs: actingAs) { actingAs = $0 }
+            .id(actingAs?.id)                    // handing over starts a blank form; nothing of mine carries across
+    }
+}
+
+private struct ReviewForm: View {
+    @Environment(SessionStore.self) private var session
     @Environment(\.dismiss) private var dismiss
     @State private var store: ReviewComposerStore
     @State private var picked: [PhotosPickerItem] = []
@@ -10,17 +27,41 @@ struct ReviewComposerView: View {
     @State private var savedTick = 0
     @State private var partnerReviewed: Bool?
 
-    init(idea: Idea) { _store = State(initialValue: ReviewComposerStore(idea: idea)) }
+    let actingAs: Profile?
+    let handOver: (Profile) -> Void
+    @State private var offeringHandOff: Profile?
+
+    init(idea: Idea, actingAs: Profile?, handOver: @escaping (Profile) -> Void) {
+        _store = State(initialValue: ReviewComposerStore(idea: idea))
+        self.actingAs = actingAs
+        self.handOver = handOver
+    }
+
+    /// While the partner on this phone reviews, the form is theirs, in their color.
+    private var formColor: PersonColor {
+        actingAs.map { PersonColor.named($0.color, palette: session.palette) } ?? session.personColor
+    }
 
     var body: some View {
+        if let next = offeringHandOff { handOff(next) } else { form }
+    }
+
+    private var form: some View {
         VStack(spacing: 0) {
-            SheetHeader(title: "Your review", cancelTitle: store.saved == nil ? "Cancel" : "Close", onCancel: { dismiss() },
+            SheetHeader(title: actingAs.map { "\($0.name)'s review" } ?? "Your review", cancelTitle: store.saved == nil ? "Cancel" : "Close", onCancel: { dismiss() },
                         actionTitle: "Save", actionEnabled: store.canSave && !isPreparing, onAction: save, id: "review-composer")
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
+                    if let actingAs {
+                        Text("Reviewing as \(actingAs.name) · saved as \"written on \(session.profile?.name ?? "your")'s phone\" until \(actingAs.name) joins")
+                            .font(AppFont.caption).foregroundStyle(Palette.ink)
+                            .padding(Spacing.m).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(formColor.tint, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+                            .accessibilityIdentifier("review-acting-as")
+                    }
                     Text(store.idea.title).font(AppFont.section).foregroundStyle(Palette.ink)
                     Text(ReviewText.completed(store.idea)).font(AppFont.caption).foregroundStyle(Palette.inkSoft)
-                    if let partner = session.partner, store.idea.coupleId != nil {
+                    if actingAs == nil, let partner = session.partner, !partner.isPhoneOnly, store.idea.coupleId != nil {
                         Text(ReviewText.composerNote(partner.name, reviewed: partnerReviewed))
                             .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                             .padding(Spacing.m)
@@ -29,7 +70,7 @@ struct ReviewComposerView: View {
                                         in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                     }
 
-                    FieldLabel(text: "Your rating").padding(.top, Spacing.s)
+                    FieldLabel(text: actingAs.map { "\($0.name)'s rating" } ?? "Your rating").padding(.top, Spacing.s)
                     StarRating(rating: store.rating, onSelect: { store.rating = $0 }, id: "review-rating")
 
                     FieldLabel(text: "What stood out?").padding(.top, Spacing.s)
@@ -50,7 +91,7 @@ struct ReviewComposerView: View {
                     } else {
                         ErrorLine(error: store.error)
                     }
-                    AppButton(title: store.hasFailedPhotos ? "Retry photos" : "Save review", fullWidth: true, id: "review-save", action: save)
+                    AppButton(title: store.hasFailedPhotos ? "Retry photos" : actingAs.map { "Save \($0.name)'s review" } ?? "Save review", fullWidth: true, id: "review-save", action: save)
                         .disabled(!store.canSave || isPreparing)
                         .padding(.top, Spacing.s)
                 }
@@ -59,11 +100,12 @@ struct ReviewComposerView: View {
             .scrollDismissesKeyboard(.immediately)
         }
         .background(Palette.paper)
+        .personColor(formColor)
         .interactiveDismissDisabled(store.isSaving)
         .sensoryFeedback(.success, trigger: savedTick)
         .onChange(of: picked) { Task { await takePicked() } }
         .task {
-            guard let partner = session.partner, store.idea.coupleId != nil,
+            guard actingAs == nil, let partner = session.partner, !partner.isPhoneOnly, store.idea.coupleId != nil,
                   let markers = try? await session.apis.reviews.reviewedBy(ideaIds: [store.idea.id]) else { return }
             partnerReviewed = markers.contains { $0.authorId == partner.id }
         }
@@ -130,10 +172,36 @@ struct ReviewComposerView: View {
 
     private func save() {
         Task {
-            await store.save(session: session)
+            await store.save(session: session, author: actingAs?.id)
             if store.saved != nil { savedTick += 1 }
-            if store.isFinished { dismiss() }
+            guard store.isFinished else { return }
+            if let next = await nextTurn() { offeringHandOff = next } else { dismiss() }
         }
+    }
+
+    /// After my review: the partner on this phone, if this date is theirs too and they haven't reviewed it.
+    private func nextTurn() async -> Profile? {
+        guard actingAs == nil, let partner = session.offlinePartner, store.idea.coupleId == session.couple?.id,
+              let markers = try? await session.apis.reviews.reviewedBy(ideaIds: [store.idea.id]),
+              !markers.contains(where: { $0.authorId == partner.id }) else { return nil }
+        return partner
+    }
+
+    private func handOff(_ next: Profile) -> some View {
+        VStack(spacing: Spacing.m) {
+            Spacer()
+            InitialCircle(name: next.name, color: PersonColor.named(next.color, palette: session.palette), size: 64)
+            Text("Your review is saved. \(next.name)'s turn?").font(AppFont.section).foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.center).accessibilityIdentifier("handoff-title")
+            Text("Pass the phone to \(next.name) so they can rate it their own way.")
+                .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.center)
+            AppButton(title: "Hand to \(next.name)", fullWidth: true, id: "handoff-accept") { handOver(next) }
+            AppButton(title: "\(next.name) will do it later", kind: .text, fullWidth: true, id: "handoff-later") { dismiss() }
+            Spacer()
+        }
+        .padding(Spacing.l)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.paper)
     }
 }
 
@@ -148,6 +216,19 @@ enum ReviewText {
         let done = idea.completedAt.map { "Completed \(IdeaText.shortDate($0))" } ?? "Completed"
         guard let partnerName, let partnerReviewed else { return done }
         return "\(done) · \(partnerReviewed ? "\(partnerName) already reviewed" : "waiting on both of you")"
+    }
+
+    /// nil unless the review was typed on someone else's phone.
+    @MainActor static func writtenOn(_ review: Review, session: SessionStore) -> String? {
+        guard review.wasWrittenOnAnotherPhone else { return nil }
+        if review.enteredById == session.profile?.id { return "Written on your phone" }
+        return "Written on \(session.person(review.enteredById)?.name ?? "a partner")'s phone"
+    }
+
+    /// The partner on this phone's review stays out of sight until mine is saved. The database lets me read
+    /// it (I manage that profile), so the app is what keeps it independent.
+    static func visible(_ reviews: [Review], me: UUID?, phonePartner: UUID?) -> [Review] {
+        reviews.contains { $0.authorId == me } ? reviews : reviews.filter { $0.authorId != phonePartner }
     }
 
     static func composerNote(_ name: String, reviewed: Bool?) -> String {

@@ -17,9 +17,12 @@ struct Memory: Identifiable, Equatable, Sendable {
     var id: UUID { idea.id }
     var date: Date { idea.completedAt ?? idea.createdAt }
 
-    static func load(_ ideas: [Idea], api: ReviewsAPI) async throws -> [Memory] {
+    static func load(_ ideas: [Idea], api: ReviewsAPI, me: UUID? = nil, phonePartner: UUID? = nil) async throws -> [Memory] {
         guard !ideas.isEmpty else { return [] }
-        let reviews = try await api.reviews(ideaIds: ideas.map(\.id))
+        let readable = try await api.reviews(ideaIds: ideas.map(\.id))
+        let reviews = ideas.flatMap { idea in
+            ReviewText.visible(readable.filter { $0.ideaId == idea.id }, me: me, phonePartner: phonePartner)
+        }
         let rows = reviews.isEmpty ? [] : try await api.photos(reviewIds: reviews.map(\.id))
         let urls = await api.signedURLs(paths: rows.map(\.storagePath))
         let byReview = Dictionary(uniqueKeysWithValues: reviews.map { ($0.id, $0) })
@@ -69,7 +72,7 @@ final class MemoriesStore {
         if state.value == nil { state = .loading }
         do {
             let page = try await session.apis.ideas.memories(me: me, couple: session.couple?.id, offset: 0, limit: pageSize)
-            let memories = try await Memory.load(page.ideas, api: session.apis.reviews)
+            let memories = try await Memory.load(page.ideas, api: session.apis.reviews, me: me, phonePartner: session.offlinePartner?.id)
             generation += 1
             total = page.total
             moreFailed = false
@@ -88,7 +91,7 @@ final class MemoriesStore {
         let started = generation
         do {
             let page = try await session.apis.ideas.memories(me: me, couple: session.couple?.id, offset: current.count, limit: pageSize)
-            let next = try await Memory.load(page.ideas, api: session.apis.reviews)
+            let next = try await Memory.load(page.ideas, api: session.apis.reviews, me: me, phonePartner: session.offlinePartner?.id)
             guard started == generation else { return }
             let known = Set(current.map(\.id))
             total = next.isEmpty ? current.count : page.total

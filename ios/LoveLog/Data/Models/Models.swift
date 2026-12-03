@@ -54,6 +54,8 @@ struct Couple: Codable, Sendable, Hashable, Identifiable {
     var endedAt: Date?
     var createdAt: Date
     var updatedAt: Date
+    /// The database's `relationship_stage()`, when asked for.
+    var relationshipStage: String?
 
     func partnerId(of me: UUID) -> UUID { inviterId == me ? invitedId : inviterId }
 }

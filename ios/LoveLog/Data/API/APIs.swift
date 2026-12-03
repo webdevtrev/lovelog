@@ -113,7 +113,7 @@ struct PairingAPI: Sendable {
 
     /// Couples I'm part of in any state, including pending requests and the archive.
     func myCouples() async throws -> [Couple] {
-        try await client.perform { try await client.from("couples").select().order("created_at", ascending: false).execute().value }
+        try await client.perform { try await client.from("couples").select("*,relationship_stage").order("created_at", ascending: false).execute().value }
     }
 
     @discardableResult
@@ -148,12 +148,12 @@ struct PairingAPI: Sendable {
         try await client.perform { _ = try await client.rpc("end_couple").execute() }
     }
 
+    /// The three dates are calendar days, written whole: nil clears one.
     func updateDates(coupleId: UUID, datingSince: Date?, engagedOn: Date?, marriedOn: Date?) async throws {
-        struct Dates: Encodable, Sendable { var datingSince: Date?; var engagedOn: Date?; var marriedOn: Date? }
-        try await client.perform {
-            _ = try await client.from("couples").update(Dates(datingSince: datingSince, engagedOn: engagedOn, marriedOn: marriedOn))
-                .eq("id", value: coupleId.uuidString).execute()
-        }
+        let values: [String: AnyJSON] = [
+            "dating_since": DayDate.json(datingSince), "engaged_on": DayDate.json(engagedOn), "married_on": DayDate.json(marriedOn),
+        ]
+        try await client.perform { _ = try await client.from("couples").update(values).eq("id", value: coupleId.uuidString).execute() }
     }
 }
 
@@ -198,6 +198,22 @@ struct IdeasAPI: Sendable {
                 .order("completed_at", ascending: false).order("id")
                 .range(from: offset, to: offset + limit - 1).execute()
             return (response.value, response.count ?? response.value.count)
+        }
+    }
+
+    /// My ideas that no couple shares.
+    func solo(me: UUID) async throws -> [Idea] {
+        try await client.perform {
+            try await client.from("ideas").select().is("couple_id", value: nil).eq("creator_id", value: me.uuidString)
+                .order("created_at", ascending: false).execute().value
+        }
+    }
+
+    /// The lived dates of one couple, current or archived, newest first.
+    func lived(couple: UUID) async throws -> [Idea] {
+        try await client.perform {
+            try await client.from("ideas").select().eq("couple_id", value: couple.uuidString).eq("status", value: "completed")
+                .order("completed_at", ascending: false).execute().value
         }
     }
 
