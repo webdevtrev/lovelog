@@ -27,7 +27,7 @@ struct Badge: View {
             .padding(.horizontal, Spacing.xs + 2)
             .padding(.vertical, Spacing.xxs)
             .background(background, in: Capsule())
-            .overlay { if style == .date { Capsule().strokeBorder(Palette.hairline, lineWidth: 1) } }
+            .overlay { if style == .date { Capsule(style: .circular).strokeBorder(Palette.hairline, lineWidth: 1) } }
             .accessibilityLabel(text)
     }
 
