@@ -16,7 +16,7 @@ struct MainTabView: View {
                 PlanView()
             }
             Tab("Review", systemImage: "star", value: AppTab.review) {
-                PlaceholderTab(title: "Review", message: "Dates you've lived will wait here for your thoughts.", id: "review")
+                ReviewView()
             }
             .badge(reviewDot.showsDot ? Text(" ") : nil)
             .accessibilityValue(reviewDot.showsDot ? "Reviews waiting" : "")
@@ -35,7 +35,10 @@ struct MainTabView: View {
         .onChange(of: scenePhase) { if scenePhase == .active { Task { await refreshDot() } } }
     }
 
-    private func refreshDot() async { await reviewDot.refresh(session.apis.reviews, changes: session.changes) }
+    private func refreshDot() async {
+        guard let me = session.profile?.id else { return }
+        await reviewDot.refresh(session.apis.reviews, me: me, changes: session.changes)
+    }
 }
 
 enum AppTab: Hashable { case discover, plan, review, memories, us }

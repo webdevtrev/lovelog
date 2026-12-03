@@ -9,11 +9,12 @@ final class ReviewDotStore {
     private var freshness = Freshness()
     var showsDot: Bool { pendingCount > 0 }
 
-    func refresh(_ api: ReviewsAPI, changes: ChangeLog, force: Bool = false, now: Date = .now) async {
+    /// Counts only what I owe, matching the Review list. (Phase 3 adds the partner on this phone to both.)
+    func refresh(_ api: ReviewsAPI, me: UUID, changes: ChangeLog, force: Bool = false, now: Date = .now) async {
         let version = changes.version(.reviews)
         guard force || freshness.isStale(version: version, now: now) else { return }
         guard let rows = try? await api.pending() else { return }
-        pendingCount = rows.count
+        pendingCount = rows.count { $0.reviewerId == me }
         freshness.fetched(version: version, at: now)
     }
 }

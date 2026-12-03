@@ -183,6 +183,10 @@ struct IdeasAPI: Sendable {
         }
     }
 
+    func ideas(ids: [UUID]) async throws -> [Idea] {
+        try await client.perform { try await client.from("ideas").select().in("id", values: ids.map(\.uuidString)).execute().value }
+    }
+
     func idea(id: UUID) async throws -> Idea {
         try await client.perform { try await client.from("ideas").select().eq("id", value: id.uuidString).single().execute().value }
     }
@@ -250,6 +254,13 @@ struct ReviewsAPI: Sendable {
         try await client.perform {
             try await client.from("review_photos").select().in("review_id", values: reviewIds.map(\.uuidString))
                 .order("position").execute().value
+        }
+    }
+
+    /// Puts a processed JPEG in the private bucket. Files are never overwritten.
+    func upload(_ jpeg: Data, path: String) async throws {
+        try await client.perform {
+            _ = try await client.storage.from("review-photos").upload(path, data: jpeg, options: FileOptions(contentType: "image/jpeg"))
         }
     }
 

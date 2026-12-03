@@ -27,12 +27,12 @@ struct ReviewDotTests {
     @Test func theDotShowsOnlyWhenAReviewIsOwed() async throws {
         let sam = try await SeedDB.signIn("sam")
         let dot = ReviewDotStore()
-        await dot.refresh(sam.apis.reviews, changes: ChangeLog())
+        await dot.refresh(sam.apis.reviews, me: sam.userId, changes: ChangeLog())
         #expect(dot.showsDot && dot.pendingCount == 1)
 
         let jordan = try await SeedDB.signIn("jordan")
         let none = ReviewDotStore()
-        await none.refresh(jordan.apis.reviews, changes: ChangeLog())
+        await none.refresh(jordan.apis.reviews, me: jordan.userId, changes: ChangeLog())
         #expect(!none.showsDot)
     }
 
@@ -40,10 +40,10 @@ struct ReviewDotTests {
         let sam = try await SeedDB.signIn("sam")
         let changes = ChangeLog()
         let dot = ReviewDotStore()
-        await dot.refresh(sam.apis.reviews, changes: changes)
+        await dot.refresh(sam.apis.reviews, me: sam.userId, changes: changes)
         changes.invalidate(.reviews)
         let dead = Backend.makeClient(url: URL(string: "http://127.0.0.1:9")!, authStorage: MemoryAuthStorage())
-        await dot.refresh(ReviewsAPI(client: dead), changes: changes)
+        await dot.refresh(ReviewsAPI(client: dead), me: sam.userId, changes: changes)
         #expect(dot.pendingCount == 1)
     }
 

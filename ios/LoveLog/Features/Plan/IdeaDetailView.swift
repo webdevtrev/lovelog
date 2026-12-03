@@ -6,6 +6,7 @@ struct IdeaDetailView: View {
     @State private var store: IdeaDetailStore
     @State private var editing = false
     @State private var pickingDay = false
+    @State private var reviewing = false
     @State private var confirmingDelete = false
     @State private var day = Date.now
     @State private var calendarMessage: String?
@@ -51,6 +52,7 @@ struct IdeaDetailView: View {
         .task(id: session.changes.version(.reviews)) { await store.load(session: session) }
         .sheet(isPresented: $editing, onDismiss: { Task { await store.load(session: session) } }) { IdeaEditorView(editing: idea) }
         .sheet(isPresented: $pickingDay) { daySheet }
+        .sheet(isPresented: $reviewing) { ReviewComposerView(idea: idea) }
         .confirmationDialog("Delete “\(idea.title)”?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { Task { await store.delete(session: session) } }
         } message: {
@@ -151,6 +153,7 @@ struct IdeaDetailView: View {
             ForEach(reviews) { reviewRow($0) }
             if mine == nil {
                 note("You haven't reviewed yet", id: "review-mine-missing")
+                if canEdit { AppButton(title: "Write review", fullWidth: true, id: "idea-write-review") { reviewing = true } }
                 if let partner = session.partner, idea.coupleId != nil {
                     note("\(partner.name)'s review stays hidden until you've saved yours", id: "review-partner-hidden")
                 }
