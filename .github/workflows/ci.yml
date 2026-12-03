@@ -32,7 +32,7 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Local Supabase with seed data
         run: |
-          supabase start -x studio,imgproxy,logflare,vector,edge-runtime
+          supabase start -x studio,imgproxy,logflare,vector
           supabase db reset
           supabase status -o env > "$RUNNER_TEMP/supabase.env"
       - name: Dev config
@@ -46,10 +46,18 @@ jobs:
         run: |
           xcodebuild test -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
-      - name: Maestro flows (smoke now; flows 1–2 once they exist)
+      - name: Maestro flows
         run: |
           xcodebuild build -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev -derivedDataPath build \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
           xcrun simctl boot "iPhone 17 Pro" || true
           xcrun simctl install booted build/Build/Products/Debug-Dev-iphonesimulator/LoveLog.app
-          maestro test maestro/flows
+          # flow 2 picks a photo from the library; flow 10 calls an Edge Function
+          xcrun simctl addmedia booted docs/design/screens/plan.png
+          supabase functions serve > "$RUNNER_TEMP/functions.log" 2>&1 &
+          sleep 10
+          # some flows change seeded data, so each starts from a fresh seed
+          for flow in maestro/flows/*.yaml; do
+            supabase db reset
+            maestro test "$flow"
+          done

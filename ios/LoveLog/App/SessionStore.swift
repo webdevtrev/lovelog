@@ -28,10 +28,14 @@ final class SessionStore {
     private(set) var phase: SessionPhase = .launching
     /// Rows of `palette_colors`, so a color added in the database shows up without an app update.
     private(set) var palette: [PaletteColor] = []
-    /// The accepted couple, if any. nil means solo.
+    /// The accepted couple, if any. nil means solo, but only once `isRelationshipKnown`.
     private(set) var couple: Couple?
     /// The other person in `couple`, whether they have an account or live on this phone.
     private(set) var partner: Profile?
+    /// False until the couple has been loaded. Unknown is never treated as solo: a paired person's idea
+    /// saved as solo would never reach their partner.
+    private(set) var isRelationshipKnown = false
+    private(set) var relationshipError: AppError?
     /// What mutations have made stale. Replaced on sign-out so nothing carries over.
     private(set) var changes = ChangeLog()
 
@@ -69,18 +73,28 @@ final class SessionStore {
     /// Looks up me or my partner by id, so colors and names always come from profiles.
     func person(_ id: UUID) -> Profile? { [profile, partner].compactMap { $0 }.first { $0.id == id } }
 
-    /// Reloads the couple and partner. On failure the last answer is kept.
+    /// Reloads the couple and partner. On failure the last answer is kept; with no answer yet,
+    /// `relationshipError` says why.
     func refreshRelationship() async {
         guard let me = profile else { return }
         do {
-            let active = try await apis.pairing.myCouples().first { $0.status == .accepted }
-            var other: Profile?
-            if let active { other = try await apis.profiles.profiles(ids: [active.partnerId(of: me.id)]).first }
-            guard profile?.id == me.id else { return }          // signed out or switched while loading
-            if couple?.id != active?.id { changes.invalidate(.plan, .reviews, .memories) }
-            couple = active
-            partner = other
-        } catch {}
+            try await loadRelationship(me: me.id)
+        } catch {
+            if !isRelationshipKnown { relationshipError = AppError(error) }
+        }
+    }
+
+    private func loadRelationship(me: UUID) async throws {
+        let active = try await apis.pairing.myCouples().first { $0.status == .accepted }
+        var other: Profile?
+        if let active { other = try await apis.profiles.profiles(ids: [active.partnerId(of: me)]).first }
+        if let current = profile?.id, current != me { return }       // switched while loading
+        guard client.auth.currentUser != nil else { return }        // signed out while loading
+        if isRelationshipKnown, couple?.id != active?.id { changes.invalidate(.plan, .reviews, .memories) }
+        couple = active
+        partner = other
+        isRelationshipKnown = true
+        relationshipError = nil
     }
 
     func start() async {
@@ -155,6 +169,8 @@ final class SessionStore {
         palette = []
         couple = nil
         partner = nil
+        isRelationshipKnown = false
+        relationshipError = nil
         changes = ChangeLog()
         ImagePipeline.shared.cache.removeAll()
         URLCache.shared.removeAllCachedResponses()
@@ -164,8 +180,9 @@ final class SessionStore {
         do {
             let profile = try await apis.profiles.myProfile(authUserId: authUserId)
             if palette.isEmpty { palette = (try? await apis.profiles.palette()) ?? [] }
-            phase = SessionPhase.route(hasSession: true, profile: profile)
-            if case .ready = phase { await refreshRelationship() }
+            let next = SessionPhase.route(hasSession: true, profile: profile)
+            if case .ready(let ready) = next { try await loadRelationship(me: ready.id) }     // before the tabs show
+            phase = next
         } catch {
             phase = .failed(AppError(error))
         }

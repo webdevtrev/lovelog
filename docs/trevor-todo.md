@@ -59,6 +59,10 @@ Follow `docs/apple-signin.md`.
 - [ ] The gold tab dot is styled through UIKit appearance; this wasn't checked against Apple's docs through the Xcode MCP (it's still off).
 - [ ] If `supabase start` fails pulling `postgrest:v17.1`, move `supabase/.temp/rest-version` aside, start, then put it back. A storage image older than its database makes photo uploads fail with `42P10`; `supabase stop && supabase start` fixes it.
 
+- [ ] Colors: "completed" badges are always rose, and the dinner and outdoors category badges are rose and teal, as in the mockup. Those are the two person colors, so on Sam's phone "completed" shows in Jordan's color. Keep or change?
+- [ ] The local stack runs PostgREST 14; the hosted dev project reports 17. The Plan and Memories queries are only verified locally.
+- [ ] The CI workflow now adds a photo, serves functions and resets the database before each flow. It has never run on GitHub.
+
 ## 7. Before any release
 
 - [ ] Create the prod Supabase project, push the migrations after reading them, repeat the Vault secrets, Apple provider and Edge Function deploys there, and fill in `Prod.xcconfig`.

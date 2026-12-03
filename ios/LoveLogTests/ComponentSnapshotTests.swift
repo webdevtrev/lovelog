@@ -97,6 +97,21 @@ struct ComponentSnapshotTests {
     @Test func partnerRatings() { check(ratings, named: "all") }
     @Test func partnerRatingsAtLargeText() { check(ratings, named: "all", xl: true) }
 
+    private var planCards: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            IdeaCard(title: "Dinner at the pasta place", meta: "Added by Jordan", badge: Badge(text: "Thu, Dec 10", style: .date),
+                     secondBadge: Badge(text: "dinner", style: .category("dinner")), creatorColor: .rose, id: "p1")
+            IdeaCard(title: "Bookstore crawl", meta: "", badge: Badge(text: "No date set", style: .date),
+                     secondBadge: Badge(text: "culture", style: .category("culture")), creatorColor: .rose, id: "p2")
+            IdeaCard(title: "Pottery class", meta: "Added by Sam", badge: Badge(text: "completed Nov 23", style: .lived),
+                     secondBadge: Badge(text: "playful", style: .category("playful")), creatorColor: .teal, id: "p3")
+            Badge(text: "outdoors", style: .category("outdoors"))
+        }
+    }
+
+    @Test func planIdeaCards() { check(planCards, named: "all") }
+    @Test func planIdeaCardsAtLargeText() { check(planCards, named: "all", xl: true) }
+
     // MARK: states and sheet header
 
     private var states: some View {

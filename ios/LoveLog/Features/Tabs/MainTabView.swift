@@ -8,6 +8,24 @@ struct MainTabView: View {
     @State private var selection = AppTab.discover
 
     var body: some View {
+        // Right after onboarding the couple may not be loaded yet; no tab is shown on a guess.
+        if session.isRelationshipKnown {
+            tabs
+        } else {
+            Group {
+                if let error = session.relationshipError {
+                    ErrorState(error: error, retry: { Task { await session.refreshRelationship() } }, id: "relationship-error")
+                } else {
+                    SkeletonList(id: "relationship-loading").padding(Spacing.m)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Palette.paper)
+            .task { await session.refreshRelationship() }
+        }
+    }
+
+    private var tabs: some View {
         TabView(selection: $selection) {
             Tab("Discover", systemImage: "safari", value: AppTab.discover) {
                 PlaceholderTab(title: "Discover", message: "Dates other couples chose to share will appear here.", id: "discover")

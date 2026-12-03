@@ -59,4 +59,13 @@ struct MemoriesTests {
         await review.refresh(session: dead)
         guard case .failed = review.state else { Issue.record("review: \(review.state)"); return }
     }
+
+    @Test func anUnknownCoupleIsNeverTreatedAsSolo() async throws {
+        let jordan = try await session("jordan")
+        #expect(jordan.isRelationshipKnown && jordan.couple != nil)
+        let dead = SessionStore(client: Backend.makeClient(url: URL(string: "http://127.0.0.1:9")!, authStorage: MemoryAuthStorage()))
+        dead.adopt(try #require(jordan.profile))
+        await dead.refreshRelationship()
+        #expect(!dead.isRelationshipKnown && dead.relationshipError != nil)
+    }
 }
