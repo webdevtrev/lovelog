@@ -6,6 +6,7 @@ struct IdeaCard: View {
     let title: String
     let meta: String
     let badge: Badge
+    var secondBadge: Badge?
     let creatorColor: PersonColor
     /// Shown under the meta line: the signed-in person's rating, or empty stars while a review is owed.
     var rating: ShowRating = .none
@@ -21,15 +22,21 @@ struct IdeaCard: View {
         VStack(alignment: .leading, spacing: 0) {
             creatorColor.color.frame(height: 3)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                badge
+                if let secondBadge {
+                    HStack(spacing: Spacing.xs) { badge; secondBadge }
+                } else {
+                    badge
+                }
                 Text(title)
                     .font(AppFont.cardTitle)
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(meta)
-                    .font(AppFont.caption)
-                    .foregroundStyle(Palette.inkSoft)
-                    .fixedSize(horizontal: false, vertical: true)
+                if !meta.isEmpty {
+                    Text(meta)
+                        .font(AppFont.caption)
+                        .foregroundStyle(Palette.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 switch rating {
                 case .none: EmptyView()
                 case .rated(let value): StarRating(rating: value, id: "\(id)-stars")

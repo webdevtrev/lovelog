@@ -167,6 +167,22 @@ struct IdeasAPI: Sendable {
         try await client.perform { try await client.from("ideas").select().order("created_at", ascending: false).execute().value }
     }
 
+    /// What belongs on my Plan tab: my solo ideas and my active couple's. Not the archive, not community posts.
+    func plan(me: UUID, couple: UUID?) async throws -> [Idea] {
+        let solo = "and(couple_id.is.null,creator_id.eq.\(me.uuidString.lowercased()))"
+        let filter = couple.map { "couple_id.eq.\($0.uuidString.lowercased()),\(solo)" } ?? solo
+        return try await client.perform {
+            try await client.from("ideas").select().or(filter).order("created_at", ascending: false).execute().value
+        }
+    }
+
+    /// Saves the whole edit sheet.
+    func replace(id: UUID, _ edit: IdeaEdit) async throws -> Idea {
+        try await client.perform {
+            try await client.from("ideas").update(edit).eq("id", value: id.uuidString).select().single().execute().value
+        }
+    }
+
     func idea(id: UUID) async throws -> Idea {
         try await client.perform { try await client.from("ideas").select().eq("id", value: id.uuidString).single().execute().value }
     }

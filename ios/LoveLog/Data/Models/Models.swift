@@ -111,6 +111,30 @@ struct IdeaUpdate: Encodable, Sendable {
     var visibility: IdeaVisibility?
 }
 
+/// Everything the edit sheet owns, written as a whole: a nil clears the column.
+struct IdeaEdit: Encodable, Sendable {
+    var title: String
+    var description: String?
+    var category: String?
+    var placeName: String?
+    var address: String?
+    var location: GeoPoint?
+    var scheduledAt: Date?
+
+    private enum CodingKeys: String, CodingKey { case title, description, category, placeName, address, location, scheduledAt }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(title, forKey: .title)
+        try container.encode(description, forKey: .description)
+        try container.encode(category, forKey: .category)
+        try container.encode(placeName, forKey: .placeName)
+        try container.encode(address, forKey: .address)
+        try container.encode(location, forKey: .location)
+        try container.encode(scheduledAt, forKey: .scheduledAt)
+    }
+}
+
 struct Review: Codable, Sendable, Hashable, Identifiable {
     var id: UUID
     var ideaId: UUID

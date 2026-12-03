@@ -13,7 +13,7 @@ struct MainTabView: View {
                 PlaceholderTab(title: "Discover", message: "Dates other couples chose to share will appear here.", id: "discover")
             }
             Tab("Plan", systemImage: "calendar", value: AppTab.plan) {
-                PlaceholderTab(title: "Plan", message: "Save the first idea you'd like to try, together or on your own.", id: "plan")
+                PlanView()
             }
             Tab("Review", systemImage: "star", value: AppTab.review) {
                 PlaceholderTab(title: "Review", message: "Dates you've lived will wait here for your thoughts.", id: "review")

@@ -66,6 +66,34 @@ struct ErrorState: View {
     }
 }
 
+/// Quiet placeholder cards while a list loads for the first time.
+struct SkeletonList: View {
+    var rows = 3
+    var id = "loading"
+
+    var body: some View {
+        VStack(spacing: Spacing.s) {
+            ForEach(0..<rows, id: \.self) { _ in
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    bar(width: 90, height: 14)
+                    bar(width: 210, height: 18)
+                    bar(width: 120, height: 12)
+                }
+                .padding(Spacing.m)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Loading")
+        .accessibilityIdentifier(id)
+    }
+
+    private func bar(width: CGFloat, height: CGFloat) -> some View {
+        Capsule().fill(Palette.hairline.opacity(0.6)).frame(width: width, height: height)
+    }
+}
+
 /// Top of a sheet: cancel on the left, title in the middle, the confirming action on the right.
 struct SheetHeader: View {
     let title: String

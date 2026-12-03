@@ -155,9 +155,9 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 ### Phase 2 — Solo loop (Plan → lived → reflect)
 
 - [x] **P2.1 Tab shell.** `TabView` with Discover, Plan, Review, Memories, Us; tint = my color; quiet gold dot on Review from the `pending_reviews` count; Discover placeholder.
-- [ ] **P2.2 Place search.** `MKLocalSearchCompleter` with debounce → `MKLocalSearch` for name, address, coordinates.
-- [ ] **P2.3 New / edit idea sheet.** Title, description, category, place, optional date; saves solo or to my couple automatically.
-- [ ] **P2.4 Plan list.** Upcoming (scheduled first, then newest) and Lived groups; IdeaCard; pull-to-refresh; empty state.
+- [x] **P2.2 Place search.** `MKLocalSearchCompleter` with debounce → `MKLocalSearch` for name, address, coordinates.
+- [x] **P2.3 New / edit idea sheet.** Title, description, category, place, optional date; saves solo or to my couple automatically.
+- [x] **P2.4 Plan list.** Upcoming (scheduled first, then newest) and Lived groups; IdeaCard; pull-to-refresh; empty state.
 - [ ] **P2.5 Idea detail.** Planned: **We did this** (`complete_idea`, optional "when was this?") and **Add to Calendar** (EventKit write-only). Completed: review status. Edit/delete rules.
 - [ ] **P2.6 Photo pipeline.** `PhotosPicker` up to 6 → ImageIO downsample + re-encode off the main actor → upload to `<author>/<review>/<uuid>.jpg` → insert `review_photos`; per-photo retry; a failed upload never leaves a half-saved review.
 - [ ] **P2.7 Review composer.** Stars (required), text, photos; saves review then photos; haptic on save.
