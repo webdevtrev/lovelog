@@ -35,15 +35,8 @@ struct Badge: View {
         switch style {
         case .planned: PersonColor.teal.color
         case .needsReview: Palette.goldInk
-        case .neutral, .date: Palette.inkSoft
-        case .lived: PersonColor.rose.color
-        case .category(let key):
-            switch key {
-            case "outdoors": PersonColor.teal.color
-            case "culture": Palette.goldInk
-            case "playful": Palette.plum
-            default: PersonColor.rose.color
-            }
+        // .lived and .category are gray for now, so rose and teal keep meaning a person.
+        case .neutral, .date, .lived, .category: Palette.inkSoft
         }
     }
 
@@ -53,14 +46,7 @@ struct Badge: View {
         case .needsReview: Palette.goldTint
         case .neutral: Palette.paper
         case .date: Palette.card
-        case .lived: PersonColor.rose.tint
-        case .category(let key):
-            switch key {
-            case "outdoors": PersonColor.teal.tint
-            case "culture": Palette.goldTint
-            case "playful": Palette.plum.opacity(0.12)
-            default: PersonColor.rose.tint
-            }
+        case .lived, .category: Palette.hairline.opacity(0.55)
         }
     }
 }
