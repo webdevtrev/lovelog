@@ -22,11 +22,12 @@ Things only you can do. Claude can't reach the Apple portal, the Supabase dashbo
 Follow `docs/apple-signin.md`.
 
 - [ ] Apple Developer: App ID `webdevtrev.Lovelog` with Sign in with Apple, App Group `group.com.webdevtrev.lovelog`, signing for team `6ZF4B2HB26`.
-- [ ] Create the Sign in with Apple key (`.p8`; never commit it) and note the Key ID and Team ID.
+- [x] (done; key is in the gitignored `secrets/` folder) Create the Sign in with Apple key (`.p8`; never commit it) and note the Key ID and Team ID.
 - [ ] Turn on the Apple provider in the dev Supabase project: Enabled, Client IDs `webdevtrev.Lovelog,com.webdevtrev.lovelog`, Secret Key empty (details in `docs/apple-signin.md`). Repeat for prod later.
 - [ ] Registered App IDs for the widget and tests: Xcode's automatic signing should register `webdevtrev.Lovelog.widgets` on first device build; check it has the App Group.
-- [ ] Set the Edge Function secrets for `apple-token` and `delete-account` on the dev project: `supabase secrets set APPLE_TEAM_ID=6ZF4B2HB26 APPLE_KEY_ID=WNFA7P4YYZ APPLE_CLIENT_ID=webdevtrev.Lovelog APPLE_PRIVATE_KEY="$(cat /path/to/AuthKey_WNFA7P4YYZ.p8)"` (Claude never sees the `.p8`). Without them, accounts that signed in with Apple can't be deleted (the function refuses rather than skip the revoke).
-- [ ] Deploy both: `supabase functions deploy apple-token delete-account` (JWT verification stays on; unlike `purge-photos`, no `--no-verify-jwt`). Both are tested locally against a stub Apple server only; try a real sign-in and delete on a device.
+- [x] (done 2026-12-03) Set the Edge Function secrets for `apple-token` and `delete-account` on the dev project: `supabase secrets set APPLE_TEAM_ID=6ZF4B2HB26 APPLE_KEY_ID=DDCF7X2GBF APPLE_CLIENT_ID=webdevtrev.Lovelog APPLE_PRIVATE_KEY="$(cat secrets/AuthKey_DDCF7X2GBF.p8)"` (Claude never sees the `.p8`). Without them, accounts that signed in with Apple can't be deleted (the function refuses rather than skip the revoke).
+- [x] (done 2026-12-03) Deploy both: `supabase functions deploy apple-token delete-account` (JWT verification stays on; unlike `purge-photos`, no `--no-verify-jwt`).
+- [ ] Try a real Sign in with Apple and account delete on a device (the functions have only been tested against a stub Apple server).
 
 ## 4. Local tools
 

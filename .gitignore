@@ -21,3 +21,6 @@ supabase/.temp/
 # Admin site
 admin/node_modules/
 admin/.next/
+
+# Private keys and credentials (never commit)
+secrets/

@@ -10,7 +10,7 @@ Do these yourself; Claude Code can't log in to Apple or Supabase dashboards. Che
 | App bundle ID (App ID) | `webdevtrev.Lovelog`: Sign in with Apple and App Groups enabled |
 | App Group | `group.com.webdevtrev.lovelog` |
 | Services ID (web/OAuth only, unused by the native app) | `com.webdevtrev.lovelog` |
-| Sign in with Apple key | Key ID `WNFA7P4YYZ`; Apple no longer offers the download, so the `.p8` must already be on your machine |
+| Sign in with Apple key | Key ID `DDCF7X2GBF`; Apple no longer offers the download, so the `.p8` must already be on your machine |
 | Supabase dev project | `uwwylqjbdbnwkuynskrt` |
 
 Supabase dashboard (Authentication → Providers → Apple), dev project:
