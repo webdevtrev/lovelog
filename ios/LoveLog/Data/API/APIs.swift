@@ -5,6 +5,40 @@ import Supabase
 // returns typed models and throws only `AppError`. The rule each RPC enforces lives in
 // supabase/migrations (see docs/data-model.md), never here.
 
+// MARK: - Auth
+
+struct AuthAPI: Sendable {
+    let client: SupabaseClient
+
+    /// Exchanges Apple's ID token for a Supabase session. `rawNonce` is the unhashed value whose SHA-256 was
+    /// sent to Apple. On the first sign-in the name Apple provided is kept in the auth user's metadata, because
+    /// Apple never sends it again; onboarding prefills the name step from it.
+    @discardableResult
+    func signInWithApple(_ credential: AppleCredential, rawNonce: String) async throws -> UUID {
+        try await client.perform {
+            let session = try await client.auth.signInWithIdToken(
+                credentials: OpenIDConnectCredentials(provider: .apple, idToken: credential.idToken, nonce: rawNonce)
+            )
+            if let name = credential.fullName, session.user.userMetadata["full_name"] == nil {
+                try await client.auth.update(user: UserAttributes(data: ["full_name": .string(name)]))
+            }
+            return session.user.id
+        }
+    }
+
+    /// The name Apple gave on first sign-in, for prefilling onboarding.
+    func appleProvidedName() async throws -> String? {
+        try await client.perform {
+            let user = try await client.auth.session.user
+            return user.userMetadata["full_name"]?.stringValue
+        }
+    }
+
+    func signOut() async throws {
+        try await client.perform { try await client.auth.signOut() }
+    }
+}
+
 // MARK: - Profiles and lookups
 
 struct ProfileAPI: Sendable {
@@ -279,6 +313,7 @@ struct AccountAPI: Sendable {
 
 /// Everything a store may need, built from one client.
 struct APIs: Sendable {
+    let auth: AuthAPI
     let profiles: ProfileAPI
     let pairing: PairingAPI
     let ideas: IdeasAPI
@@ -287,6 +322,7 @@ struct APIs: Sendable {
     let account: AccountAPI
 
     init(client: SupabaseClient) {
+        auth = .init(client: client)
         profiles = .init(client: client)
         pairing = .init(client: client)
         ideas = .init(client: client)
