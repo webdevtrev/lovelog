@@ -145,7 +145,7 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 
 - [ ] **P1.1 Sign in with Apple** with nonce; session persists in the Keychain across relaunch; Apple's name captured on first sign-in; the authorization code sent to an Edge Function that stores Apple's refresh token in `apple_tokens`.
 - [x] **P1.2 `RootView`.** No session → welcome; no profile or `onboarding_step <> 'done'` → onboarding; else tabs. Sign-out and deletion route through it.
-- [ ] **P1.3 Onboarding.** Name (prefilled) → handle with debounced `handle_available` → color (two cards; `set_my_color`) → pair step with three exits: send request, add partner on this phone, skip.
+- [x] **P1.3 Onboarding.** Name (prefilled) → handle with debounced `handle_available` → color (two cards; `set_my_color`) → pair step with three exits: send request, add partner on this phone, skip.
 - [ ] **P1.4 Edit profile.** Name, handle, color, with the swap note when paired.
 - [ ] **P1.5 Delete account.** Typed confirmation → Edge Function revokes the Apple token (Apple requires this for Sign in with Apple apps) → `delete_my_account()` → local sign-out.
 - [ ] **P1.6 Sign out** clears stores, image cache and Keychain session.

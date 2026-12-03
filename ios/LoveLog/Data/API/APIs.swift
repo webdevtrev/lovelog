@@ -69,10 +69,10 @@ struct ProfileAPI: Sendable {
     }
 
     /// Onboarding step 1: creates the profile with a default color (the color step sets the real one).
-    func createProfile(authUserId: UUID, name: String) async throws -> Profile {
-        struct Insert: Encodable, Sendable { var authUserId: UUID; var name: String; var color = "rose"; var onboardingStep = "name" }
+    func createProfile(authUserId: UUID, name: String, handle: String? = nil, onboardingStep: OnboardingStep = .name) async throws -> Profile {
+        struct Insert: Encodable, Sendable { var authUserId: UUID; var name: String; var handle: String?; var color = "rose"; var onboardingStep: OnboardingStep }
         return try await client.perform {
-            try await client.from("profiles").insert(Insert(authUserId: authUserId, name: name))
+            try await client.from("profiles").insert(Insert(authUserId: authUserId, name: name, handle: handle, onboardingStep: onboardingStep))
                 .select().single().execute().value
         }
     }

@@ -67,7 +67,7 @@ final class SessionStore {
         do {
             #if DEBUG
             if let handle = DebugSignIn.requestedHandle, client.auth.currentSession == nil {
-                try await client.auth.signIn(email: "\(handle)@lovelog.test", password: "password123")
+                _ = try await DebugSignIn.signIn(client, handle: handle)
             }
             #endif
             let user = try await client.auth.session.user
@@ -88,6 +88,11 @@ final class SessionStore {
         } catch {
             return AppError(error)
         }
+    }
+
+    /// Takes a profile an API call just returned (onboarding steps, edit profile) without another round trip.
+    func adopt(_ profile: Profile) {
+        phase = SessionPhase.route(hasSession: true, profile: profile)
     }
 
     func reloadProfile() async {

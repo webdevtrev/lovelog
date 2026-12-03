@@ -1,0 +1,138 @@
+import Foundation
+import Testing
+@testable import LoveLog
+
+@MainActor
+struct OnboardingRulesTests {
+    @Test func handlesAreLowercasedAndStripOfAt() {
+        #expect(OnboardingStore.normalized(handle: " @Riley.J ") == "riley.j")
+    }
+
+    @Test func handleValidationMatchesTheDatabaseRule() {
+        #expect(OnboardingStore.isValid(handle: "ab"))
+        #expect(OnboardingStore.isValid(handle: "a.b_9"))
+        #expect(!OnboardingStore.isValid(handle: "a"))
+        #expect(!OnboardingStore.isValid(handle: "Riley"))
+        #expect(!OnboardingStore.isValid(handle: "has space"))
+        #expect(!OnboardingStore.isValid(handle: String(repeating: "a", count: 31)))
+    }
+}
+
+@MainActor
+@Suite(.serialized, .enabled(if: SeedDB.isReachable, "needs `supabase start` with supabase/seed.sql loaded"))
+struct OnboardingStoreTests {
+    private func freshSession() async throws -> (SessionStore, String) {
+        let tag = UUID().uuidString.prefix(8).lowercased()
+        let client = Backend.makeClient(authStorage: MemoryAuthStorage())
+        _ = try await client.auth.signUp(email: "ob-\(tag)@lovelog.test", password: SeedDB.password)
+        let session = SessionStore(client: client)
+        await session.restore()
+        return (session, "ob\(tag)")
+    }
+
+    private func waitForHandle(_ store: OnboardingStore, _ status: HandleStatus) async {
+        for _ in 0..<50 where store.handleStatus != status { try? await Task.sleep(for: .milliseconds(100)) }
+    }
+
+    @Test func fullFlowSavesEachStepAndEndsOnTheTabs() async throws {
+        let (session, handle) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        #expect(store.step == .name)
+
+        store.name = "Quinn"
+        store.handle = handle
+        store.handleChanged()
+        await waitForHandle(store, .available)
+        #expect(store.canContinueFromName)
+        await store.continueFromName()
+        #expect(store.step == .color)
+        guard case .onboarding(let afterName?) = session.phase else { Issue.record("expected onboarding, got \(session.phase)"); return }
+        #expect(afterName.handle == handle && afterName.onboardingStep == .color)
+
+        store.colorKey = "teal"
+        await store.continueFromColor()
+        #expect(store.step == .pair)
+        #expect(session.profile?.color == "teal")
+        #expect(session.personColor == .teal)
+
+        store.partnerName = "Morgan"
+        await store.addOnThisPhone()
+        #expect(store.outcome == .onThisPhone(name: "Morgan"))
+        #expect(session.phase != .ready(session.profile!))   // not done until "Start planning"
+
+        await store.finish()
+        guard case .ready(let done) = session.phase else { Issue.record("expected ready, got \(session.phase)"); return }
+        #expect(done.name == "Quinn")
+        let couples = try await session.apis.pairing.myCouples()
+        #expect(couples.count == 1 && couples[0].status == .accepted)
+        let partner = try await session.apis.profiles.profiles(ids: [couples[0].invitedId])
+        #expect(partner.first?.color == "rose")             // the color Quinn didn't pick
+    }
+
+    @Test func aTakenHandleIsReportedAndBlocksContinue() async throws {
+        let (session, _) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        store.name = "Impostor"
+        store.handle = "jordan"
+        store.handleChanged()
+        await waitForHandle(store, .taken)
+        #expect(store.handleStatus == .taken)
+        #expect(!store.canContinueFromName)
+    }
+
+    @Test func invalidHandlesNeverReachTheServer() async throws {
+        let (session, _) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        store.handle = "Not Valid!"
+        store.handleChanged()
+        #expect(store.handleStatus == .invalid)
+        store.name = "X"
+        await store.continueFromName()
+        #expect(session.profile == nil)
+    }
+
+    @Test func skippingPairingStillFinishesOnboarding() async throws {
+        let (session, handle) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        store.name = "Sky"; store.handle = handle; store.handleChanged()
+        await waitForHandle(store, .available)
+        await store.continueFromName()
+        await store.continueFromColor()
+        store.skipPairing()
+        #expect(store.outcome == .skipped)
+        await store.finish()
+        guard case .ready = session.phase else { Issue.record("expected ready, got \(session.phase)"); return }
+        #expect(try await session.apis.pairing.myCouples().isEmpty)
+    }
+
+    @Test func resumesAtTheSavedStep() async throws {
+        let (session, handle) = try await freshSession()
+        let first = OnboardingStore(session: session, profile: nil)
+        first.name = "Rae"; first.handle = handle; first.handleChanged()
+        await waitForHandle(first, .available)
+        await first.continueFromName()
+
+        let again = OnboardingStore(session: session, profile: session.profile)
+        #expect(again.step == .color)
+        #expect(again.name == "Rae" && again.handle == handle)
+    }
+
+    @Test func searchFindsPeopleByHandleAndSendsARequest() async throws {
+        let (session, handle) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        store.name = "Wren"; store.handle = handle; store.handleChanged()
+        await waitForHandle(store, .available)
+        await store.continueFromName()
+        await store.continueFromColor()
+
+        store.query = "casey"
+        for _ in 0..<30 where store.hits.isEmpty { try? await Task.sleep(for: .milliseconds(100)) }
+        #expect(store.hits.map(\.handle) == ["casey"])
+        store.selected = store.hits.first
+        await store.sendRequest()
+        #expect(store.outcome == .requested(name: "Casey"))
+        let couples = try await session.apis.pairing.myCouples()
+        #expect(couples.first?.status == .pending)
+        try await session.apis.pairing.cancelRequest(couples[0].id)   // leave casey's inbox clean for other suites
+    }
+}

@@ -1,0 +1,48 @@
+# Flow 1 (P1.3): a brand-new account walks name -> handle -> color -> pair -> tabs.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: new
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-1
+    timeout: 15000
+- tapOn:
+    id: onboarding-name
+- inputText: Quinn
+- tapOn:
+    id: onboarding-handle
+- eraseText: 40
+- evalScript: ${output.handle = 'quinn' + (Date.now() % 1000000)}
+- inputText: ${output.handle}
+- extendedWaitUntil:
+    visible: "That handle is yours."
+    timeout: 8000
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-2
+    timeout: 8000
+- tapOn:
+    id: onboarding-color-teal
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-3
+    timeout: 8000
+- tapOn:
+    id: onboarding-skip
+- extendedWaitUntil:
+    visible:
+      id: onboarding-all-set
+    timeout: 5000
+- tapOn:
+    id: onboarding-start
+- extendedWaitUntil:
+    visible:
+      id: main-tabs
+    timeout: 8000
