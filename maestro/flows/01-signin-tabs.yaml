@@ -1,0 +1,26 @@
+# Flow 1 (so far): a seeded person lands on the tabs, and signing out returns to the welcome screen.
+# Onboarding (a new person with no profile) joins this flow in P1.3; real Apple sign-in can't run in CI.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible:
+      id: main-tabs
+    timeout: 15000
+- assertVisible: "Discover"
+- assertVisible: "Plan"
+- assertVisible: "Review"
+- assertVisible: "Memories"
+- assertVisible: "Us"
+- tapOn: "Us"
+- assertVisible:
+    id: us-empty
+- tapOn:
+    id: us-sign-out
+# the Apple button is UIKit-hosted, so Maestro sees its label rather than the accessibility id
+- extendedWaitUntil:
+    visible: "Sign in with Apple"
+    timeout: 10000

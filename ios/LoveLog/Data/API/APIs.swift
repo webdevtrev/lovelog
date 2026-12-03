@@ -34,8 +34,9 @@ struct AuthAPI: Sendable {
         }
     }
 
-    func signOut() async throws {
-        try await client.perform { try await client.auth.signOut() }
+    /// Ends the session everywhere; if the server can't be reached (offline), still ends it on this phone.
+    func signOut() async {
+        do { try await client.auth.signOut() } catch { try? await client.auth.signOut(scope: .local) }
     }
 }
 

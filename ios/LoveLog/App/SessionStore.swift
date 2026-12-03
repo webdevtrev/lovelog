@@ -1,0 +1,128 @@
+import Foundation
+import Observation
+import Supabase
+
+/// Where the app should be, decided from the session and the profile. Pure, so it is easy to test.
+enum SessionPhase: Equatable {
+    /// Restoring the saved session (a brief splash, never a stuck spinner: it ends in one of the others).
+    case launching
+    case signedOut
+    /// Signed in, but the profile is missing or onboarding isn't finished. Resumes at `profile.onboardingStep`.
+    case onboarding(Profile?)
+    case ready(Profile)
+    /// The session or profile couldn't be loaded (usually offline). Offers a retry.
+    case failed(AppError)
+
+    static func route(hasSession: Bool, profile: Profile?) -> SessionPhase {
+        guard hasSession else { return .signedOut }
+        guard let profile, profile.onboardingStep == .done else { return .onboarding(profile) }
+        return .ready(profile)
+    }
+}
+
+/// The only global state: who is signed in and which screen family they belong in. Everything else is
+/// per-feature store state. Sign-out and account deletion both end here, so they route through `RootView`.
+@Observable @MainActor
+final class SessionStore {
+    private(set) var phase: SessionPhase = .launching
+    /// Rows of `palette_colors`, so a color added in the database shows up without an app update.
+    private(set) var palette: [PaletteColor] = []
+
+    let client: SupabaseClient
+    let apis: APIs
+    private var authTask: Task<Void, Never>?
+
+    init(client: SupabaseClient) {
+        self.client = client
+        self.apis = APIs(client: client)
+    }
+
+    /// The real app's store. A debug launch with `-uiTestUser <handle>` uses in-memory auth storage instead of the Keychain.
+    static func makeDefault() -> SessionStore {
+        #if DEBUG
+        if DebugSignIn.requestedHandle != nil { return SessionStore(client: Backend.makeClient(authStorage: MemoryAuthStorage())) }
+        #endif
+        return SessionStore(client: Backend.makeClient())
+    }
+
+    var profile: Profile? {
+        switch phase {
+        case .ready(let profile): profile
+        case .onboarding(let profile): profile
+        default: nil
+        }
+    }
+
+    /// The signed-in person's color: primary buttons, links and the active tab use it.
+    var personColor: PersonColor { PersonColor.named(profile?.color ?? PersonColor.rose.key, palette: palette) }
+
+    func start() async {
+        observeAuth()
+        await restore()
+    }
+
+    /// Restores the saved session and loads the profile. Also the retry after a failure.
+    func restore() async {
+        phase = .launching
+        do {
+            #if DEBUG
+            if let handle = DebugSignIn.requestedHandle, client.auth.currentSession == nil {
+                try await client.auth.signIn(email: "\(handle)@lovelog.test", password: "password123")
+            }
+            #endif
+            let user = try await client.auth.session.user
+            await load(authUserId: user.id)
+        } catch AuthError.sessionMissing {
+            phase = .signedOut
+        } catch {
+            phase = .failed(AppError(error))
+        }
+    }
+
+    /// Returns nil on success (or when the person cancelled Apple's sheet), else what went wrong.
+    func signInWithApple(_ credential: AppleCredential, rawNonce: String) async -> AppError? {
+        do {
+            let userId = try await apis.auth.signInWithApple(credential, rawNonce: rawNonce)
+            await load(authUserId: userId)
+            return nil
+        } catch {
+            return AppError(error)
+        }
+    }
+
+    func reloadProfile() async {
+        guard let id = client.auth.currentUser?.id else { return }
+        await load(authUserId: id)
+    }
+
+    func signOut() async {
+        await apis.auth.signOut()
+        palette = []
+        phase = .signedOut
+    }
+
+    private func load(authUserId: UUID) async {
+        do {
+            let profile = try await apis.profiles.myProfile(authUserId: authUserId)
+            if palette.isEmpty { palette = (try? await apis.profiles.palette()) ?? [] }
+            phase = SessionPhase.route(hasSession: true, profile: profile)
+        } catch {
+            phase = .failed(AppError(error))
+        }
+    }
+
+    /// A session that ends elsewhere (account deleted, token revoked) sends the person back to the welcome screen.
+    private func observeAuth() {
+        guard authTask == nil else { return }
+        authTask = Task { [weak self, client] in
+            for await (event, _) in client.auth.authStateChanges where event == .signedOut {
+                await self?.handleSignedOut()
+            }
+        }
+    }
+
+    private func handleSignedOut() {
+        palette = []
+        phase = .signedOut
+    }
+}

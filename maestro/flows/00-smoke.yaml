@@ -6,8 +6,11 @@ appId: webdevtrev.Lovelog
     clearState: true
     arguments:
       uiTestUser: jordan
-- assertVisible:
-    id: component-catalog
+      showCatalog: "YES"
+- extendedWaitUntil:
+    visible:
+      id: component-catalog
+    timeout: 15000
 - extendedWaitUntil:
     visible: "Signed in as Jordan.*"
     timeout: 10000
