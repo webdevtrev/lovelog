@@ -162,9 +162,9 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 - [x] **P2.6 Photo pipeline.** `PhotosPicker` up to 6 → ImageIO downsample + re-encode off the main actor → upload to `<author>/<review>/<uuid>.jpg` → insert `review_photos`; per-photo retry; a failed upload never leaves a half-saved review.
 - [x] **P2.7 Review composer.** Stars (required), text, photos; saves review then photos; haptic on save.
 - [x] **P2.8 Review tab.** List from `pending_reviews`; dot clears without relaunch.
-- [ ] **P2.9 Memories timeline.** Month groups, photos via signed URLs + Nuke, my rating; paging.
-- [ ] **P2.10 Memory detail + photo viewer.** Hero pager, reflections, photo grid, full-screen pinch-zoom.
-- [ ] **P2.11 Loading and error pattern.** Shared skeleton, calm error with retry, `Loadable` everywhere.
+- [x] **P2.9 Memories timeline.** Month groups, photos via signed URLs + Nuke, my rating; paging.
+- [x] **P2.10 Memory detail + photo viewer.** Hero pager, reflections, photo grid, full-screen pinch-zoom.
+- [x] **P2.11 Loading and error pattern.** Shared skeleton, calm error with retry, `Loadable` everywhere.
 
 **Done when:** Maestro flow 2 (plan → we did this → review with photo → Memories) passes, and airplane mode shows designed errors, never a stuck spinner.
 

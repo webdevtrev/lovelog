@@ -187,6 +187,20 @@ struct IdeasAPI: Sendable {
         try await client.perform { try await client.from("ideas").select().in("id", values: ids.map(\.uuidString)).execute().value }
     }
 
+    /// Lived dates in my plan scope that I've reviewed, newest first, a page at a time, with the total.
+    func memories(me: UUID, couple: UUID?, offset: Int, limit: Int) async throws -> (ideas: [Idea], total: Int) {
+        let solo = "and(couple_id.is.null,creator_id.eq.\(me.uuidString.lowercased()))"
+        let filter = couple.map { "couple_id.eq.\($0.uuidString.lowercased()),\(solo)" } ?? solo
+        return try await client.perform {
+            let response: PostgrestResponse<[Idea]> = try await client.from("ideas")
+                .select("*,reviews!inner(author_id)", count: .exact)
+                .eq("status", value: "completed").eq("reviews.author_id", value: me.uuidString).or(filter)
+                .order("completed_at", ascending: false).order("id")
+                .range(from: offset, to: offset + limit - 1).execute()
+            return (response.value, response.count ?? response.value.count)
+        }
+    }
+
     func idea(id: UUID) async throws -> Idea {
         try await client.perform { try await client.from("ideas").select().eq("id", value: id.uuidString).single().execute().value }
     }
@@ -261,6 +275,16 @@ struct ReviewsAPI: Sendable {
     func upload(_ jpeg: Data, path: String) async throws {
         try await client.perform {
             _ = try await client.storage.from("review-photos").upload(path, data: jpeg, options: FileOptions(contentType: "image/jpeg"))
+        }
+    }
+
+    /// Short-lived URLs for private photos. A path that can't be signed is simply missing from the result.
+    func signedURLs(paths: [String]) async -> [String: URL] {
+        await withTaskGroup(of: (String, URL?).self) { group in
+            for path in paths {
+                group.addTask { (path, try? await client.storage.from("review-photos").createSignedURL(path: path, expiresIn: 3600)) }
+            }
+            return await group.reduce(into: [:]) { result, pair in result[pair.0] = pair.1 }
         }
     }
 

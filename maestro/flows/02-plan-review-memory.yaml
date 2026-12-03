@@ -1,0 +1,103 @@
+# Flow 2: plan an idea -> We did this -> review with a photo -> it appears in Memories.
+# Needs a fresh `supabase db reset` and at least one photo in the simulator library (`xcrun simctl addmedia`).
+# The system photo picker has no stable ids, so the photo and its confirm button are tapped by position.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Plan"
+    timeout: 15000
+- tapOn: "Plan"
+- extendedWaitUntil:
+    visible: "Dinner at the pasta place.*"
+    timeout: 10000
+- takeScreenshot: plan-list
+- tapOn:
+    id: plan-add
+- tapOn:
+    id: idea-editor-title
+- inputText: "Rooftop drinks"
+- pressKey: Enter
+- tapOn:
+    id: idea-editor-place
+- tapOn:
+    id: place-search-field
+- inputText: "The Nines"
+- tapOn:
+    id: place-use-typed
+- takeScreenshot: idea-editor
+- tapOn:
+    id: idea-editor-action
+- extendedWaitUntil:
+    visible: "Rooftop drinks.*"
+    timeout: 10000
+- tapOn: "Rooftop drinks.*"
+- extendedWaitUntil:
+    visible:
+      id: idea-we-did-this
+    timeout: 10000
+- takeScreenshot: detail-planned
+- tapOn:
+    id: idea-we-did-this
+- extendedWaitUntil:
+    visible: "You haven't reviewed yet"
+    timeout: 10000
+- takeScreenshot: detail-completed
+- tapOn:
+    id: idea-write-review
+- tapOn:
+    id: review-rating
+- tapOn:
+    id: review-text
+- inputText: "Great view."
+- swipe:
+    start: 50%, 45%
+    end: 50%, 20%
+- tapOn:
+    id: review-add-photos
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: picker
+- tapOn:
+    point: 17%, 40%
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: picked-photo
+- tapOn:
+    point: 90%, 16%
+- extendedWaitUntil:
+    visible:
+      id: review-photo-0
+    timeout: 15000
+- takeScreenshot: composer
+- tapOn:
+    id: review-composer-action
+- extendedWaitUntil:
+    visible: ".*Great view.*"
+    timeout: 20000
+- takeScreenshot: reviewed
+- tapOn:
+    point: 8%, 9%
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: ".*Rooftop drinks.*"
+    timeout: 15000
+- takeScreenshot: memories
+- tapOn: ".*Rooftop drinks.*"
+- extendedWaitUntil:
+    visible:
+      id: memory-title
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: memory-photo-0
+    timeout: 10000
+- takeScreenshot: memory-detail
+- tapOn:
+    id: memory-photo-0
+- takeScreenshot: viewer
+- tapOn:
+    id: photo-viewer-close

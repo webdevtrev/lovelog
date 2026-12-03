@@ -21,7 +21,7 @@ struct MainTabView: View {
             .badge(reviewDot.showsDot ? Text(" ") : nil)
             .accessibilityValue(reviewDot.showsDot ? "Reviews waiting" : "")
             Tab("Memories", systemImage: "photo.on.rectangle", value: AppTab.memories) {
-                PlaceholderTab(title: "Memories", message: "Reviewed dates and their photos will collect here.", id: "memories")
+                MemoriesView()
             }
             Tab("Us", systemImage: "heart", value: AppTab.us) {
                 UsView()

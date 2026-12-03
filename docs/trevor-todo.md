@@ -49,6 +49,16 @@ Follow `docs/apple-signin.md`.
 - [ ] `suspended_at` is readable by everyone on `profiles`; fixing it is deferred to Phase 6.
 - [ ] Admins read every idea through the blanket `is_admin()` clause in `ideas: read`; confirm that's acceptable.
 
+## 6b. From Phase 2 (2026-12-03)
+
+- [ ] The mockups say "Sam already reviewed" before you've saved yours, but row-level security hides that fact. The app says the partner's review stays hidden instead. Showing "already reviewed" needs a new migration (a small RPC returning only yes/no); decide if you want it.
+- [ ] Memories lists dates **you** have reviewed (the Memories mockup says "only fully reviewed dates"; flow 2 and the plan's "my rating" point the other way). Confirm.
+- [ ] A partner on this phone has no way to review until Phase 3, so the Review list and dot count only your own reviews for now.
+- [ ] Saved reviews can't be edited yet (not listed in any Phase 2 task).
+- [ ] Device checks: airplane mode on every tab, calendar permission, camera-roll photos (HEIC), VoiceOver.
+- [ ] The gold tab dot is styled through UIKit appearance; this wasn't checked against Apple's docs through the Xcode MCP (it's still off).
+- [ ] If `supabase start` fails pulling `postgrest:v17.1`, move `supabase/.temp/rest-version` aside, start, then put it back. A storage image older than its database makes photo uploads fail with `42P10`; `supabase stop && supabase start` fixes it.
+
 ## 7. Before any release
 
 - [ ] Create the prod Supabase project, push the migrations after reading them, repeat the Vault secrets, Apple provider and Edge Function deploys there, and fill in `Prod.xcconfig`.
