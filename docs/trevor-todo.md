@@ -40,7 +40,7 @@ Follow `docs/apple-signin.md`.
 
 - [ ] **Choose where Maestro and the database-backed Swift tests run in CI.** GitHub's Apple silicon runners have no Docker, so CI now runs only pgTAP and the Swift tests that need no database. Options: a self-hosted runner on your Mac (risky on a public repo: never let `pull_request` runs use it), or an Intel macOS runner with colima if one is still offered. Until then run the flows locally.
 - [ ] Decide whether Claude should commit Phase 0 (task-ID prefixed messages, P0.1 through P0.11). The app icon PNGs are still untracked.
-- [ ] Push to GitHub and watch the first CI run (`.github/workflows/ci.yml`). The `macos-26` runner and the `Dev.xcconfig` substitution step are unverified.
+- [x] First push and CI run (2026-12-03): it failed on table privileges (section 6f) and on the macOS runner having no Docker. The reworked workflow hasn't run on GitHub yet.
 
 ## 6. Decisions still open (from `docs/data-model.md`)
 
@@ -59,11 +59,11 @@ Follow `docs/apple-signin.md`.
 - [ ] Saved reviews can't be edited yet (not listed in any Phase 2 task).
 - [ ] Device checks: airplane mode on every tab, calendar permission, camera-roll photos (HEIC), VoiceOver.
 - [ ] The gold tab dot is styled through UIKit appearance; this wasn't checked against Apple's docs through the Xcode MCP (it's still off).
-- [ ] If `supabase start` fails pulling `postgrest:v17.1`, move `supabase/.temp/rest-version` aside, start, then put it back. A storage image older than its database makes photo uploads fail with `42P10`; `supabase stop && supabase start` fixes it.
+- [ ] If `supabase start` fails pulling `postgrest:v17.1`, delete `supabase/.temp/rest-version` (`supabase link` may write it again). A storage image older than its database makes photo uploads fail with `42P10`; `supabase stop && supabase start` fixes it.
 
 - [x] Badge colors: completed and category badges are gray for now (decided 2026-12-03); revisit later (GitHub issue).
 - [ ] The local stack runs PostgREST 14; the hosted dev project reports 17. The Plan and Memories queries are only verified locally.
-- [ ] The CI workflow now adds a photo, serves functions and resets the database before each flow. It has never run on GitHub.
+- [ ] The Maestro flows have never run in CI (see section 5).
 
 ## 6c. From Phases 3 and 4 (2026-12-03)
 
