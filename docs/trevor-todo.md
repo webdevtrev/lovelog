@@ -53,7 +53,7 @@ Follow `docs/apple-signin.md`.
 ## 6b. From Phase 2 (2026-12-03)
 
 - [x] "Sam already reviewed": yes (decided 2026-12-03). Built as `reviewed_by()`.
-- [ ] Read `supabase/migrations/20261203000100_review_status.sql`, then apply it to dev with `supabase db push`. Until then the hosted app falls back to "stays hidden until you've saved yours".
+- [x] `20261203000100_review_status.sql` (0008) pushed to dev 2026-12-03.
 - [x] Memories lists dates you've reviewed; a partner who still owes a review finds it in their Review tab (confirmed 2026-12-03).
 - [x] A partner on this phone can review (Phase 3 hand-off); the Review list and dot include them after your own review.
 - [ ] Saved reviews can't be edited yet (not listed in any Phase 2 task).
@@ -74,7 +74,7 @@ Follow `docs/apple-signin.md`.
 
 ## 6d. From Phase 5 (2026-12-03)
 
-- [ ] **Read `supabase/migrations/20261203000200_discover.sql`, then `supabase db push` to dev** (with 0008 if still pending). It replaces `discover_ideas` (adds a category, leaves out your own couple's dates), hides the community average from a participant who hasn't reviewed, and lets either former partner unpublish. Until it's pushed, Discover's category filter fails against the hosted project.
+- [x] `20261203000200_discover.sql` (0009) pushed to dev 2026-12-03. It replaced `discover_ideas` (adds a category, leaves out your own couple's dates), hides the community average from a participant who hasn't reviewed, and lets either former partner unpublish.
 - [ ] **Choose a support address** and put `SUPPORT_EMAIL = ...` in `Prod.xcconfig` (and `Dev.xcconfig` to see it). The repo is public, so don't use a personal address you want kept private. Until then About says none is set up.
 - [ ] **Partner photo consent has no switch yet.** The database lets a partner's photo be published only if its author marked it shareable, and no screen sets that, so a real partner's photos show locked. Decide where the author grants it.
 - [ ] No screen lists or undoes blocks yet (not in any task).
@@ -82,7 +82,7 @@ Follow `docs/apple-signin.md`.
 
 ## 6f. Table privileges (2026-12-03)
 
-- [ ] **Read `supabase/migrations/20261203000300_explicit_privileges.sql`, then `supabase db push` to dev** (with 0008 and 0009). Do this before the commit is pushed to GitHub and before anyone else uses the app. The migrations relied on the environment's default table privileges, and on dev those are broader than on the older local image, so column restrictions were not in force there. Dev had no users when checked. The earlier dev check (section 1) didn't look at insert, update or delete, and earlier pgTAP passes were local only.
+- [x] `20261203000300_explicit_privileges.sql` (0010) pushed to dev 2026-12-03 and checked with a read-only query: table and column privileges match local, `anon` holds none. The migrations before it relied on the environment's default table privileges, which were broader on dev than on the older local image; dev had no users. The earlier dev check (section 1) didn't look at insert, update or delete.
 
 ## 6e. From Phase 8 (2026-12-03)
 
