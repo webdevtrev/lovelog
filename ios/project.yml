@@ -63,7 +63,8 @@ targets:
       path: LoveLog/Info.plist
       properties:
         CFBundleDisplayName: Love Log
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         NSCalendarsWriteOnlyAccessUsageDescription: Love Log adds the dates you choose to your calendar. It can't read your events.
         SUPABASE_URL: $(SUPABASE_URL)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
@@ -117,7 +118,27 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog.tests
         GENERATE_INFOPLIST_FILE: YES
+  LoveLogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - LoveLogUITests
+    dependencies:
+      - target: LoveLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog.uitests
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
+  # Xcode's accessibility audit on every tab. Needs the local stack with the demo seed.
+  LoveLog-Audit:
+    build:
+      targets:
+        LoveLog: all
+        LoveLogUITests: [test]
+    test:
+      config: Debug-Dev
+      targets: [LoveLogUITests]
   LoveLog-Dev:
     build:
       targets:

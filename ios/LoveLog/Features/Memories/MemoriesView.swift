@@ -119,11 +119,12 @@ struct MemoryCard: View {
 struct PersonDot: View {
     @Environment(SessionStore.self) private var session
     let id: UUID
+    @ScaledMetric(relativeTo: .caption) private var size: CGFloat = 18
 
     var body: some View {
         Circle().fill(MemoryText.color(id, session: session).color)
-            .frame(width: 18, height: 18)
-            .overlay { Text(String(session.person(id)?.name.prefix(1) ?? "?")).font(.system(size: 10, weight: .semibold)).foregroundStyle(.white) }
+            .frame(width: size, height: size)
+            .overlay { Text(String(session.person(id)?.name.prefix(1) ?? "?")).font(.custom("Inter", size: 10, relativeTo: .caption).weight(.semibold)).foregroundStyle(.white) }
             .accessibilityHidden(true)
     }
 }

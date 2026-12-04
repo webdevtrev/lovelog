@@ -224,12 +224,12 @@ See **Admin site** below; also deploy `purge-photos`, the Vault secrets and the 
 
 ### Phase 8 — Hardening
 
-- [ ] **P8.1 Empty states** on every screen.
-- [ ] **P8.2 Offline pass:** double-submit guards, rollback on failure, retry on every mutation.
-- [ ] **P8.3 Accessibility:** Dynamic Type to XL, VoiceOver labels (seam ring, stars, review dot, widgets), 44 pt targets, contrast.
+- [x] **P8.1 Empty states** on every screen.
+- [x] **P8.2 Offline pass:** double-submit guards, rollback on failure, retry on every mutation.
+- [x] **P8.3 Accessibility:** Dynamic Type to XL, VoiceOver labels (seam ring, stars, review dot, widgets), 44 pt targets, contrast.
 - [ ] **P8.4 Performance:** Instruments pass on Memories and Discover scrolling; cold start under 1.5 s on an iPhone 12.
 - [ ] **P8.5 Icon, launch screen, app name** (trademark check from the outline still open).
-- [ ] **P8.6 MetricKit** hang and crash reports wired to a simple log.
+- [x] **P8.6 MetricKit** hang and crash reports wired to a simple log.
 
 **Done when:** all 10 Maestro flows pass nightly for a week and the device checklist is clean.
 

@@ -57,8 +57,8 @@ struct DeleteAccountView: View {
 
     private func submit() {
         guard !working else { return }
+        working = true
         Task {
-            working = true
             error = await session.deleteAccount()
             working = false
         }

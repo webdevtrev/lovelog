@@ -31,7 +31,8 @@ struct PlacePickerView: View {
                     ForEach(Array(search.suggestions.enumerated()), id: \.offset) { index, suggestion in
                         row(title: suggestion.title, subtitle: suggestion.subtitle, id: "place-result-\(index)") {
                             Task {
-                                if let place = await search.resolve(suggestion) { pick(place) }
+                                // If Maps can't resolve it, keep the name rather than doing nothing.
+                                if let place = await search.resolve(suggestion) ?? PickedPlace.typed(suggestion.title) { pick(place) }
                             }
                         }
                         .disabled(search.isResolving)

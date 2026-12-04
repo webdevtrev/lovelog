@@ -176,6 +176,7 @@ final class OnboardingStore {
     // MARK: Helpers
 
     private func run(_ work: @escaping () async throws -> Void, onConflict: (() -> Void)? = nil) async {
+        guard !isWorking else { return }        // a second tap before the button disables
         isWorking = true
         error = nil
         defer { isWorking = false }

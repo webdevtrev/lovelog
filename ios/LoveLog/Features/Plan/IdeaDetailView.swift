@@ -28,9 +28,11 @@ struct IdeaDetailView: View {
                 if idea.status == .completed { reviewSection }
                 ErrorLine(error: store.error)
                 if store.canDelete(me: me, couple: session.couple?.id) {
-                    Button("Delete idea") { confirmingDelete = true }
-                        .font(AppFont.label).foregroundStyle(Palette.destructive)
-                        .frame(maxWidth: .infinity, minHeight: Hit.minimum)
+                    Button { confirmingDelete = true } label: {
+                        Text("Delete idea").font(AppFont.label).foregroundStyle(Palette.destructive)
+                            .frame(maxWidth: .infinity, minHeight: Hit.minimum).contentShape(Rectangle())
+                    }
+                        .buttonStyle(.plain)
                         .padding(.top, Spacing.l)
                         .accessibilityIdentifier("idea-delete")
                 }

@@ -86,6 +86,7 @@ final class EditProfileStore {
             var saved = original
             if newName != nil || newHandle != nil {      // an empty update is not a valid request
                 saved = try await apis.profiles.updateProfile(id: original.id, name: newName, handle: newHandle)
+                session.adopt(saved)                     // saved is saved, even if the color call below fails
             }
             if colorKey != original.color {
                 try await apis.profiles.setMyColor(colorKey)

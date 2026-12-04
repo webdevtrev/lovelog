@@ -4,8 +4,13 @@ import SwiftUI
 
 /// A review photo. The storage path is the cache key, so a fresh signed URL doesn't download it again.
 enum PhotoRequest {
-    static func make(_ photo: MemoryPhoto) -> ImageRequest? {
-        photo.url.map { ImageRequest(url: $0, userInfo: [.imageIdKey: photo.path]) }
+    /// `maxPixel` decodes a smaller bitmap for lists and grids, so scrolling doesn't hold full photos in memory.
+    static func make(_ photo: MemoryPhoto, maxPixel: Float? = nil) -> ImageRequest? {
+        photo.url.map { url in
+            var userInfo: [ImageRequest.UserInfoKey: Any] = [.imageIdKey: photo.path]
+            if let maxPixel { userInfo[.thumbnailKey] = ImageRequest.ThumbnailOptions(maxPixelSize: maxPixel) }
+            return ImageRequest(url: url, userInfo: userInfo)
+        }
     }
 }
 
@@ -16,7 +21,7 @@ struct RemotePhoto: View {
     var body: some View {
         Color.clear
             .overlay {
-                LazyImage(request: PhotoRequest.make(photo)) { state in
+                LazyImage(request: PhotoRequest.make(photo, maxPixel: 1200)) { state in
                     if let image = state.image { image.resizable().scaledToFill() } else { tint }
                 }
             }

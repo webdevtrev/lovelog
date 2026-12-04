@@ -33,6 +33,8 @@ struct UsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: Spacing.m) {
+                    Text("Us").font(AppFont.display).foregroundStyle(Palette.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
                     if let profile = session.profile { profileCard(profile) }
                     if case .failed(let error) = store.state {
                         ErrorState(error: error, retry: { Task { await store.refresh(session: session) } }, id: "us-error")
@@ -51,8 +53,7 @@ struct UsView: View {
             .background(Palette.paper)
             .scrollDismissesKeyboard(.immediately)
             .refreshable { await store.refresh(session: session) }
-            .navigationTitle("Us")
-            .navigationBarTitleDisplayMode(.large)
+            .toolbar(.hidden, for: .navigationBar)
         }
         .task(id: session.couple?.id) { await store.refresh(session: session) }
         .sheet(item: $sheet, onDismiss: { Task { await store.refresh(session: session) } }) { sheetContent($0) }
@@ -194,16 +195,22 @@ struct UsView: View {
             row("Share past ideas", id: "us-share-ideas") { sheet = .share }
         }
         if let partner = session.partner, session.couple != nil {
-            Button(partner.isPhoneOnly ? "Remove \(partner.name)" : "Unpair from \(partner.name)") { sheet = .unpair(partner) }
-                .font(AppFont.label).foregroundStyle(Palette.destructive)
-                .frame(minHeight: Hit.minimum).accessibilityIdentifier("us-unpair")
+            destructiveLink(partner.isPhoneOnly ? "Remove \(partner.name)" : "Unpair from \(partner.name)", id: "us-unpair") { sheet = .unpair(partner) }
         }
         row("About & support", id: "us-about") { sheet = .about }
         AppButton(title: "Sign out", kind: .text, id: "us-sign-out") { Task { await session.signOut() } }
         Divider().overlay(Palette.hairline)
-        Button("Delete account", role: .destructive) { sheet = .deleteAccount }
-            .font(AppFont.label).foregroundStyle(Palette.destructive)
-            .frame(minHeight: Hit.minimum).accessibilityIdentifier("us-delete-account")
+        destructiveLink("Delete account", id: "us-delete-account") { sheet = .deleteAccount }
+    }
+
+    /// The frame is inside the label, so the whole 44 pt is tappable.
+    private func destructiveLink(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(role: .destructive, action: action) {
+            Text(title).font(AppFont.label).foregroundStyle(Palette.destructive)
+                .frame(minWidth: Hit.minimum, minHeight: Hit.minimum).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
     }
 
     private func row(_ title: String, id: String, action: @escaping () -> Void) -> some View {

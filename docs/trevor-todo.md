@@ -79,6 +79,15 @@ Follow `docs/apple-signin.md`.
 - [ ] No screen lists or undoes blocks yet (not in any task).
 - [ ] Discover says "shared by Jordan", not "Jordan & Sam": strangers can't read who a couple is.
 
+## 6e. From Phase 8 (2026-12-03)
+
+- [ ] **Text contrast of clay rose.** Text buttons in rose on the paper background come out about 4.1:1; WCAG asks 4.5:1 for normal-size text. Fixing it means darkening rose (or not using it for small text): your design call. Xcode's audit also flags disabled Save buttons (exempt) and rows sitting under the tab bar (false alarms), and a clipped "New idea" title and Title field at large audit sizes worth a look on a device.
+- [ ] **P8.4 performance** (device only): Instruments on Memories and Discover scrolling, cold start under 1.5 s on an iPhone 12. Lists now decode smaller thumbnails.
+- [ ] **P8.5:** the icon, launch background and name are in; the trademark check on "Love Log" is still yours.
+- [ ] **Phase 8 "done when":** push to GitHub so the flows can run nightly for a week, then walk the device checklist (SE-size screen, iOS 26 and 27, VoiceOver, Dynamic Type XL, airplane mode).
+- [ ] Hang and crash reports are written to `Application Support/diagnostics.log` on the device; nothing is sent anywhere.
+- [ ] Skipped by your call: Phase 6 (admin site, cleanup jobs) and Phase 7 (widgets, Siri). The plan lists widgets and Siri as shipping in 1.0, so decide whether 1.0 changes or they come back before release. The empty widget extension target is still in the project.
+
 ## 7. Before any release
 
 - [ ] **Community is blocked on the admin site (Phase 6, deferred).** The plan ships Discover and Publish only with report, block, the admin queue and a support contact all working. Until then keep them off in Prod builds (`COMMUNITY_ENABLED = NO`).
