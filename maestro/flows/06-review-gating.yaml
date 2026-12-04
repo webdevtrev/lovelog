@@ -1,0 +1,82 @@
+# Flow 6: a partner's review stays hidden until mine is saved, in all four reviewed / not-reviewed cases.
+# Seed: both reviewed the Sunset hike; only Jordan reviewed the Pottery class; nobody has done the Kayak yet.
+appId: webdevtrev.Lovelog
+---
+# 1. Both reviewed, and 2. only mine.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Memories"
+    timeout: 15000
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: "Sunset hike at Powell Butte.*"
+    timeout: 10000
+- takeScreenshot: gating-memories
+- tapOn: "Sunset hike at Powell Butte.*"
+- extendedWaitUntil:
+    visible: ".*Golden light.*"
+    timeout: 10000
+- assertVisible: ".*legs disagree.*"
+- takeScreenshot: gating-both
+- tapOn:
+    point: 8%, 9%
+- tapOn: ".*Pottery class.*"
+- extendedWaitUntil:
+    visible: "Sam hasn't reviewed yet"
+    timeout: 10000
+- assertVisible: ".*Messier than expected.*"
+- takeScreenshot: gating-only-mine
+# 3. Only my partner's: Sam knows it exists but can't read it until saving their own.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: sam
+- extendedWaitUntil:
+    visible: "Review"
+    timeout: 15000
+- tapOn: "Review"
+- extendedWaitUntil:
+    visible: ".*Pottery class.*Jordan already reviewed.*"
+    timeout: 10000
+- takeScreenshot: gating-review-list
+- tapOn: ".*Pottery class.*"
+- extendedWaitUntil:
+    visible: ".*Jordan has reviewed this one.*once you save yours.*"
+    timeout: 10000
+- assertNotVisible: ".*Messier than expected.*"
+- takeScreenshot: gating-only-theirs
+- tapOn:
+    id: review-rating
+- tapOn:
+    id: review-composer-action
+- extendedWaitUntil:
+    notVisible:
+      id: review-composer-action
+    timeout: 15000
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: ".*Pottery class.*"
+    timeout: 10000
+- tapOn: ".*Pottery class.*"
+- extendedWaitUntil:
+    visible: ".*Messier than expected.*"
+    timeout: 10000
+- takeScreenshot: gating-revealed
+- tapOn:
+    point: 8%, 9%
+# 4. Neither: Sam marks a plan done.
+- tapOn: "Plan"
+- extendedWaitUntil:
+    visible: "Kayak on the river.*"
+    timeout: 10000
+- tapOn: "Kayak on the river.*"
+- tapOn:
+    id: idea-we-did-this
+- extendedWaitUntil:
+    visible: "You haven't reviewed yet"
+    timeout: 10000
+- assertVisible: "Jordan hasn't reviewed yet"
+- takeScreenshot: gating-neither

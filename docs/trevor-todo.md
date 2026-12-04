@@ -54,7 +54,7 @@ Follow `docs/apple-signin.md`.
 - [x] "Sam already reviewed": yes (decided 2026-12-03). Built as `reviewed_by()`.
 - [ ] Read `supabase/migrations/20261203000100_review_status.sql`, then apply it to dev with `supabase db push`. Until then the hosted app falls back to "stays hidden until you've saved yours".
 - [x] Memories lists dates you've reviewed; a partner who still owes a review finds it in their Review tab (confirmed 2026-12-03).
-- [ ] A partner on this phone has no way to review until Phase 3, so the Review list and dot count only your own reviews for now.
+- [x] A partner on this phone can review (Phase 3 hand-off); the Review list and dot include them after your own review.
 - [ ] Saved reviews can't be edited yet (not listed in any Phase 2 task).
 - [ ] Device checks: airplane mode on every tab, calendar permission, camera-roll photos (HEIC), VoiceOver.
 - [ ] The gold tab dot is styled through UIKit appearance; this wasn't checked against Apple's docs through the Xcode MCP (it's still off).
@@ -64,8 +64,16 @@ Follow `docs/apple-signin.md`.
 - [ ] The local stack runs PostgREST 14; the hosted dev project reports 17. The Plan and Memories queries are only verified locally.
 - [ ] The CI workflow now adds a photo, serves functions and resets the database before each flow. It has never run on GitHub.
 
+## 6c. From Phases 3 and 4 (2026-12-03)
+
+- [ ] Try Sign in with Apple on the simulator: sign the simulator into an Apple Account (Settings), run `LoveLog-Dev` without `-uiTestUser`, tap the button. Not yet tried by anyone. Local accounts vanish on `supabase db reset`, and local account deletion refuses them (no Apple secrets locally).
+- [ ] The claim accept screen explains the sync but shows no counts: the invitee can't read the phone profile's data before accepting.
+- [ ] The share step says "share more later from the Us tab" (the mockup says "from an idea's detail"). Partner search is by handle only.
+- [ ] Pairing on two real devices: nothing is pushed, so the other phone notices on next open or pull-to-refresh.
+
 ## 7. Before any release
 
+- [ ] **Community is blocked on the admin site (Phase 6, deferred).** The plan ships Discover and Publish only with report, block, the admin queue and a support contact all working. Until then keep them off in Prod builds (`COMMUNITY_ENABLED = NO`).
 - [ ] Create the prod Supabase project, push the migrations after reading them, repeat the Vault secrets, Apple provider and Edge Function deploys there, and fill in `Prod.xcconfig`.
 - [ ] Real-device testing (Sign in with Apple, photos, VoiceOver, Dynamic Type XL, airplane mode, small screen).
 - [ ] Never ship the debug `-uiTestUser` sign-in. It is compiled out of Release builds; check that once on a Release archive.

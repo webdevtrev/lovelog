@@ -184,10 +184,10 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 
 ### Phase 4 — Shared couple behavior
 
-- [ ] **P4.1 Either partner completes;** both get the review dot.
-- [ ] **P4.2 Partner review gating.** "Sam reviewed · you'll see it after you add yours"; revealed after saving.
-- [ ] **P4.3 Per-partner ratings** on Memories cards and detail, never averaged.
-- [ ] **P4.4 Creator colors and attribution** on Plan cards; a color swap repaints after refresh.
+- [x] **P4.1 Either partner completes;** both get the review dot.
+- [x] **P4.2 Partner review gating.** "Sam reviewed · you'll see it after you add yours"; revealed after saving.
+- [x] **P4.3 Per-partner ratings** on Memories cards and detail, never averaged.
+- [x] **P4.4 Creator colors and attribution** on Plan cards; a color swap repaints after refresh.
 
 **Done when:** Maestro flow 6 (review gating) passes for all four reviewed / not-reviewed combinations.
 

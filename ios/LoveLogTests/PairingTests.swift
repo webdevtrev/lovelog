@@ -193,6 +193,24 @@ struct PairingFlowTests {
         #expect(archive.entries.isEmpty)
     }
 
+    @Test func eitherPartnerCanCompleteAndBothAreAskedToReview() async throws {
+        let ana = try await newPerson("Ana"), ben = try await newPerson("Ben")
+        #expect(await UsStore().respond(try await request(from: ana, to: ben), accept: true, session: ben))
+        await ana.refresh()
+        let idea = try await ana.apis.ideas.create(NewIdea(creatorId: try #require(ana.profile?.id), coupleId: ana.couple?.id, title: "Tide pools"))
+        try await ben.apis.ideas.complete(id: idea.id)          // the one who didn't plan it
+        for session in [ana, ben] {
+            let dot = ReviewDotStore()
+            await dot.refresh(session.apis.reviews, me: try #require(session.profile?.id), changes: session.changes)
+            #expect(dot.pendingCount == 1)
+        }
+        // A color swap by one partner reaches the other's screens after a refresh.
+        let before = ben.changes.version(.plan)
+        try await ana.apis.pairing.swapColors()
+        await ben.refresh()
+        #expect(ben.profile?.color != ben.partner?.color && ben.changes.version(.plan) > before)
+    }
+
     @Test func jordansCardReadsTheSeededDatesAndStage() async throws {
         let client = Backend.makeClient(authStorage: MemoryAuthStorage())
         try await client.auth.signIn(email: "jordan@lovelog.test", password: SeedDB.password)
