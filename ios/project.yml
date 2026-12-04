@@ -18,7 +18,7 @@ settings:
     Debug-Dev:
       COMMUNITY_ENABLED: "YES"
     Release-Dev:
-      COMMUNITY_ENABLED: "YES"
+      COMMUNITY_ENABLED: "NO"      # this is what the Dev scheme archives for TestFlight
     Debug-Prod:
       COMMUNITY_ENABLED: "NO"
     Release-Prod:
