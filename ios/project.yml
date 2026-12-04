@@ -30,7 +30,7 @@ configs:
   Release-Prod: release
 configFiles:
   Debug-Dev: Config/Dev.xcconfig
-  Release-Dev: Config/Dev.xcconfig
+  Release-Dev: Config/DevHosted.xcconfig   # TestFlight builds from the Dev scheme use hosted dev
   Debug-Prod: Config/Prod.xcconfig
   Release-Prod: Config/Prod.xcconfig
 packages:
@@ -53,7 +53,7 @@ targets:
       - package: Supabase
       - package: Nuke
         product: NukeUI
-      - target: LoveLogWidgets
+      # The widget target is only a placeholder, so it isn't embedded. Add `- target: LoveLogWidgets` in Phase 7.
     entitlements:
       path: LoveLog/LoveLog.entitlements
       properties:
@@ -63,6 +63,7 @@ targets:
       path: LoveLog/Info.plist
       properties:
         CFBundleDisplayName: Love Log
+        ITSAppUsesNonExemptEncryption: false      # standard HTTPS only
         UILaunchScreen:
           UIColorName: LaunchBackground
         NSCalendarsWriteOnlyAccessUsageDescription: Love Log adds the dates you choose to your calendar. It can't read your events.

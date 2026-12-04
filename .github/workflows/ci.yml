@@ -34,6 +34,9 @@ jobs:
         run: |
           sed 's|^SUPABASE_URL *=.*|SUPABASE_URL = http:$(SLASH)$(SLASH)127.0.0.1:54321|' \
             ios/Config/Example.xcconfig > ios/Config/Dev.xcconfig
+          # XcodeGen needs every referenced config file to exist; these two aren't built here.
+          cp ios/Config/Example.xcconfig ios/Config/DevHosted.xcconfig
+          cp ios/Config/Example.xcconfig ios/Config/Prod.xcconfig
       - name: Generate project
         run: cd ios && xcodegen generate
       - name: Swift tests (unit and snapshot)

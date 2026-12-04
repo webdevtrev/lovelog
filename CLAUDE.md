@@ -53,7 +53,7 @@ If something isn't covered, ask Trevor before inventing behavior.
 
 - Never edit a migration that has been applied. Add a new one.
 - Never hand-edit `ios/*.xcodeproj`. Change `ios/project.yml` and run `xcodegen generate`.
-- Never commit `ios/Config/Dev.xcconfig`, `ios/Config/Prod.xcconfig`, `.env` files or any service-role key.
+- Never commit `ios/Config/Dev.xcconfig`, `ios/Config/DevHosted.xcconfig`, `ios/Config/Prod.xcconfig`, `.env` files or any service-role key.
 - Never use the service-role key in the app or the admin site.
 - Never connect the Supabase MCP to the prod project, and never run `supabase db push` against prod. Trevor does that after reading the migrations.
 - Never ship the debug test sign-in in a release build.

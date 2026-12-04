@@ -1,4 +1,5 @@
-// Copy to Dev.xcconfig / Prod.xcconfig (both gitignored) and fill in.
+// Copy to Dev.xcconfig (local stack), DevHosted.xcconfig (hosted dev, used by Release-Dev)
+// and Prod.xcconfig (all gitignored) and fill in.
 // "//" starts a comment in xcconfig, so URLs use $(SLASH).
 SLASH = /
 SUPABASE_URL = https:$(SLASH)$(SLASH)YOUR-PROJECT-REF.supabase.co

@@ -11,6 +11,7 @@ ios/*.xcodeproj
 .env
 .env.*
 ios/Config/Dev.xcconfig
+ios/Config/DevHosted.xcconfig
 ios/Config/Prod.xcconfig
 *.p8
 

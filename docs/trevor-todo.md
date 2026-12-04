@@ -8,7 +8,7 @@ Things only you can do. Claude can't reach the Apple portal, the Supabase dashbo
 - [x] `supabase link` the dev project (done 2026-12-02; the link state in `supabase/.temp` is gitignored). Claude's sessions never link or push to a prod project when one exists later.
 - [ ] Read the seven migrations in `supabase/migrations/`, especially `20261202000700_schema_gaps.sql` (RLS, RPC and privilege changes).
 - [x] Push to **dev**: all seven migrations applied in order on 2026-12-02. Checked afterwards: all 16 public tables have RLS, `anon` holds no table privileges or function execute rights, `authenticated` has no TRUNCATE/REFERENCES/TRIGGER, the `review-photos` bucket is private, the palette and categories rows are in, and the `purge-review-photos` cron job is active. `supabase test db --linked` doesn't work (pgTAP isn't installed on the hosted project and the runner misbehaves), so the 402 tests run locally only.
-- [ ] Point the app at the hosted dev project when you want to try it on a device: put its URL and anon key in `ios/Config/Dev.xcconfig` (gitignored). It currently holds the local stack's values, which the contract tests and Maestro need, so keep the hosted values in a separate file or swap them back afterwards. Leave `Prod.xcconfig` as placeholders until prod exists. Use `$(SLASH)$(SLASH)` in URLs; see `Example.xcconfig`.
+- [x] Hosted dev settings live in `ios/Config/DevHosted.xcconfig` (gitignored), used by `Release-Dev`, so a Dev-scheme archive talks to hosted dev while Debug builds stay local. To try hosted dev on a device from Xcode, copy its values into `Dev.xcconfig` temporarily. Leave `Prod.xcconfig` as placeholders until prod exists.
 
 ## 2. Photo purge job (migration 0600)
 
@@ -94,6 +94,15 @@ Follow `docs/apple-signin.md`.
 - [ ] **Phase 8 "done when":** push to GitHub so the flows can run nightly for a week, then walk the device checklist (SE-size screen, iOS 26 and 27, VoiceOver, Dynamic Type XL, airplane mode).
 - [ ] Hang and crash reports are written to `Application Support/diagnostics.log` on the device; nothing is sent anywhere.
 - [ ] Skipped by your call: Phase 6 (admin site, cleanup jobs) and Phase 7 (widgets, Siri). The plan lists widgets and Siri as shipping in 1.0, so decide whether 1.0 changes or they come back before release. The empty widget extension target is still in the project.
+
+## 6g. TestFlight (2026-12-03)
+
+- [x] Release builds use hosted dev; privacy manifest added; main app icon made opaque (corners filled to match its background: re-export a square one from your design tool if you'd rather); placeholder widget left out; export compliance declared (HTTPS only, confirm that's right).
+- [ ] Sign into your developer account in Xcode → Settings → Accounts (no signing certificate on this Mac yet).
+- [ ] App Store Connect: find or create the `webdevtrev.Lovelog` record. The build is 1.0 (1); raise the build number if that was ever uploaded.
+- [ ] Archive the `LoveLog-Dev` scheme for "Any iOS Device", upload, add internal testers (iOS 26+).
+- [ ] Turn off the Email provider on the dev project (the app only uses Apple).
+- [ ] On a real phone: Sign in with Apple, account deletion, photos, pairing between two phones.
 
 ## 7. Before any release
 

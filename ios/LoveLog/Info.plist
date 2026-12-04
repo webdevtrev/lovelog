@@ -33,6 +33,8 @@
 	<string>1</string>
 	<key>COMMUNITY_ENABLED</key>
 	<string>$(COMMUNITY_ENABLED)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Love Log adds the dates you choose to your calendar. It can't read your events.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
