@@ -340,12 +340,21 @@ struct CommunityAPI: Sendable {
         try await client.perform { _ = try await client.rpc("unpublish_idea", params: ["p_idea": ideaId.uuidString.lowercased()]).execute() }
     }
 
-    func discover(near: GeoPoint? = nil, radiusMeters: Double? = nil, limit: Int = 30, offset: Int = 0) async throws -> [DiscoverIdea] {
+    func discover(near: GeoPoint? = nil, radiusMeters: Double? = nil, category: String? = nil, limit: Int = 30, offset: Int = 0) async throws -> [DiscoverIdea] {
         var built: RPCArgs = ["p_limit": .integer(limit), "p_offset": .integer(offset)]
         if let near { built["p_near"] = .string(near.ewkt) }
         if let radiusMeters { built["p_radius_m"] = .double(radiusMeters) }
+        if let category { built["p_category"] = .string(category) }
         let args = built
         return try await client.perform { try await client.rpc("discover_ideas", params: args).execute().value }
+    }
+
+    /// The published picks of these ideas, in the order they were chosen.
+    func sharedPhotos(ideaIds: [UUID]) async throws -> [SharedPhotoRow] {
+        try await client.perform {
+            try await client.from("idea_shared_photos").select("idea_id,position,review_photos(id,storage_path)")
+                .in("idea_id", values: ideaIds.map(\.uuidString)).order("position").execute().value
+        }
     }
 
     /// nil when the idea isn't visible to me.

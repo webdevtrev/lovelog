@@ -13,6 +13,16 @@ settings:
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+  # Community (Discover + Publish) ships only once the admin queue and a support contact exist.
+  configs:
+    Debug-Dev:
+      COMMUNITY_ENABLED: "YES"
+    Release-Dev:
+      COMMUNITY_ENABLED: "YES"
+    Debug-Prod:
+      COMMUNITY_ENABLED: "NO"
+    Release-Prod:
+      COMMUNITY_ENABLED: "NO"
 configs:
   Debug-Dev: debug
   Release-Dev: release
@@ -57,6 +67,9 @@ targets:
         NSCalendarsWriteOnlyAccessUsageDescription: Love Log adds the dates you choose to your calendar. It can't read your events.
         SUPABASE_URL: $(SUPABASE_URL)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
+        COMMUNITY_ENABLED: $(COMMUNITY_ENABLED)
+        SUPPORT_EMAIL: $(SUPPORT_EMAIL)
+        NSLocationWhenInUseUsageDescription: Love Log uses your location only to sort and map community date ideas near you.
         CFBundleURLTypes:
           - CFBundleURLName: webdevtrev.Lovelog
             CFBundleURLSchemes: [lovelog]

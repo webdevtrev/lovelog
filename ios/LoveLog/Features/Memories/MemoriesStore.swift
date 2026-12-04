@@ -7,6 +7,8 @@ struct MemoryPhoto: Identifiable, Equatable, Sendable {
     let authorId: UUID
     /// nil when it couldn't be signed (offline, or the file is gone); a placeholder shows instead.
     var url: URL?
+    /// The author allows a partner to publish it.
+    var shareable = false
 }
 
 /// A lived date I've reviewed, with whatever I'm allowed to see of it.
@@ -28,7 +30,7 @@ struct Memory: Identifiable, Equatable, Sendable {
         let byReview = Dictionary(uniqueKeysWithValues: reviews.map { ($0.id, $0) })
         let photos: [(UUID, MemoryPhoto)] = rows.compactMap { row in
             byReview[row.reviewId].map {
-                ($0.ideaId, MemoryPhoto(id: row.id, path: row.storagePath, authorId: $0.authorId, url: urls[row.storagePath]))
+                ($0.ideaId, MemoryPhoto(id: row.id, path: row.storagePath, authorId: $0.authorId, url: urls[row.storagePath], shareable: row.shareable))
             }
         }
         return ideas.map { idea in

@@ -7,13 +7,14 @@ struct UsView: View {
     @State private var sheet: Sheet?
 
     private enum Sheet: Identifiable {
-        case editProfile, deleteAccount, addOnPhone, dates, share
+        case editProfile, deleteAccount, addOnPhone, dates, share, about
         case editPartner(Profile), claim(Profile), unpair(Profile)
         case accept(PairRequest)
 
         var id: String {
             switch self {
             case .editProfile: "editProfile"
+            case .about: "about"
             case .deleteAccount: "deleteAccount"
             case .addOnPhone: "addOnPhone"
             case .dates: "dates"
@@ -61,6 +62,7 @@ struct UsView: View {
     @ViewBuilder private func sheetContent(_ sheet: Sheet) -> some View {
         switch sheet {
         case .editProfile: EditProfileView()
+        case .about: AboutView()
         case .deleteAccount: DeleteAccountView()
         case .addOnPhone: PhonePartnerView(store: store)
         case .editPartner(let partner): PhonePartnerView(store: store, partner: partner)
@@ -196,6 +198,7 @@ struct UsView: View {
                 .font(AppFont.label).foregroundStyle(Palette.destructive)
                 .frame(minHeight: Hit.minimum).accessibilityIdentifier("us-unpair")
         }
+        row("About & support", id: "us-about") { sheet = .about }
         AppButton(title: "Sign out", kind: .text, id: "us-sign-out") { Task { await session.signOut() } }
         Divider().overlay(Palette.hairline)
         Button("Delete account", role: .destructive) { sheet = .deleteAccount }

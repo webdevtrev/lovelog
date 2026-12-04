@@ -10,6 +10,15 @@ enum AppConfig {
         return url
     }()
 
+    /// Discover and Publish. Off in Prod builds until moderation is in place.
+    static let communityEnabled = (Bundle.main.object(forInfoDictionaryKey: "COMMUNITY_ENABLED") as? String) == "YES"
+
+    /// nil until a support address is configured.
+    static let supportEmail: String? = {
+        let raw = (Bundle.main.object(forInfoDictionaryKey: "SUPPORT_EMAIL") as? String)?.trimmingCharacters(in: .whitespaces)
+        return raw?.contains("@") == true ? raw : nil
+    }()
+
     static let supabaseAnonKey: String = {
         guard let key = Bundle.main.object(forInfoDictionaryKey: "SUPABASE_ANON_KEY") as? String, !key.isEmpty else {
             preconditionFailure("SUPABASE_ANON_KEY missing from Info.plist (check ios/Config/*.xcconfig)")

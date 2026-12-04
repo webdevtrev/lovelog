@@ -5,7 +5,7 @@ struct MainTabView: View {
     @Environment(SessionStore.self) private var session
     @Environment(\.scenePhase) private var scenePhase
     @State private var reviewDot = ReviewDotStore()
-    @State private var selection = AppTab.discover
+    @State private var selection = AppConfig.communityEnabled ? AppTab.discover : AppTab.plan
     @State private var offeringShare = false
 
     var body: some View {
@@ -28,8 +28,10 @@ struct MainTabView: View {
 
     private var tabs: some View {
         TabView(selection: $selection) {
-            Tab("Discover", systemImage: "safari", value: AppTab.discover) {
-                PlaceholderTab(title: "Discover", message: "Dates other couples chose to share will appear here.", id: "discover")
+            if AppConfig.communityEnabled {
+                Tab("Discover", systemImage: "safari", value: AppTab.discover) {
+                    DiscoverView()
+                }
             }
             Tab("Plan", systemImage: "calendar", value: AppTab.plan) {
                 PlanView()

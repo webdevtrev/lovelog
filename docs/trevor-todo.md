@@ -71,6 +71,14 @@ Follow `docs/apple-signin.md`.
 - [ ] The share step says "share more later from the Us tab" (the mockup says "from an idea's detail"). Partner search is by handle only.
 - [ ] Pairing on two real devices: nothing is pushed, so the other phone notices on next open or pull-to-refresh.
 
+## 6d. From Phase 5 (2026-12-03)
+
+- [ ] **Read `supabase/migrations/20261203000200_discover.sql`, then `supabase db push` to dev** (with 0008 if still pending). It replaces `discover_ideas` (adds a category, leaves out your own couple's dates), hides the community average from a participant who hasn't reviewed, and lets either former partner unpublish. Until it's pushed, Discover's category filter fails against the hosted project.
+- [ ] **Choose a support address** and put `SUPPORT_EMAIL = ...` in `Prod.xcconfig` (and `Dev.xcconfig` to see it). The repo is public, so don't use a personal address you want kept private. Until then About says none is set up.
+- [ ] **Partner photo consent has no switch yet.** The database lets a partner's photo be published only if its author marked it shareable, and no screen sets that, so a real partner's photos show locked. Decide where the author grants it.
+- [ ] No screen lists or undoes blocks yet (not in any task).
+- [ ] Discover says "shared by Jordan", not "Jordan & Sam": strangers can't read who a couple is.
+
 ## 7. Before any release
 
 - [ ] **Community is blocked on the admin site (Phase 6, deferred).** The plan ships Discover and Publish only with report, block, the admin queue and a support contact all working. Until then keep them off in Prod builds (`COMMUNITY_ENABLED = NO`).

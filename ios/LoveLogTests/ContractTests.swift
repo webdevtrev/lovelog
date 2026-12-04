@@ -105,7 +105,9 @@ struct ContractTests {
         // earlier round-trip runs leave cancelled invites behind; only live ones count
         #expect(try await casey.apis.pairing.myCouples().filter { [.pending, .accepted].contains($0.status) }.isEmpty)
         let feed = try await casey.apis.community.discover()
-        #expect(Set(feed.map(\.ideaId)) == [SeedDB.Idea.sunsetHike, SeedDB.Idea.caseyCrawl])
+        // other people's dates only; other suites publish and remove their own, so look for the seeded ones
+        #expect(feed.contains { $0.ideaId == SeedDB.Idea.sunsetHike })
+        #expect(!feed.contains { $0.ideaId == SeedDB.Idea.caseyCrawl })
         let stats = try #require(try await casey.apis.community.stats(ideaId: SeedDB.Idea.sunsetHike))
         #expect(stats.viewCount == 0 && stats.addedCount == 0)
         #expect(try await casey.apis.community.stats(ideaId: SeedDB.Idea.pottery) == nil)   // not visible to strangers
@@ -114,17 +116,18 @@ struct ContractTests {
     // MARK: RPC results
 
     @Test func discoverSortsNearestAndHonorsRadius() async throws {
-        let casey = try await SeedDB.signIn("casey")
+        let riley = try await SeedDB.signIn("riley")
         let powell = GeoPoint(latitude: 45.4891, longitude: -122.4947)
-        let nearest = try await casey.apis.community.discover(near: powell)
-        #expect(nearest.first?.ideaId == SeedDB.Idea.sunsetHike)
+        let seeded: Set<UUID> = [SeedDB.Idea.sunsetHike, SeedDB.Idea.caseyCrawl]
+        let nearest = try await riley.apis.community.discover(near: powell, limit: 100).filter { seeded.contains($0.ideaId) }
+        #expect(nearest.map(\.ideaId) == [SeedDB.Idea.sunsetHike, SeedDB.Idea.caseyCrawl])
         #expect((nearest.first?.distanceM ?? 1) < 1)
         #expect((nearest.last?.distanceM ?? 0) > 5_000)
-        let nearby = try await casey.apis.community.discover(near: powell, radiusMeters: 5_000)
+        let nearby = try await riley.apis.community.discover(near: powell, radiusMeters: 5_000)
         #expect(nearby.map(\.ideaId) == [SeedDB.Idea.sunsetHike])
         #expect(nearby.first?.avgRating == 4.5)
         #expect(nearby.first?.location != nil)
-        #expect(try await casey.apis.community.discover(limit: 1, offset: 5).isEmpty)
+        #expect(try await riley.apis.community.discover(limit: 1, offset: 500).isEmpty)
     }
 
     @Test func searchAndHandleChecks() async throws {

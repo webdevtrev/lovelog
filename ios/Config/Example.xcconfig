@@ -3,3 +3,5 @@
 SLASH = /
 SUPABASE_URL = https:$(SLASH)$(SLASH)YOUR-PROJECT-REF.supabase.co
 SUPABASE_ANON_KEY = your-anon-key
+// The published contact for community reports (App Review requires one). Leave empty until chosen.
+SUPPORT_EMAIL =

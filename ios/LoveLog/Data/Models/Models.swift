@@ -185,6 +185,14 @@ struct IdeaSharedPhoto: Codable, Sendable, Hashable {
     var position: Int
 }
 
+/// A published pick with the file it points at.
+struct SharedPhotoRow: Codable, Sendable, Hashable {
+    struct File: Codable, Sendable, Hashable { var id: UUID; var storagePath: String }
+    var ideaId: UUID
+    var position: Int
+    var reviewPhotos: File?
+}
+
 /// A row of the `pending_reviews` view: someone who still owes a review.
 struct PendingReview: Codable, Sendable, Hashable, Identifiable {
     var ideaId: UUID

@@ -193,13 +193,13 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 
 ### Phase 5 — Community
 
-- [ ] **P5.1 Publish.** From memory detail: photo picker over both reviews (mine pre-selected, partner's opt-in) → `publish_idea`; refused states shown kindly (suspended, removed).
-- [ ] **P5.2 Community section** at the bottom of memory detail (`community_stats`) + Unpublish.
-- [ ] **P5.3 Discover feed.** `discover_ideas`, newest by default, category chips, paging.
-- [ ] **P5.4 Nearest + map.** Ask location only here; MapKit `Map` with `Marker`s; "Search this area" re-queries with a radius.
-- [ ] **P5.5 Community idea detail** + **Add to my plans** (`add_to_my_plans`) + `record_idea_view` on open.
-- [ ] **P5.6 Report + block.** ··· menu everywhere a community idea appears; report sheet with reasons and "also block"; `block_idea_owners`; blocked content disappears at once.
-- [ ] **P5.7 Support contact** in Us → About (App Review wants a visible contact for user-generated content).
+- [x] **P5.1 Publish.** From memory detail: photo picker over both reviews (mine pre-selected, partner's opt-in) → `publish_idea`; refused states shown kindly (suspended, removed).
+- [x] **P5.2 Community section** at the bottom of memory detail (`community_stats`) + Unpublish.
+- [x] **P5.3 Discover feed.** `discover_ideas`, newest by default, category chips, paging.
+- [x] **P5.4 Nearest + map.** Ask location only here; MapKit `Map` with `Marker`s; "Search this area" re-queries with a radius.
+- [x] **P5.5 Community idea detail** + **Add to my plans** (`add_to_my_plans`) + `record_idea_view` on open.
+- [x] **P5.6 Report + block.** ··· menu everywhere a community idea appears; report sheet with reasons and "also block"; `block_idea_owners`; blocked content disappears at once.
+- [x] **P5.7 Support contact** in Us → About (App Review wants a visible contact for user-generated content).
 
 **Done when:** Maestro flows 8 (publish → stranger saves it) and 9 (report, block, third report hides it) pass.
 

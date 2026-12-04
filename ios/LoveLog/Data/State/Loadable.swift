@@ -12,7 +12,7 @@ enum Loadable<Value: Sendable>: Sendable {
 }
 
 /// What a mutation can make stale.
-enum DataTopic: Sendable, Hashable { case plan, reviews, memories }
+enum DataTopic: Sendable, Hashable { case plan, reviews, memories, community }
 
 /// Mutations say what they invalidate; stores compare versions and refetch when next asked to appear.
 @Observable @MainActor

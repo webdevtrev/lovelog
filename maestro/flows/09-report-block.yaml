@@ -1,0 +1,93 @@
+# Flow 9: report and block. Blocked dates vanish at once; the third report hides a date from everyone.
+appId: webdevtrev.Lovelog
+---
+# First report, without blocking.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: ".*Night market food crawl.*"
+    timeout: 20000
+- tapOn:
+    id: moderate-10000000-0000-4000-8000-000000000031
+- extendedWaitUntil:
+    visible: "Report this idea"
+    timeout: 5000
+- takeScreenshot: moderation-menu
+- tapOn: "Report this idea"
+- tapOn:
+    id: report-reason-spam
+- tapOn:
+    id: report-also-block
+- takeScreenshot: report
+- tapOn:
+    id: report-send
+- extendedWaitUntil:
+    visible: "Report sent"
+    timeout: 10000
+- tapOn:
+    id: report-cancel
+- assertVisible: ".*Night market food crawl.*"
+# Second report, with block, from the detail screen: gone for them at once.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: dana
+- extendedWaitUntil:
+    visible: ".*Night market food crawl.*"
+    timeout: 20000
+- tapOn: "Night market food crawl.*"
+- extendedWaitUntil:
+    visible:
+      id: community-add
+    timeout: 10000
+- tapOn:
+    id: moderate-10000000-0000-4000-8000-000000000031
+- tapOn: "Report this idea"
+- tapOn:
+    id: report-reason-unsafe
+- tapOn:
+    id: report-send
+- extendedWaitUntil:
+    visible: ".*Sunset hike.*"
+    timeout: 10000
+- assertNotVisible: ".*Night market food crawl.*"
+- takeScreenshot: blocked
+# Third report: hidden from everyone, including someone who never blocked.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: ".*Night market food crawl.*"
+    timeout: 20000
+- tapOn:
+    id: moderate-10000000-0000-4000-8000-000000000031
+- tapOn: "Report this idea"
+- tapOn:
+    id: report-reason-other
+- tapOn:
+    id: report-also-block
+- tapOn:
+    id: report-send
+- extendedWaitUntil:
+    visible: "Report sent"
+    timeout: 10000
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: ".*Sunset hike.*"
+    timeout: 20000
+- assertNotVisible: ".*Night market food crawl.*"
+- takeScreenshot: hidden-after-three
+# Blocking straight from the menu.
+- tapOn:
+    id: moderate-10000000-0000-4000-8000-000000000003
+- tapOn: "Block Jordan"
+- extendedWaitUntil:
+    visible: "Nothing here yet"
+    timeout: 10000
+- takeScreenshot: blocked-from-menu

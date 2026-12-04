@@ -1,0 +1,117 @@
+# Flow 8: publish a memory, a stranger finds it in Discover and adds it to their plans, then it's unpublished.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Memories"
+    timeout: 15000
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: ".*Pottery class.*"
+    timeout: 10000
+- tapOn: ".*Pottery class.*"
+- extendedWaitUntil:
+    visible:
+      id: memory-publish
+    timeout: 10000
+- tapOn:
+    id: memory-publish
+- extendedWaitUntil:
+    visible:
+      id: publish-confirm
+    timeout: 5000
+- takeScreenshot: publish
+- tapOn:
+    id: publish-confirm
+- extendedWaitUntil:
+    visible: "published"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: community-unpublish
+- takeScreenshot: published-memory
+# A stranger.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: ".*Pottery class.*"
+    timeout: 20000
+- takeScreenshot: discover-feed
+- tapOn:
+    id: discover-category-culture
+- extendedWaitUntil:
+    notVisible: ".*Night market.*"
+    timeout: 10000
+- tapOn: "Pottery class.*"
+- extendedWaitUntil:
+    visible:
+      id: community-add
+    timeout: 10000
+- takeScreenshot: discover-detail
+- tapOn:
+    id: community-add
+- extendedWaitUntil:
+    visible: "Added to your plans"
+    timeout: 10000
+- tapOn:
+    point: 8%, 9%
+- tapOn: "Plan"
+- extendedWaitUntil:
+    visible: ".*Pottery class.*"
+    timeout: 10000
+- takeScreenshot: added-to-plan
+# Nearest and the map ask for location.
+- tapOn: "Discover"
+- tapOn:
+    id: discover-category-all
+- tapOn:
+    id: discover-map
+- runFlow:
+    when:
+      visible: "Allow While Using App"
+    commands:
+      - tapOn: "Allow While Using App"
+- extendedWaitUntil:
+    visible:
+      id: map-search-area
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: discover-map
+- tapOn:
+    point: 8%, 9%
+- tapOn:
+    id: discover-sort
+- tapOn: "Nearest"
+- extendedWaitUntil:
+    visible: ".*away.*"
+    timeout: 15000
+- takeScreenshot: discover-nearest
+# Take it back.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Memories"
+    timeout: 15000
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: ".*Pottery class.*"
+    timeout: 10000
+- tapOn: ".*Pottery class.*"
+- scrollUntilVisible:
+    element:
+      id: community-unpublish
+- tapOn:
+    id: community-unpublish
+- tapOn: "Unpublish"
+- extendedWaitUntil:
+    visible:
+      id: memory-publish
+    timeout: 10000

@@ -31,12 +31,18 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>COMMUNITY_ENABLED</key>
+	<string>$(COMMUNITY_ENABLED)</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Love Log adds the dates you choose to your calendar. It can't read your events.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Love Log uses your location only to sort and map community date ideas near you.</string>
 	<key>SUPABASE_ANON_KEY</key>
 	<string>$(SUPABASE_ANON_KEY)</string>
 	<key>SUPABASE_URL</key>
 	<string>$(SUPABASE_URL)</string>
+	<key>SUPPORT_EMAIL</key>
+	<string>$(SUPPORT_EMAIL)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Fraunces.ttf</string>

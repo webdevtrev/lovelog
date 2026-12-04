@@ -54,6 +54,7 @@ jobs:
           xcrun simctl install booted build/Build/Products/Debug-Dev-iphonesimulator/LoveLog.app
           # flow 2 picks a photo from the library; flow 10 calls an Edge Function
           xcrun simctl addmedia booted docs/design/screens/plan.png
+          xcrun simctl location booted set 45.5152,-122.6784      # flow 8 sorts by distance
           supabase functions serve > "$RUNNER_TEMP/functions.log" 2>&1 &
           sleep 10
           # some flows change seeded data, so each starts from a fresh seed

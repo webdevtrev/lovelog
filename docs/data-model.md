@@ -86,7 +86,7 @@ erDiagram
 | But you can see that they've reviewed | `reviewed_by(ideas)` (0008): who has reviewed, nothing else; participants only, archive included |
 | Publish with photos from either review | `publish_idea(idea, photo_ids)`; `idea_shared_photos` |
 | Community stats (adds, completed, views, avg) | `community_stats()`; avg spans original + copies |
-| Discover list/map, nearest sort | `discover_ideas(near, radius)`; GiST index on published locations |
+| Discover list/map, nearest sort, category | `discover_ideas(near, radius, limit, offset, category)`; GiST index on published locations; your own couple's dates (current or past) are left out (0009) |
 | Report + block (App Review 1.2) | `reports`, `blocks`, `block_idea_owners()`; blocked owners vanish from feed, map, detail and photos |
 | Relationship stage derived | `relationship_stage(couple)` |
 | Auto-hide on reports | 3 different reporters (configurable in `app_settings`) hides an idea from the community until an admin acts |
@@ -132,7 +132,8 @@ erDiagram
 
 ## Open items
 - Deleting an account does not unpublish a couple's community posts or their public photos (decision: fine for now, revisit).
-- The community average includes both partners' ratings of the original idea (decision: allowed).
+- The community average includes both partners' ratings of the original idea (decision: allowed). `community_stats()` gives a participant no average until their own review is saved (0009).
+- Anyone who took part in a date can unpublish it, including after unpairing (0009): sharing stays reversible.
 - Either partner can delete a shared memory, which deletes both reviews and photos (decision: allowed; the app must confirm clearly).
 - Any signed-in user can read `suspended_at` on real profiles; hiding it needs a column-grant change plus an admin lookup RPC (Phase 6).
 - Admins can currently read every idea, including private and solo ones (`ideas: read` has a blanket `is_admin()` clause); narrow it to reported or published ideas before the admin site.

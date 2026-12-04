@@ -8,6 +8,8 @@ struct MemoryDetailView: View {
     @State private var page = 0
     @State private var viewing: ViewerStart?
     @State private var confirmingDelete = false
+    @State private var community = PublishStore()
+    @State private var publishing = false
 
     init(memory: Memory) {
         _memory = State(initialValue: memory)
@@ -21,6 +23,10 @@ struct MemoryDetailView: View {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 if !memory.photos.isEmpty { hero }
                 VStack(alignment: .leading, spacing: Spacing.s) {
+                    if actions.idea.isPublished { Badge(text: "published", style: .lived) }
+                    if actions.idea.hiddenAt != nil && !actions.idea.isPublished {
+                        Text("Removed from the community.").font(AppFont.caption).foregroundStyle(Palette.inkSoft)
+                    }
                     Text(memory.idea.title).font(AppFont.display).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("memory-title")
                     Text([memory.date.formatted(.dateTime.month(.abbreviated).day().year()), memory.idea.placeName]
@@ -28,6 +34,7 @@ struct MemoryDetailView: View {
                         .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                     reflections
                     if !memory.photos.isEmpty { grid }
+                    if showsCommunity { CommunitySection(idea: actions.idea, store: community) { Task { await reload() } } }
                     ErrorLine(error: actions.error)
                 }
                 .padding(Spacing.m)
@@ -37,6 +44,11 @@ struct MemoryDetailView: View {
         .toolbar(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if canPublish {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Publish") { publishing = true }.accessibilityIdentifier("memory-publish")
+                }
+            }
             if actions.canDelete(me: session.profile?.id, couple: session.couple?.id) {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
@@ -49,6 +61,7 @@ struct MemoryDetailView: View {
             }
         }
         .task { await reload() }
+        .sheet(isPresented: $publishing) { PublishView(memory: memory, store: community) { Task { await reload() } } }
         .refreshable { await reload() }
         .fullScreenCover(item: $viewing) { PhotoViewer(photos: memory.photos, index: $0.id) }
         .confirmationDialog("Delete “\(memory.idea.title)”?", isPresented: $confirmingDelete, titleVisibility: .visible) {
@@ -59,6 +72,16 @@ struct MemoryDetailView: View {
         }
         .onChange(of: actions.isDeleted) { if actions.isDeleted { dismiss() } }
     }
+
+    private var iReviewed: Bool { memory.reviews.contains { $0.authorId == session.profile?.id } }
+
+    private var canPublish: Bool {
+        AppConfig.communityEnabled && iReviewed && !actions.idea.isPublished && actions.idea.hiddenAt == nil
+            && actions.canDelete(me: session.profile?.id, couple: session.couple?.id)
+    }
+
+    /// Published memories only. Shown in the archive too: taking something back must always be possible.
+    private var showsCommunity: Bool { AppConfig.communityEnabled && iReviewed && actions.idea.isPublished }
 
     /// Fresh reviews and signed URLs. Offline, what the timeline already had stays on screen.
     private func reload() async {
