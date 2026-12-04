@@ -108,6 +108,10 @@ erDiagram
 - Tags → one `category` per idea (every screen shows one). Upgrade path: an `idea_categories` join table.
 - `users` → `profiles` with its own id, because offline partners have no auth row.
 
+## Table privileges
+- RLS decides which rows; grants decide which operations and columns. Both are set explicitly (0010), never left to the environment's defaults.
+- `anon` holds nothing. `supabase/tests/database/privileges.test.sql` lists exactly what `authenticated` holds; a new table must revoke, grant and be added there.
+
 ## Moderation (web admin tool)
 - The admin site signs in with normal Supabase Auth; admins are rows in `admins` (add yourself from the SQL editor). It calls the `admin_*` RPCs, so no service-role key in the browser.
 - Report queue groups reports by idea, auto-hidden ones first. **Restore** puts it back and dismisses reports. **Remove** unpublishes, keeps it hidden so it can't be re-published, and marks reports actioned. The couple still sees their own memory either way.

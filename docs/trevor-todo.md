@@ -38,6 +38,7 @@ Follow `docs/apple-signin.md`.
 
 ## 5. Git and CI
 
+- [ ] **Choose where Maestro and the database-backed Swift tests run in CI.** GitHub's Apple silicon runners have no Docker, so CI now runs only pgTAP and the Swift tests that need no database. Options: a self-hosted runner on your Mac (risky on a public repo: never let `pull_request` runs use it), or an Intel macOS runner with colima if one is still offered. Until then run the flows locally.
 - [ ] Decide whether Claude should commit Phase 0 (task-ID prefixed messages, P0.1 through P0.11). The app icon PNGs are still untracked.
 - [ ] Push to GitHub and watch the first CI run (`.github/workflows/ci.yml`). The `macos-26` runner and the `Dev.xcconfig` substitution step are unverified.
 
@@ -78,6 +79,10 @@ Follow `docs/apple-signin.md`.
 - [ ] **Partner photo consent has no switch yet.** The database lets a partner's photo be published only if its author marked it shareable, and no screen sets that, so a real partner's photos show locked. Decide where the author grants it.
 - [ ] No screen lists or undoes blocks yet (not in any task).
 - [ ] Discover says "shared by Jordan", not "Jordan & Sam": strangers can't read who a couple is.
+
+## 6f. Table privileges (2026-12-03)
+
+- [ ] **Read `supabase/migrations/20261203000300_explicit_privileges.sql`, then `supabase db push` to dev** (with 0008 and 0009). Do this before the commit is pushed to GitHub and before anyone else uses the app. The migrations relied on the environment's default table privileges, and on dev those are broader than on the older local image, so column restrictions were not in force there. Dev had no users when checked. The earlier dev check (section 1) didn't look at insert, update or delete, and earlier pgTAP passes were local only.
 
 ## 6e. From Phase 8 (2026-12-03)
 
