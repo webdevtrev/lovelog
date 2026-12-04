@@ -15,4 +15,5 @@ maestro --device <simulator id> test -e SUPABASE_ANON_KEY=<local anon key> maest
 - `maestro/partner/partner.mjs` plays the second person (invite, respond, review, reset) through the same API the app uses. It refuses to run against a hosted project.
 - Flows 8 and 9 need a simulator location: `xcrun simctl location booted set 45.5152,-122.6784`. Flow 10 needs `supabase functions serve`.
 - Xcode's accessibility audit runs with `xcodebuild test -project ios/LoveLog.xcodeproj -scheme LoveLog-Audit` (same seed).
+- CI does not run these flows (no Docker on GitHub's Apple silicon runners); run them locally.
 - **pgTAP needs an empty database:** use `supabase db reset --no-seed` before `supabase test db`, then `supabase db reset` again to get the demo data back.

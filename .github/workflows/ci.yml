@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 9 * * *"   # nightly: every Maestro flow
+    - cron: "0 9 * * *"   # nightly
 
 jobs:
   database:
@@ -20,47 +20,23 @@ jobs:
       - run: supabase db reset --no-seed
       - run: supabase test db
 
+  # GitHub's Apple silicon macOS runners have no Docker, so there is no Supabase here: the suites that
+  # need it skip themselves, and the Maestro flows run on a Mac with the local stack (maestro/README.md).
   ios:
-    name: Swift tests + Maestro
+    name: Swift tests (no database)
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Tools
-        run: |
-          brew install xcodegen supabase/tap/supabase
-          curl -Ls "https://get.maestro.mobile.dev" | bash
-          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      - name: Local Supabase with seed data
-        run: |
-          supabase start -x studio,imgproxy,logflare,vector
-          supabase db reset
-          supabase status -o env > "$RUNNER_TEMP/supabase.env"
+        run: brew install xcodegen
       - name: Dev config
+        # Points at the local address where nothing is listening.
         run: |
-          ANON=$(grep '^ANON_KEY=' "$RUNNER_TEMP/supabase.env" | cut -d= -f2 | tr -d '"')
-          cp ios/Config/Example.xcconfig ios/Config/Dev.xcconfig
-          sed -i '' "s|^SUPABASE_URL *=.*|SUPABASE_URL = http:\$(SLASH)/127.0.0.1:54321|; s|^SUPABASE_ANON_KEY *=.*|SUPABASE_ANON_KEY = $ANON|" ios/Config/Dev.xcconfig
+          sed 's|^SUPABASE_URL *=.*|SUPABASE_URL = http:$(SLASH)$(SLASH)127.0.0.1:54321|' \
+            ios/Config/Example.xcconfig > ios/Config/Dev.xcconfig
       - name: Generate project
         run: cd ios && xcodegen generate
-      - name: Swift tests (unit, snapshot, contract)
+      - name: Swift tests (unit and snapshot)
         run: |
           xcodebuild test -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
-      - name: Maestro flows
-        run: |
-          xcodebuild build -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev -derivedDataPath build \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
-          xcrun simctl boot "iPhone 17 Pro" || true
-          xcrun simctl install booted build/Build/Products/Debug-Dev-iphonesimulator/LoveLog.app
-          # flow 2 picks a photo from the library; flow 10 calls an Edge Function
-          xcrun simctl addmedia booted docs/design/screens/plan.png
-          xcrun simctl location booted set 45.5152,-122.6784      # flow 8 sorts by distance
-          supabase functions serve > "$RUNNER_TEMP/functions.log" 2>&1 &
-          sleep 10
-          # some flows change seeded data, so each starts from a fresh seed
-          ANON=$(grep '^ANON_KEY=' "$RUNNER_TEMP/supabase.env" | cut -d= -f2 | tr -d '"')
-          for flow in maestro/flows/*.yaml; do
-            supabase db reset
-            sleep 10   # the API needs a moment after a reset
-            maestro test -e SUPABASE_ANON_KEY="$ANON" "$flow"
-          done
