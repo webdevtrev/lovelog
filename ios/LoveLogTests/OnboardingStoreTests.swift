@@ -1,9 +1,24 @@
 import Foundation
+import Supabase
 import Testing
 @testable import LoveLog
 
 @MainActor
 struct OnboardingRulesTests {
+    @Test func theGivenNameIsWhatGetsPrefilled() {
+        #expect(AppleName(given: "Mary Jane", full: "Mary Jane Watson").firstName == "Mary Jane")
+    }
+
+    @Test func anAccountWithOnlyAFullNamePrefillsItsFirstWord() {
+        #expect(AppleName(given: nil, full: "Riley Jones").firstName == "Riley")
+        #expect(AppleName(given: "  ", full: " Riley  Jones ").firstName == "Riley")
+    }
+
+    @Test func noNameFromAppleLeavesTheFieldEmpty() {
+        #expect(AppleName(given: nil, full: nil).firstName == "")
+        #expect(AppleName(given: "", full: "  ").firstName == "")
+    }
+
     @Test func handlesAreLowercasedAndStripOfAt() {
         #expect(OnboardingStore.normalized(handle: " @Riley.J ") == "riley.j")
     }
@@ -68,6 +83,19 @@ struct OnboardingStoreTests {
         let partner = try await session.apis.profiles.profiles(ids: [couples[0].invitedId])
         #expect(partner.first?.color == "rose")             // the color Quinn didn't pick
         #expect(session.couple?.id == couples[0].id)        // and the tabs open already knowing about them
+    }
+
+    @Test func prefillTakesOnlyTheFirstNameFromTheAccount() async throws {
+        for (metadata, expected) in [(["full_name": "Mary Jane Watson", "given_name": "Mary Jane"], "Mary Jane"),
+                                     (["full_name": "Riley Jones"], "Riley"), ([:], "")] {
+            let (session, _) = try await freshSession()
+            if !metadata.isEmpty {
+                try await session.client.auth.update(user: UserAttributes(data: metadata.mapValues { .string($0) }))
+            }
+            let store = OnboardingStore(session: session, profile: nil)
+            await store.prefill()
+            #expect(store.name == expected)
+        }
     }
 
     @Test func theSuggestedHandleFollowsTheNameUntilThePersonEditsIt() async throws {

@@ -8,6 +8,8 @@ struct DiscoverMapView: View {
     @State private var camera = MapCameraPosition.automatic
     @State private var region: MKCoordinateRegion?
     @State private var selected: UUID?
+    /// Coming back from a date runs `.task` again; the map should be where it was left.
+    @State private var opened = false
 
     var body: some View {
         Map(position: $camera, selection: $selected) {
@@ -59,7 +61,7 @@ struct DiscoverMapView: View {
     }
 
     private func card(_ item: DiscoverItem) -> some View {
-        NavigationLink(value: item) {
+        NavigationLink(value: DiscoverRoute.item(item)) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(item.row.title).font(AppFont.cardTitle).foregroundStyle(Palette.ink).lineLimit(1)
                 Text(CommunityText.subtitle(place: item.row.placeName, meters: item.row.distanceM, sharer: item.sharerName))
@@ -80,8 +82,11 @@ struct DiscoverMapView: View {
 
     /// Shows what's been shared without waiting for a location, then adds distances if I allow one.
     private func open() async {
+        guard !opened else { return }
         await store.loadMap(near: nil, radiusMeters: nil, session: session)
+        guard !Task.isCancelled else { return }
         camera = .automatic
+        opened = !store.mapFailed
         if case .found(let here) = await finder.find() {
             await store.loadMap(near: here, radiusMeters: nil, session: session)
         }

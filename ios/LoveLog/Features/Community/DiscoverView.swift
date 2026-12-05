@@ -1,14 +1,20 @@
 import SwiftUI
 
+/// Everything Discover pushes. One path for all of it, so what was pushed last is what's on top.
+enum DiscoverRoute: Hashable {
+    case map
+    case item(DiscoverItem)
+}
+
 struct DiscoverView: View {
     @Environment(SessionStore.self) private var session
     @State private var store = DiscoverStore()
     @State private var finder = LocationFinder()
     @State private var locationNote: String?
-    @State private var showingMap = false
+    @State private var path: [DiscoverRoute] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: Spacing.s) {
                     Text("Discover").font(AppFont.display).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
@@ -25,8 +31,12 @@ struct DiscoverView: View {
             .background(Palette.paper)
             .toolbar(.hidden, for: .navigationBar)
             .refreshable { await store.refresh(session: session, force: true) }
-            .navigationDestination(for: DiscoverItem.self) { CommunityDetailView(item: $0, store: store) }
-            .navigationDestination(isPresented: $showingMap) { DiscoverMapView(store: store, finder: finder) }
+            .navigationDestination(for: DiscoverRoute.self) { route in
+                switch route {
+                case .map: DiscoverMapView(store: store, finder: finder)
+                case .item(let item): CommunityDetailView(item: item, store: store)
+                }
+            }
         }
         .task(id: session.changes.version(.community)) { await store.refresh(session: session) }
         .moderation(store)
@@ -42,7 +52,7 @@ struct DiscoverView: View {
                     }
                 } label: { pill("Sort: \(store.sort.label)", systemImage: "line.3.horizontal.decrease") }
                 .accessibilityIdentifier("discover-sort")
-                Button { showingMap = true } label: { pill("Map", systemImage: "mappin") }
+                Button { path.append(.map) } label: { pill("Map", systemImage: "mappin") }
                     .accessibilityIdentifier("discover-map")
             }
             ScrollView(.horizontal, showsIndicators: false) {
@@ -115,7 +125,7 @@ struct DiscoverCard: View {
     let store: DiscoverStore
 
     var body: some View {
-        NavigationLink(value: item) {
+        NavigationLink(value: DiscoverRoute.item(item)) {
             VStack(alignment: .leading, spacing: 0) {
                 if let photo = item.photos.first {
                     RemotePhoto(photo: photo.asMemoryPhoto, tint: Palette.hairline.opacity(0.55)).frame(height: 130)

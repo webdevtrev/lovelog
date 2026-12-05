@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with:
+          version: 2.111.0                 # pinned so CI only changes when we bump it
+          github-token: ${{ github.token }}   # unauthenticated GitHub calls share a per-IP rate limit
       - run: supabase start -x studio,imgproxy,logflare,vector,edge-runtime
       # pgTAP assumes an empty database, so skip the demo seed.
       - run: supabase db reset --no-seed

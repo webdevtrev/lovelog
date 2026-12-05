@@ -44,10 +44,10 @@ final class OnboardingStore {
         if profile != nil, !handle.isEmpty { handleStatus = .available }
     }
 
-    /// Prefills the name from what Apple gave on first sign-in (it never sends it again).
+    /// Prefills the first name from what Apple gave on first sign-in (it never sends it again).
     func prefill() async {
         guard step == .name, name.isEmpty else { return }
-        if let given = try? await apis.auth.appleProvidedName() { name = given }
+        if let apple = try? await apis.auth.appleProvidedName() { name = apple.firstName }
         suggestHandle()
     }
 
