@@ -20,7 +20,9 @@ struct AuthAPI: Sendable {
                 credentials: OpenIDConnectCredentials(provider: .apple, idToken: credential.idToken, nonce: rawNonce)
             )
             if let name = credential.fullName, session.user.userMetadata["full_name"] == nil {
-                try await client.auth.update(user: UserAttributes(data: ["full_name": .string(name)]))
+                var data: [String: AnyJSON] = ["full_name": .string(name)]
+                if let given = credential.givenName { data["given_name"] = .string(given) }
+                try await client.auth.update(user: UserAttributes(data: data))
             }
             return session.user.id
         }
@@ -35,10 +37,10 @@ struct AuthAPI: Sendable {
     }
 
     /// The name Apple gave on first sign-in, for prefilling onboarding.
-    func appleProvidedName() async throws -> String? {
+    func appleProvidedName() async throws -> AppleName {
         try await client.perform {
             let user = try await client.auth.session.user
-            return user.userMetadata["full_name"]?.stringValue
+            return AppleName(given: user.userMetadata["given_name"]?.stringValue, full: user.userMetadata["full_name"]?.stringValue)
         }
     }
 
