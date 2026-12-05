@@ -184,6 +184,114 @@ select is((select author_id from public.reviews where idea_id = tests.u(51)), te
 select is((select entered_by_id from public.reviews where idea_id = tests.u(51)), tests.u(14), 'and still says it was written on the other phone');
 select is((select color from public.profiles where id = tests.u(15)), 'teal', 'the real person keeps their color');
 
+-- claim offer: someone asks to pair with a person whose partner is on their phone (#22)
+select tests.as_owner();
+select tests.mk_user(60, 'm60', 'rose');  select tests.mk_user(61, 'n61', 'teal');
+select tests.mk_user(62, 'n62', 'rose');  select tests.mk_user(63, 'n63', 'teal');
+select tests.mk_user(64, 'm64', 'rose');  select tests.mk_user(65, 'n65', 'rose');
+select tests.mk_user(66, 'm66', 'rose');  select tests.mk_user(67, 'n67', 'teal');
+select tests.mk_user(68, 'm68', 'rose');  select tests.mk_user(69, 'n69', 'teal');
+
+-- a request sent before the phone partner existed is not an offer
+select tests.as_user(tests.u(67));
+select public.send_pair_request(tests.u(66));
+select tests.as_user(tests.u(66));
+select public.add_offline_partner('Later');
+select throws_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(67)), true)$$,
+  'P0001', 'already paired', 'a request sent before the phone partner existed is refused as before');
+select throws_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(67)), true, false, true)$$,
+  'P0001', 'not your offline partner', 'and can never merge them, even when confirmed');
+
+select tests.as_user(tests.u(60));
+select public.add_offline_partner('Morgan');
+select tests.as_owner();
+create temp table offer_before as
+  select c.id as couple_id, c.invited_id as ph from public.couples c where c.inviter_id = tests.u(60) and c.status = 'accepted';
+grant select on offer_before to authenticated;
+insert into public.ideas (id, creator_id, couple_id, title, status, completed_at)
+select tests.u(70), ph, couple_id, 'Made by the phone partner', 'completed', now() from offer_before;
+insert into public.reviews (idea_id, author_id, entered_by_id, rating)
+select tests.u(70), ph, tests.u(60), 4 from offer_before;
+
+select tests.as_user(tests.u(61));
+select lives_ok($$select public.send_pair_request(tests.u(60))$$, 'a request to someone with a phone partner goes through as an offer');
+select is((select claims_placeholder_id from public.couples where inviter_id = tests.u(61)), (select ph from offer_before), 'it is marked as a claim on that profile');
+select is((select count(*) from public.profiles where id = (select ph from offer_before)), 0::bigint, 'the sender still cannot see the phone partner');
+select throws_ok($$select public.send_pair_request(tests.u(60))$$, 'P0001', 'request already sent', 'asking twice says so');
+select tests.as_user(tests.u(62));
+select lives_ok($$select public.send_pair_request(tests.u(60))$$, 'a second person can offer too');
+
+select tests.as_user(tests.u(60));
+select throws_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(61)), true)$$,
+  'P0001', 'already paired', 'accepting an offer without confirming it changes nothing (older app builds)');
+select lives_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(62)), false)$$, 'an offer can be declined');
+select tests.as_owner();
+select is((select count(*) from public.profiles where id = (select ph from offer_before)), 1::bigint, 'declining keeps the phone partner');
+select tests.as_user(tests.u(62));
+select lives_ok($$select public.send_pair_request(tests.u(60))$$, 'and they can ask again');
+
+-- the manager had also sent their own claim request elsewhere
+select tests.as_user(tests.u(60));
+select public.send_pair_request(tests.u(63), (select ph from offer_before));
+select tests.as_user(tests.u(63));
+select throws_ok($$select public.send_pair_request(tests.u(60))$$, 'P0001', 'they already asked you', 'a request is already waiting the other way');
+
+select tests.as_user(tests.u(60));
+select is(public.respond_pair_request((select id from public.couples where inviter_id = tests.u(61)), true, false, true),
+  (select couple_id from offer_before), 'confirming the offer keeps the same couple');
+select tests.as_owner();
+select is((select invited_id from public.couples where id = (select couple_id from offer_before)), tests.u(61), 'the sender takes the phone partner''s place');
+select is((select count(*) from public.profiles where id = (select ph from offer_before)), 0::bigint, 'the phone profile is gone');
+select is((select creator_id from public.ideas where id = tests.u(70)), tests.u(61), 'ideas move to the sender');
+select is((select author_id from public.reviews where idea_id = tests.u(70)), tests.u(61), 'reviews move to the sender');
+select is((select entered_by_id from public.reviews where idea_id = tests.u(70)), tests.u(60), 'and still say whose phone');
+select is((select count(*) from public.couples where inviter_id = tests.u(61) or invited_id = tests.u(61)), 1::bigint, 'the offer row is gone');
+select is((select status::text from public.couples where inviter_id = tests.u(62) and status <> 'declined'), null, 'no other offer stays open');
+select is((select status::text from public.couples where inviter_id = tests.u(60) and invited_id = tests.u(63)), 'cancelled', 'the manager''s own claim request is cancelled');
+
+-- same color: the usual clash rule between the two real people
+select tests.as_user(tests.u(64));
+select public.add_offline_partner('Sky');
+select tests.as_user(tests.u(65));
+select public.send_pair_request(tests.u(64));
+select tests.as_user(tests.u(64));
+select lives_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(65)), true, true, true)$$, 'confirm, keeping my color');
+select tests.as_owner();
+select is((select color from public.profiles where id = tests.u(64)) || (select color from public.profiles where id = tests.u(65)), 'roseteal', 'the sender switches');
+
+-- the sender paired with someone else in the meantime
+select tests.as_user(tests.u(68));
+select public.add_offline_partner('Quin');
+select tests.as_user(tests.u(69));
+select public.send_pair_request(tests.u(68));
+select public.add_offline_partner('Busy');
+select tests.as_user(tests.u(68));
+select throws_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(69) and status = 'pending'), true, false, true)$$,
+  'P0001', 'sender already paired', 'a sender who has since paired is refused');
+-- the phone partner was removed in the meantime
+select tests.as_user(tests.u(69));
+select public.end_couple();
+select tests.as_user(tests.u(68));
+select public.end_couple();
+select throws_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(69) and status = 'pending'), true, false, true)$$,
+  'P0001', 'not your offline partner', 'a removed phone partner is not merged out of the archive');
+select lives_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(69) and status = 'pending'), true)$$,
+  'it can then be accepted as an ordinary request');
+select tests.as_owner();
+select is((select count(*) from public.profiles where managed_by = tests.u(68)), 1::bigint, 'and the archived phone partner is untouched');
+select is((select claims_placeholder_id from public.couples where inviter_id = tests.u(69) and invited_id = tests.u(68)), null, 'the accepted couple carries no claim');
+
+-- a claim request can be cancelled and declined (it used to break couple_claim_only_pending)
+select tests.as_owner();
+select tests.mk_user(80, 'm80', 'rose');  select tests.mk_user(81, 'n81', 'teal');
+select tests.as_user(tests.u(80));
+select public.add_offline_partner('Ash');
+select public.send_pair_request(tests.u(81), (select id from public.profiles where managed_by = tests.u(80)));
+select lives_ok($$select public.cancel_pair_request((select id from public.couples where inviter_id = tests.u(80) and status = 'pending'))$$, 'a claim request can be cancelled');
+select public.send_pair_request(tests.u(81), (select id from public.profiles where managed_by = tests.u(80)));
+select tests.as_user(tests.u(81));
+select lives_ok($$select public.respond_pair_request((select id from public.couples where inviter_id = tests.u(80) and status = 'pending'), false)$$, 'and declined');
+
 -- re-pairing reopens the archive -------------------------------------------
 select tests.as_user(tests.u(17));
 select public.send_pair_request(tests.u(16));
