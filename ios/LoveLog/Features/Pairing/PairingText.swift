@@ -2,14 +2,17 @@ import Foundation
 
 /// The pairing RPCs raise short plain messages; this is the one place they become friendly words.
 enum PairingText {
-    static func message(_ error: AppError) -> String {
+    static func message(_ error: AppError, handle: String? = nil) -> String {
         guard case .conflict(let raw) = error else {
             return error.isNetwork ? "You're offline. Check your connection and try again." : "That didn't work. Please try again."
         }
         switch raw {
-        case "already paired": return "You're already paired."
-        case "recipient already paired": return "They're already paired with someone."
-        case "recipient not found": return "We couldn't send a request to that person."
+        case "already paired": return "You're already paired. Unpair first from the Us tab."
+        case "recipient already paired": return handle.map { "@\($0) is already paired." } ?? "They're already paired with someone."
+        case "sender already paired": return "They've paired with someone else since asking."
+        case "request already sent": return "You've already sent them a request."
+        case "they already asked you": return "They've already sent you a request. Accept theirs instead."
+        case "recipient not found": return "We couldn't find that person."
         case "not your offline partner": return "That partner is no longer on this phone."
         case "no such pending request": return "That request is no longer waiting."
         case "cannot pair with yourself": return "That's you."

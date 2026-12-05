@@ -33,13 +33,16 @@ struct PartnerSearchField: View {
     @Environment(SessionStore.self) private var session
     @State private var search = PartnerSearchStore()
     var isSending = false
+    var failure: SendFailure?
     let onSend: (ProfileHit) -> Void
+    @FocusState private var typing: Bool
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
             TextField("Search by handle…", text: $search.query)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .fieldStyle()
+                .focused($typing)
                 .accessibilityLabel("Search by handle")
                 .accessibilityIdentifier("pair-search")
             ForEach(search.results) { hit in
@@ -51,11 +54,17 @@ struct PartnerSearchField: View {
                         Text("@\(hit.handle)").font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                     }
                     Spacer(minLength: 0)
-                    AppButton(title: "Send", id: "pair-send-\(hit.handle)") { onSend(hit) }.disabled(isSending)
+                    AppButton(title: "Send", id: "pair-send-\(hit.handle)") {
+                        typing = false          // the answer lands under this row: don't leave it behind the keyboard
+                        onSend(hit)
+                    }
+                    .disabled(isSending)
                 }
                 .padding(Spacing.s)
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+                if let failure, failure.recipient == hit.id { failureLine(failure) }
             }
+            if let failure, !search.results.contains(where: { $0.id == failure.recipient }) { failureLine(failure) }
             if search.failed {
                 Text("Search isn't available right now.").font(AppFont.caption).foregroundStyle(Palette.inkSoft)
             } else if search.results.isEmpty && !search.searchedFor.isEmpty {
@@ -64,6 +73,15 @@ struct PartnerSearchField: View {
             }
         }
         .task(id: search.query) { await search.search(api: session.apis.pairing) }
+        .onChange(of: failure) { _, new in
+            if let new { AccessibilityNotification.Announcement(new.message).post() }
+        }
+    }
+
+    private func failureLine(_ failure: SendFailure) -> some View {
+        Text(failure.message).font(AppFont.caption).foregroundStyle(Palette.destructive)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("pair-error")
     }
 }
 

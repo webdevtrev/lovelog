@@ -66,7 +66,7 @@ struct ErrorLine: View {
     let error: AppError?
     var body: some View {
         if let error {
-            Text(error == .network ? "You're offline. Check your connection and try again." : "That didn't work. Please try again.")
+            Text(PairingText.message(error))
                 .font(AppFont.caption).foregroundStyle(Palette.destructive)
                 .accessibilityIdentifier("onboarding-error")
         }
@@ -204,21 +204,25 @@ private struct ColorStep: View {
 // MARK: - 3. Pair (optional)
 
 private struct PairStep: View {
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(SessionStore.self) private var sessionStore
     @Bindable var store: OnboardingStore
     @State private var addingOnPhone = false
+    @State private var accepting: PairRequest?
+    @State private var pairedWith: String?
 
     var body: some View {
         StepFrame(number: 3, title: "Pair with your partner?",
                   subtitle: "Optional — everything works solo too, and you can pair anytime from the Us tab.") {
             VStack(spacing: Spacing.s) {
-                TextField("Search by handle…", text: $store.query)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .fieldStyle().accessibilityIdentifier("onboarding-search")
-                ForEach(store.hits) { hit in hitRow(hit) }
-                AppButton(title: "Send pairing request", fullWidth: true, id: "onboarding-send-request") {
-                    Task { await store.sendRequest() }
+                ForEach(store.incoming) { incomingCard($0) }
+                if let message = store.pairing.message, store.pairing.sendFailure == nil, accepting == nil {
+                    Text(message).font(AppFont.caption).foregroundStyle(Palette.destructive)
+                        .accessibilityIdentifier("onboarding-request-error")
                 }
-                .disabled(store.selected == nil || store.isWorking)
+                PartnerSearchField(isSending: store.pairing.isWorking || store.isWorking, failure: store.pairing.sendFailure) { hit in
+                    Task { await store.sendRequest(to: hit) }
+                }
                 HStack(spacing: Spacing.s) {
                     Rectangle().fill(Palette.hairline).frame(height: 1)
                     Text("or").font(AppFont.caption).foregroundStyle(Palette.inkSoft)
@@ -234,36 +238,38 @@ private struct PairStep: View {
                 } else {
                     AppButton(title: "Add them on this phone", kind: .secondary, fullWidth: true, id: "onboarding-add-phone") { addingOnPhone = true }
                 }
+                ErrorLine(error: store.error)
                 Text("Partner not on Love Log? Add their name — their color is the one you didn't pick — and you can both plan and review on this phone. If they download it later, everything syncs to them.")
                     .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.center)
-                ErrorLine(error: store.error)
             }
         } footer: {
             AppButton(title: "Skip for now", kind: .text, fullWidth: true, id: "onboarding-skip") { store.skipPairing() }
         }
+        .scrollDismissesKeyboard(.interactively)
+        .refreshable { await store.loadRequests() }
+        .task { await store.loadRequests() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await store.loadRequests() } } }
+        .sheet(item: $accepting, onDismiss: {
+            if let pairedWith { store.didPair(with: pairedWith) } else { Task { await store.loadRequests() } }
+        }) { request in
+            AcceptRequestView(request: request, store: store.pairing, onPaired: { pairedWith = request.other.name })
+        }
     }
 
-    private func hitRow(_ hit: ProfileHit) -> some View {
-        let isSelected = store.selected == hit
-        return Button { store.selected = hit } label: {
-            HStack(spacing: Spacing.s) {
-                Circle().fill(PersonColor.named(hit.color).color).frame(width: 28, height: 28)
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(hit.name).font(AppFont.label).foregroundStyle(Palette.ink)
-                    Text("@\(hit.handle)").font(AppFont.caption).foregroundStyle(Palette.inkSoft)
+    private func incomingCard(_ request: PairRequest) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            IncomingRequestSummary(request: request)
+            HStack(spacing: Spacing.xs) {
+                AppButton(title: "Accept", fullWidth: true, id: "onboarding-accept") { accepting = request }
+                AppButton(title: "Decline", kind: .secondary, fullWidth: true, id: "onboarding-decline") {
+                    Task { _ = await store.pairing.respond(request, accept: false, session: sessionStore) }
                 }
-                Spacer()
-                if isSelected { Image(systemName: "checkmark").foregroundStyle(PersonColor.named(hit.color).color) }
             }
-            .padding(Spacing.s).frame(minHeight: Hit.minimum)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                .strokeBorder(isSelected ? Palette.ink : Palette.hairline, lineWidth: 1))
+            .disabled(store.pairing.isWorking)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
-        .accessibilityIdentifier("onboarding-hit-\(hit.handle)")
+        .padding(Spacing.m)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).strokeBorder(Palette.hairline))
     }
 }
 
@@ -277,6 +283,7 @@ private struct AllSetStep: View {
     private var message: String {
         switch outcome {
         case .requested(let name): "A request went out to \(name). In the meantime, start saving date ideas."
+        case .paired(let name): "You and \(name) are paired. Start saving date ideas together."
         case .onThisPhone(let name): "\(name) is set up on this phone. Start saving date ideas together."
         case .skipped: "Start saving date ideas. You can pair anytime from the Us tab."
         }

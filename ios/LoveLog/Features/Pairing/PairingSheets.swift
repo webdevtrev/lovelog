@@ -88,10 +88,9 @@ struct ClaimSearchView: View {
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     Text("When \(partner.name) accepts, their reviews and your shared plans move to their account.")
                         .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
-                    PartnerSearchField(isSending: store.isWorking) { hit in
-                        Task { if await store.send(to: hit.id, claiming: partner.id, session: session) { dismiss() } }
+                    PartnerSearchField(isSending: store.isWorking, failure: store.sendFailure) { hit in
+                        Task { if await store.send(to: hit.id, handle: hit.handle, claiming: partner.id, session: session) { dismiss() } }
                     }
-                    if let message = store.message { Text(message).font(AppFont.caption).foregroundStyle(Palette.destructive) }
                 }
                 .padding(Spacing.m)
             }

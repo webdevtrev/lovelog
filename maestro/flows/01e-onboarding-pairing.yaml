@@ -1,0 +1,154 @@
+# Pairing during onboarding (#22): a refused request says why next to the Send button, a request to someone
+# with a partner on their phone goes through as an offer they confirm, and a waiting request can be accepted.
+# Needs a fresh `supabase db reset` and `-e SUPABASE_ANON_KEY=...`.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: new
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-1
+    timeout: 15000
+- tapOn:
+    id: onboarding-name
+- inputText: Quinn
+- tapOn:
+    id: onboarding-handle
+- eraseText: 40
+- evalScript: ${output.handle = 'quinn' + (Date.now() % 1000000)}
+- inputText: ${output.handle}
+- extendedWaitUntil:
+    visible: "That handle is yours."
+    timeout: 8000
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-2
+    timeout: 8000
+- tapOn:
+    id: onboarding-color-teal
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-3
+    timeout: 8000
+# Someone already paired: a specific message, right under the person.
+- tapOn:
+    id: pair-search
+- inputText: "jord"
+- extendedWaitUntil:
+    visible:
+      id: pair-send-jordan
+    timeout: 10000
+- tapOn:
+    id: pair-send-jordan
+- extendedWaitUntil:
+    visible: "@jordan is already paired."
+    timeout: 10000
+- takeScreenshot: onboarding-send-refused
+# Dana has Morgan on their phone: the request goes through.
+- tapOn:
+    id: pair-search
+- eraseText: 20
+- inputText: "dan"
+- extendedWaitUntil:
+    visible:
+      id: pair-send-dana
+    timeout: 10000
+- tapOn:
+    id: pair-send-dana
+- extendedWaitUntil:
+    visible:
+      id: onboarding-all-set
+    timeout: 10000
+- assertVisible: "A request went out to Dana.*"
+- takeScreenshot: onboarding-offer-sent
+# Dana is asked whether this is Morgan, and confirms.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: dana
+- extendedWaitUntil:
+    visible: "Us"
+    timeout: 15000
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible: ".*Is this the Morgan on your phone.*"
+    timeout: 10000
+- assertNotVisible:
+    id: us-claim
+- takeScreenshot: us-claim-offer
+- tapOn:
+    id: us-accept
+- extendedWaitUntil:
+    visible: "Is this Morgan?"
+    timeout: 10000
+- takeScreenshot: claim-offer-confirm
+- tapOn:
+    id: accept-confirm
+- extendedWaitUntil:
+    visible: "You & Quinn are paired"
+    timeout: 10000
+# A request already waiting when someone reaches the pair step.
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: new
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-1
+    timeout: 15000
+- tapOn:
+    id: onboarding-name
+- inputText: Robin
+- tapOn:
+    id: onboarding-handle
+- eraseText: 40
+- evalScript: ${output.handle = 'robin' + (Date.now() % 1000000)}
+- inputText: ${output.handle}
+- extendedWaitUntil:
+    visible: "That handle is yours."
+    timeout: 8000
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: onboarding-step-2
+    timeout: 8000
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: admin, DO: invite, ARG: "${output.handle}" }
+- tapOn:
+    id: onboarding-color-teal
+- tapOn:
+    id: onboarding-continue
+- extendedWaitUntil:
+    visible: ".*Admin wants to pair.*"
+    timeout: 10000
+- takeScreenshot: onboarding-incoming
+- tapOn:
+    id: onboarding-accept
+- extendedWaitUntil:
+    visible:
+      id: accept-confirm
+    timeout: 10000
+- tapOn:
+    id: accept-confirm
+- extendedWaitUntil:
+    visible: "You and Admin are paired.*"
+    timeout: 10000
+- takeScreenshot: onboarding-paired
+- tapOn:
+    id: onboarding-start
+- extendedWaitUntil:
+    visible:
+      id: main-tabs
+    timeout: 10000
+- tapOn: "Us"
+- extendedWaitUntil:
+    visible: "Robin & Admin"
+    timeout: 10000
