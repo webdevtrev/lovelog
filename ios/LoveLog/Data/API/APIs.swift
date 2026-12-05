@@ -130,8 +130,10 @@ struct PairingAPI: Sendable {
 
     /// Returns the id of the couple that is now active (or the declined request).
     @discardableResult
-    func respond(to coupleId: UUID, accept: Bool, keepMyColor: Bool = false) async throws -> UUID {
-        let args: RPCArgs = ["p_couple": .uuid(coupleId), "p_accept": .bool(accept), "p_keep_my_color": .bool(keepMyColor)]
+    func respond(to coupleId: UUID, accept: Bool, keepMyColor: Bool = false, confirmOffer: Bool = false) async throws -> UUID {
+        var built: RPCArgs = ["p_couple": .uuid(coupleId), "p_accept": .bool(accept), "p_keep_my_color": .bool(keepMyColor)]
+        if confirmOffer { built["p_confirm_offer"] = .bool(true) }      // "yes, they're the partner on my phone"
+        let args = built
         return try await client.perform { try await client.rpc("respond_pair_request", params: args).execute().value }
     }
 

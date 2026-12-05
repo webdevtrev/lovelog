@@ -1,6 +1,6 @@
 # Love Log — Postgres data model (draft 1)
 
-Migrations live in `supabase/migrations/` (timestamped; referred to below as 0001–0006): `0001_love_log_schema.sql` (tables), `0002_love_log_functions.sql` (helpers + RPCs + derived reads), `0003_love_log_rls.sql` (row-level security), `0004_moderation_and_account_deletion.sql` (web admin moderation + account deletion), `0005_photo_storage.sql` (photo bucket + storage rules + purge queue), `0006_schedule_photo_purge.sql` (hourly cleanup job), `0007_schema_gaps.sql` (private ideas, search/handle RPCs, `apple_tokens`, one-active-couple guard, photo consent). `20261203000100_review_status.sql` (0008: `reviewed_by`). Edge Function: `supabase/functions/purge-photos/index.ts`. Tested end-to-end on Postgres 16 + PostGIS with stubbed Supabase `auth` and `storage` schemas.
+Migrations live in `supabase/migrations/` (timestamped; referred to below as 0001–0006): `0001_love_log_schema.sql` (tables), `0002_love_log_functions.sql` (helpers + RPCs + derived reads), `0003_love_log_rls.sql` (row-level security), `0004_moderation_and_account_deletion.sql` (web admin moderation + account deletion), `0005_photo_storage.sql` (photo bucket + storage rules + purge queue), `0006_schedule_photo_purge.sql` (hourly cleanup job), `0007_schema_gaps.sql` (private ideas, search/handle RPCs, `apple_tokens`, one-active-couple guard, photo consent). `20261203000100_review_status.sql` (0008: `reviewed_by`). `20261205000100_claim_offer.sql` (claim offers; cancelling or declining a claim request). Edge Function: `supabase/functions/purge-photos/index.ts`. Tested end-to-end on Postgres 16 + PostGIS with stubbed Supabase `auth` and `storage` schemas.
 
 ## ERD
 
@@ -75,6 +75,7 @@ erDiagram
 | Solo-first | `ideas.couple_id` nullable; solo ideas visible only to creator |
 | Partner on this phone | placeholder `profiles` row (`managed_by`); `add_offline_partner()`; manager can write reviews as them (`entered_by_id` records the phone) |
 | Partner joins later, picks up where they left off | `send_pair_request(to, claims_placeholder)` → `respond_pair_request()` merges placeholder into the real profile; same couple id kept |
+| …or asks first (claim offer) | `send_pair_request(to)` to someone whose partner is on their phone stores a claim on that profile; the manager confirms with `respond_pair_request(…, confirm_offer => true)` and the phone profile merges into the sender, same couple id. Without the confirmation the accept is refused as `already paired`. Declining changes nothing; claiming a profile closes every other request pointing at it |
 | Partners never share a color | `palette_colors` lookup (add rows for new colors); `set_my_color()` swaps on conflict; accept resolves clashes (accepter switches by default) |
 | One active partner at a time | RPC checks + unique index on open pairs |
 | Unpair = read-only archive | `end_couple()` sets `ended`; RLS reads ended couples, writes only accepted |

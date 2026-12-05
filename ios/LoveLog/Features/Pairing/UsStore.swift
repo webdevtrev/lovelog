@@ -5,8 +5,17 @@ struct PairRequest: Identifiable, Equatable, Sendable {
     var couple: Couple
     /// The other person in the request.
     var other: Profile
+    /// They have been logging dates with me on their phone: accepting makes that profile mine.
+    var isClaim = false
+    /// The partner on *my* phone that they're asking to become. Accepting needs me to confirm it's them.
+    var offer: Profile?
     var id: UUID { couple.id }
-    var isClaim: Bool { couple.claimsPlaceholderId != nil }
+}
+
+/// A request that didn't go out, shown next to the Send button that was tapped.
+struct SendFailure: Equatable, Sendable {
+    var recipient: UUID
+    var message: String
 }
 
 struct UsState: Equatable, Sendable {
@@ -22,8 +31,9 @@ final class UsStore {
     private(set) var state: Loadable<UsState> = .idle
     private(set) var isWorking = false
     private(set) var message: String?
+    private(set) var sendFailure: SendFailure?
 
-    func clearMessage() { message = nil }
+    func clearMessage() { message = nil; sendFailure = nil }
 
     func load(session: SessionStore) async {
         guard let me = session.profile?.id else { return }
@@ -31,10 +41,20 @@ final class UsStore {
         do {
             let couples = try await session.apis.pairing.myCouples()
             let pending = couples.filter { $0.status == .pending && ($0.inviterId == me || $0.invitedId == me) }
-            let ids = pending.map { $0.partnerId(of: me) }
+            // A claim names a phone profile. If it appears in my own couples it's mine (they're offering to be
+            // that person, while it's still my partner); otherwise it's theirs and they're claiming me.
+            func myCouple(with placeholder: UUID) -> Couple? {
+                couples.first { $0.status != .pending && ($0.inviterId == placeholder || $0.invitedId == placeholder) }
+            }
+            let offered = pending.compactMap(\.claimsPlaceholderId).filter { myCouple(with: $0)?.status == .accepted }
+            let ids = pending.map { $0.partnerId(of: me) } + offered
             let people = ids.isEmpty ? [] : try await session.apis.profiles.profiles(ids: ids)
-            let requests = pending.compactMap { couple in
-                people.first { $0.id == couple.partnerId(of: me) }.map { PairRequest(couple: couple, other: $0) }
+            let requests = pending.compactMap { couple -> PairRequest? in
+                guard let other = people.first(where: { $0.id == couple.partnerId(of: me) }) else { return nil }
+                let claim = couple.claimsPlaceholderId
+                return PairRequest(couple: couple, other: other,
+                                   isClaim: claim.map { myCouple(with: $0) == nil } ?? false,
+                                   offer: couple.invitedId == me ? people.first { $0.id == claim && offered.contains($0.id) } : nil)
             }
             var next = UsState(incoming: requests.filter { $0.couple.invitedId == me },
                                outgoing: requests.filter { $0.couple.inviterId == me })
@@ -52,8 +72,8 @@ final class UsStore {
         await load(session: session)
     }
 
-    func send(to id: UUID, claiming placeholder: UUID? = nil, session: SessionStore) async -> Bool {
-        await act(session) { try await session.apis.pairing.sendRequest(to: id, claims: placeholder) }
+    func send(to id: UUID, handle: String? = nil, claiming placeholder: UUID? = nil, session: SessionStore) async -> Bool {
+        await act(session, recipient: (id, handle)) { try await session.apis.pairing.sendRequest(to: id, claims: placeholder) }
     }
 
     func cancel(_ request: PairRequest, session: SessionStore) async -> Bool {
@@ -61,7 +81,10 @@ final class UsStore {
     }
 
     func respond(_ request: PairRequest, accept: Bool, keepMyColor: Bool = false, session: SessionStore) async -> Bool {
-        await act(session) { try await session.apis.pairing.respond(to: request.id, accept: accept, keepMyColor: keepMyColor) }
+        await act(session) {
+            try await session.apis.pairing.respond(to: request.id, accept: accept, keepMyColor: keepMyColor,
+                                                   confirmOffer: accept && request.offer != nil)
+        }
     }
 
     /// The partner gets the color I don't have, unless I swap.
@@ -97,10 +120,11 @@ final class UsStore {
         }
     }
 
-    private func act(_ session: SessionStore, _ operation: () async throws -> Void) async -> Bool {
+    private func act(_ session: SessionStore, recipient: (id: UUID, handle: String?)? = nil,
+                     _ operation: () async throws -> Void) async -> Bool {
         guard !isWorking else { return false }
         isWorking = true
-        message = nil
+        clearMessage()
         defer { isWorking = false }
         do {
             try await operation()
@@ -108,7 +132,9 @@ final class UsStore {
             await refresh(session: session)
             return true
         } catch {
-            message = PairingText.message(AppError(error))
+            let text = PairingText.message(AppError(error), handle: recipient?.handle)
+            message = text
+            sendFailure = recipient.map { SendFailure(recipient: $0.id, message: text) }
             await refresh(session: session)         // the request may have changed under us
             return false
         }
