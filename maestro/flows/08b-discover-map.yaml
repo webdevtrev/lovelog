@@ -1,0 +1,73 @@
+# Discover map (#14): a card on the map opens the date on top of it, and Back returns to the map.
+# Needs a fresh `supabase db reset`.
+appId: webdevtrev.Lovelog
+---
+- setLocation:
+    latitude: 45.5152
+    longitude: -122.6784
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: riley
+- extendedWaitUntil:
+    visible: ".*Sunset hike.*"
+    timeout: 20000
+- tapOn:
+    id: discover-map
+- runFlow:
+    when:
+      visible: "Allow While Using App"
+    commands:
+      - tapOn: "Allow While Using App"
+- extendedWaitUntil:
+    visible:
+      id: "map-card-.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 8000
+# Move the map, so "Back keeps my place" is visible in the two screenshots.
+- swipe:
+    start: 50%, 35%
+    end: 80%, 50%
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: map-before
+- tapOn:
+    id: "map-card-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: community-add
+    timeout: 10000
+- assertNotVisible:
+    id: map-search-area
+- takeScreenshot: map-card-detail
+- tapOn:
+    point: 8%, 9%
+- extendedWaitUntil:
+    visible:
+      id: map-search-area
+    timeout: 10000
+- assertNotVisible:
+    id: community-add
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: map-after
+# The list still opens its cards.
+- tapOn:
+    point: 8%, 9%
+- extendedWaitUntil:
+    visible:
+      id: discover-map
+    timeout: 10000
+- tapOn: "Sunset hike.*"
+- extendedWaitUntil:
+    visible:
+      id: community-add
+    timeout: 10000
+- tapOn:
+    point: 8%, 9%
+- extendedWaitUntil:
+    visible:
+      id: discover-map
+    timeout: 10000
