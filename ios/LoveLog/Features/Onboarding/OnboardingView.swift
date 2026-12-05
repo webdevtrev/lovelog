@@ -88,8 +88,8 @@ private struct NameStep: View {
     var body: some View {
         StepFrame(number: 1, title: "What should we call you?", subtitle: "This is how your partner will see you.") {
             VStack(alignment: .leading, spacing: Spacing.s) {
-                FieldLabel(text: "Name")
-                TextField("Your name", text: $store.name)
+                FieldLabel(text: "First name")
+                TextField("Your first name", text: $store.name)
                     .textContentType(.givenName).submitLabel(.next).focused($focus, equals: .name)
                     .onSubmit { focus = .handle }
                     .onChange(of: store.name) { store.nameChanged() }

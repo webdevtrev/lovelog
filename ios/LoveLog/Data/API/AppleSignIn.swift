@@ -28,6 +28,20 @@ enum AppleNonce {
     }
 }
 
+/// The name Apple gave on first sign-in. Love Log only ever asks for a first name.
+struct AppleName: Sendable, Equatable {
+    var given: String?
+    var full: String?
+
+    /// The given name; for accounts that only kept the full one, its first word (imperfect for some names, but
+    /// the field stays editable). Empty when there's neither. Capped at what `profiles.name` holds.
+    var firstName: String {
+        let given = (given ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let first = given.isEmpty ? (full ?? "").split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" : given
+        return String(first.prefix(50))
+    }
+}
+
 /// What a successful Apple authorization gives the app.
 struct AppleCredential: Sendable {
     let idToken: String
@@ -35,11 +49,14 @@ struct AppleCredential: Sendable {
     let authorizationCode: String?
     /// Apple sends the name only on the very first authorization for this app, so it must be saved then.
     let fullName: String?
+    /// Kept apart from `fullName`: once formatted into one string the split can't be recovered.
+    let givenName: String?
 
-    init(idToken: String, authorizationCode: String?, fullName: String?) {
+    init(idToken: String, authorizationCode: String?, fullName: String?, givenName: String?) {
         self.idToken = idToken
         self.authorizationCode = authorizationCode
         self.fullName = fullName
+        self.givenName = givenName
     }
 
     init?(_ credential: ASAuthorizationAppleIDCredential) {
@@ -51,7 +68,8 @@ struct AppleCredential: Sendable {
         self.init(
             idToken: idToken,
             authorizationCode: credential.authorizationCode.flatMap { String(data: $0, encoding: .utf8) },
-            fullName: name
+            fullName: name,
+            givenName: credential.fullName?.givenName.flatMap { $0.isEmpty ? nil : $0 }
         )
     }
 }
