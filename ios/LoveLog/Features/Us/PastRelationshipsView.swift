@@ -30,6 +30,13 @@ final class PastRelationshipsStore {
         }
     }
 
+    /// What the top of an archive says. Never promises anything about a partner whose account is gone.
+    static func note(_ partner: Profile) -> String {
+        if partner.deletedAt != nil { return "Read-only. \(partner.name)'s account has been deleted. These memories stay with you." }
+        if partner.isPhoneOnly { return "Read-only. \(partner.name) was on this phone." }
+        return "Read-only. \(partner.name) sees the same archive. Pair again and it all reopens."
+    }
+
     static func span(_ couple: Couple) -> String {
         let style = Date.FormatStyle.dateTime.month(.abbreviated).year()
         let from = (couple.respondedAt ?? couple.createdAt).formatted(style)
@@ -106,8 +113,7 @@ struct ArchiveView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: Spacing.s) {
                 Text("Archive").font(AppFont.display).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
-                Label("Read-only. \(entry.partner.name) \(entry.partner.isPhoneOnly ? "was on this phone." : "sees the same archive. Pair again and it all reopens.")",
-                      systemImage: "lock")
+                Label(PastRelationshipsStore.note(entry.partner), systemImage: "lock")
                     .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                     .padding(Spacing.m).frame(maxWidth: .infinity, alignment: .leading)
                     .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))

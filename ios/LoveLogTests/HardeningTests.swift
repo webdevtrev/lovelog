@@ -71,3 +71,16 @@ struct OfflineMutationTests {
         if case .failed = feed.state {} else { Issue.record("expected an error state with a retry") }
     }
 }
+
+@MainActor
+struct ArchiveNoteTests {
+    @Test func aDeletedPartnerIsNotSaidToSeeOrReopenAnything() {
+        var partner = Profile(id: UUID(), authUserId: UUID(), managedBy: nil, name: "Sam", handle: "sam", color: "teal",
+                              onboardingStep: .done, archived: false, deletedAt: nil, suspendedAt: nil, createdAt: .now, updatedAt: .now)
+        #expect(PastRelationshipsStore.note(partner).contains("Pair again"))
+        partner.authUserId = nil
+        partner.deletedAt = .now
+        let note = PastRelationshipsStore.note(partner)
+        #expect(note.contains("deleted") && !note.contains("Pair again") && !note.contains("sees"))
+    }
+}
