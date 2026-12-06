@@ -14,7 +14,7 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
     # The version people see. Bump by hand at a release (docs/releasing.md); the build number is stamped per build.
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO   # the stamp script reads git
   # Community (Discover + Publish) ships only once the admin queue and a support contact exist.
