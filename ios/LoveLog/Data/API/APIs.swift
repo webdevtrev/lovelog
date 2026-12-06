@@ -322,10 +322,12 @@ struct ReviewsAPI: Sendable {
         try await client.perform { _ = try await client.from("review_photos").delete().eq("id", value: id.uuidString).execute() }
     }
 
-    /// Lets my partner include this photo when they publish the memory.
+    /// Lets my partner include this photo when they publish the memory (or takes it back). Only the author can:
+    /// a row the database won't change comes back empty, which throws.
     func setShareable(photoId: UUID, _ shareable: Bool) async throws {
         try await client.perform {
-            _ = try await client.from("review_photos").update(["shareable": shareable]).eq("id", value: photoId.uuidString).execute()
+            _ = try await client.from("review_photos").update(["shareable": shareable])
+                .eq("id", value: photoId.uuidString).select("id").single().execute()
         }
     }
 }

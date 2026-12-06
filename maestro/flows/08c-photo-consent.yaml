@@ -1,0 +1,50 @@
+# Flow 8c: allow your partner to share one of your photos, then take it back.
+# Seed: Jordan's photo on "Sunset hike at Powell Butte" is not shareable; Sam can read it as a partner.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Memories"
+    timeout: 15000
+- tapOn: "Memories"
+- extendedWaitUntil:
+    visible: ".*Sunset hike.*"
+    timeout: 10000
+- tapOn: ".*Sunset hike.*"
+- extendedWaitUntil:
+    visible:
+      id: memory-photo-0
+    timeout: 10000
+- tapOn:
+    id: memory-photo-0
+# Photos aren't ordered by author: swipe on if this one is Sam's.
+- runFlow:
+    when:
+      notVisible:
+        id: photo-share-toggle
+    commands:
+      - swipe:
+          direction: LEFT
+- extendedWaitUntil:
+    visible:
+      id: photo-share-toggle
+    timeout: 5000
+- takeScreenshot: consent-off
+- tapOn:
+    id: photo-share-toggle
+    point: 90%,30%
+- waitForAnimationToEnd
+- takeScreenshot: consent-on
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: sam, DO: assertShareable, ARG: "30000000-0000-4000-8000-000000000001:true" }
+- tapOn:
+    id: photo-share-toggle
+    point: 90%,30%
+- waitForAnimationToEnd
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: sam, DO: assertShareable, ARG: "30000000-0000-4000-8000-000000000001:false" }

@@ -22,7 +22,7 @@ struct PublishView: View {
                             ForEach(Array(memory.photos.enumerated()), id: \.element.id) { index, photo in tile(photo, index: index) }
                         }
                         if memory.photos.contains(where: { !allowed($0) }) {
-                            Text("Locked photos belong to \(session.partner?.name ?? "your partner"), who hasn't cleared them for sharing.")
+                            Text("Locked photos belong to \(session.partner?.name ?? "your partner"), who hasn't cleared them for sharing. They can allow each one from the photo's full-screen view.")
                                 .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                         }
                     }
