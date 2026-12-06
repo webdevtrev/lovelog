@@ -4,12 +4,13 @@ What changed in each build, newest first. The beta runs on `1.0.0` builds (`1.0.
 Each entry says what a person using the app would notice. Add to **Unreleased** in the PR that changes it, and move it under a
 version heading when you cut that version. The date is the day the version was tagged.
 
-Items marked **(local builds only)** are behind the community flag, which is off in every Release build until moderation and a
-support contact exist (P8.3), so TestFlight builds don't show them yet.
+Items marked **(community)** are behind the community flag. It is on in Debug builds and in the TestFlight (Release-Dev) build, and off
+in Release-Prod until moderation and a support contact exist (P8.3).
 
 ## Unreleased
 
 ### Added
+- **(community)** Discover, Publish and the photo permission switch are now in the TestFlight build, not only local builds.
 - Past relationships: after unpairing, the shared history is hidden from Memories and opens from Us → Account → Past relationships, read-only, for both people. Pairing again reopens it. *(PR #33, not merged yet)*
 
 ## 1.0.0 — beta builds (builds 1 and 2 were uploaded before this log; not tagged yet)
@@ -28,8 +29,8 @@ The first version of the couple loop: plan a date, live it, both review it indep
 - **Relationship dates:** dating since, engaged, married.
 - **Unpairing** keeps your shared history; nothing is split or copied.
 - **Us tab:** edit your name, handle and color, an About screen with the version and build, and **Delete account** (also revokes the Sign in with Apple token and clears local data).
-- **Sharing with the community (local builds only):** publish a lived date with the photos you pick, browse Discover as a list or map sorted by nearest, add someone else's date to your plans, report it, block the person, and unpublish at any time.
-- **Photo permission (local builds only):** on your own photos in a couple's memory, "Let {partner} share this photo" in the full-screen viewer (off by default, and turning it off also removes it from a published date). **Change photos** on a published date, and it keeps its original published time.
+- **Sharing with the community (community):** publish a lived date with the photos you pick, browse Discover as a list or map sorted by nearest, add someone else's date to your plans, report it, block the person, and unpublish at any time.
+- **Photo permission (community):** on your own photos in a couple's memory, "Let {partner} share this photo" in the full-screen viewer (off by default, and turning it off also removes it from a published date). **Change photos** on a published date, and it keeps its original published time.
 - **Version and build number** on About (Us → About): `1.0.0 (build)`, the commit, and which backend the build talks to. Tap to copy for a bug report.
 
 ### Fixed

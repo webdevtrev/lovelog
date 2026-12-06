@@ -87,7 +87,7 @@ Follow `docs/apple-signin.md`.
 ## 6e. From Phase 8 (2026-12-03)
 
 - [ ] **P8.3 is only partly done:** text contrast is open (below) and widget VoiceOver labels wait for Phase 7. The `LoveLog-Audit` scheme passes because its filter only fails on unlabeled or too-small controls, not contrast.
-- [ ] Community is on only in Debug builds. Release builds (including a Dev-scheme TestFlight archive) leave Discover and Publish out until the admin site exists. To profile Discover for P8.4 (profiling uses Release-Dev), flip `COMMUNITY_ENABLED` for Release-Dev in `ios/project.yml` temporarily.
+- [x] Community is on in Debug and in Release-Dev (the Dev-scheme TestFlight archive, 2026-12-06), so you can try Discover and Publish on a phone. Release-Prod stays off until the admin site exists.
 - [ ] **Text contrast of clay rose.** Text buttons in rose on the paper background come out about 4.1:1; WCAG asks 4.5:1 for normal-size text. Fixing it means darkening rose (or not using it for small text): your design call. Xcode's audit also flags disabled Save buttons (exempt) and rows sitting under the tab bar (false alarms), and a clipped "New idea" title and Title field at large audit sizes worth a look on a device.
 - [ ] **P8.4 performance** (device only): Instruments on Memories and Discover scrolling, cold start under 1.5 s on an iPhone 12. Lists now decode smaller thumbnails.
 - [ ] **P8.5:** the icon, launch background and name are in; the trademark check on "Love Log" is still yours.
@@ -106,7 +106,7 @@ Follow `docs/apple-signin.md`.
 
 ## 7. Before any release
 
-- [ ] **Community is blocked on the admin site (Phase 6, deferred).** The plan ships Discover and Publish only with report, block, the admin queue and a support contact all working. Until then they stay off in every Release build (`COMMUNITY_ENABLED = NO`).
+- [ ] **Community is blocked on the admin site (Phase 6, deferred).** The plan ships Discover and Publish only with report, block, the admin queue and a support contact all working. Until then they stay off in Release-Prod (`COMMUNITY_ENABLED = NO`); Release-Dev, used only for your own TestFlight testing against hosted dev, has them on. **Do not invite outside testers on a Release-Dev build while it has no admin queue or support email.**
 - [ ] Create the prod Supabase project, push the migrations after reading them, repeat the Vault secrets, Apple provider and Edge Function deploys there, and fill in `Prod.xcconfig`.
 - [ ] Real-device testing (Sign in with Apple, photos, VoiceOver, Dynamic Type XL, airplane mode, small screen).
 - [ ] Never ship the debug `-uiTestUser` sign-in. It is compiled out of Release builds; check that once on a Release archive.
