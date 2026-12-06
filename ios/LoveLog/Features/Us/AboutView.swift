@@ -4,14 +4,27 @@ import SwiftUI
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
 
-    private var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "" }
+    private let build = BuildInfo.current
+    @State private var copied = false
 
     var body: some View {
         VStack(spacing: 0) {
             SheetHeader(title: "About", cancelTitle: "Done", onCancel: { dismiss() }, id: "about")
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.s) {
-                    Text("Love Log \(version)").font(AppFont.cardTitle).foregroundStyle(Palette.ink)
+                    Text("Love Log \(build.versionLine)").font(AppFont.cardTitle).foregroundStyle(Palette.ink)
+                        .accessibilityIdentifier("about-version")
+                    Button {
+                        UIPasteboard.general.string = build.summary
+                        copied = true
+                    } label: {
+                        Text(copied ? "Copied" : [build.detailLine, build.backendLine].compactMap { $0 }.joined(separator: " · "))
+                            .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: Hit.minimum, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Build details. Double tap to copy.")
+                    .accessibilityIdentifier("about-build")
                     Text("Plan dates, live them, and keep the memories, on your own or with a partner.")
                         .font(AppFont.body).foregroundStyle(Palette.inkSoft)
                     FieldLabel(text: "Support").padding(.top, Spacing.s)

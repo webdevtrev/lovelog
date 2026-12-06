@@ -15,6 +15,7 @@ Love Log is a native iOS app (SwiftUI, iOS 26+) on Supabase that helps couples, 
 | Sign in with Apple setup checklist | `docs/apple-signin.md` | Ask Trevor |
 | Moderation runbook | `docs/moderation.md` | Ask Trevor |
 | Supabase CLI commands and the test-user switcher (`scripts/dev/as.sh`) | `docs/dev-commands.md` | Ask Trevor |
+| Versions, build numbers and checking a TestFlight build | `docs/releasing.md` | Ask Trevor |
 | Task workflow command | `.claude/commands/task.md` (`/task <id>`) | Follow "How to work a task" below |
 
 Live versions (Trevor can open these; you can't): build plan https://claude.ai/artifact/NPh5pUKNivgqywq4BZFkXx, mockups https://claude.ai/artifact/YGdCnWPaVCd5hXNsfXdyMJ.

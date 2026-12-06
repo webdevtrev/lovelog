@@ -13,6 +13,10 @@ settings:
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    # The version people see. Bump by hand at a release (docs/releasing.md); the build number is stamped per build.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO   # the stamp script reads git
   # Community (Discover + Publish) ships only once the admin queue and a support contact exist.
   configs:
     Debug-Dev:
@@ -54,6 +58,10 @@ targets:
       - package: Nuke
         product: NukeUI
       # The widget target is only a placeholder, so it isn't embedded. Add `- target: LoveLogWidgets` in Phase 7.
+    postBuildScripts:
+      - name: Stamp build number
+        script: '"${SRCROOT}/scripts/stamp_version.sh"'
+        basedOnDependencyAnalysis: false
     entitlements:
       path: LoveLog/LoveLog.entitlements
       properties:
@@ -63,6 +71,8 @@ targets:
       path: LoveLog/Info.plist
       properties:
         CFBundleDisplayName: Love Log
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false      # standard HTTPS only
         UILaunchScreen:
           UIColorName: LaunchBackground

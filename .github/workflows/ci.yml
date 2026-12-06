@@ -29,6 +29,8 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the build number is the commit count, so it needs the whole history
       - name: Tools
         run: brew install xcodegen
       - name: Dev config
@@ -45,3 +47,14 @@ jobs:
         run: |
           xcodebuild test -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+      - name: Release build carries its version
+        # The build number, commit and version the About screen and TestFlight show must be stamped in.
+        run: |
+          xcodebuild build -project ios/LoveLog.xcodeproj -scheme LoveLog-Dev -configuration Release-Dev \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build/rel
+          plist=build/rel/Build/Products/Release-Dev-iphonesimulator/LoveLog.app/Info.plist
+          for key in CFBundleShortVersionString CFBundleVersion LoveLogGitCommit; do
+            value=$(/usr/libexec/PlistBuddy -c "Print :$key" "$plist"); echo "$key=$value"
+            case "$value" in ''|unknown|'$('*) echo "::error::$key was not stamped"; exit 1;; esac
+          done
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")" != 1 ] || { echo "::error::build number is still 1"; exit 1; }
