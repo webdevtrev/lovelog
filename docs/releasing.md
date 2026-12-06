@@ -11,6 +11,8 @@ Every build carries three things, and the About screen shows all of them (Us →
 About reads `Love Log 0.1.0 (412)`, then `Release · abc1234`, then the backend (`local stack`, or the hosted host). Tap that line to copy
 `Love Log 0.1.0 (412) · Release · abc1234 · <backend>` into a bug report. TestFlight shows the same version and build number.
 
+Each PR that changes what a person sees adds a line to **Unreleased** in `CHANGELOG.md`.
+
 ## What would this checkout build?
 
 ```sh
@@ -31,7 +33,7 @@ scripts/dev/version.sh
 
 - **Upload from `main` only.** The build number is the commit count, which only increases along `main`. A build from an older branch could have a lower number than one TestFlight already has, and TestFlight rejects it.
 - **Same version, new build:** just upload again. Every commit has its own build number.
-- **New version:** edit `MARKETING_VERSION` in `ios/project.yml` (and nothing else), commit `R.x: version 0.2.0`, then tag it:
+- **New version:** move the **Unreleased** entries in `CHANGELOG.md` under a `## 0.2.0 — <date>` heading, edit `MARKETING_VERSION` in `ios/project.yml`, commit `R.x: version 0.2.0`, then tag it. The changelog entry is also your TestFlight "What to test" text:
   ```sh
   git tag v0.2.0 && git push origin v0.2.0
   ```
