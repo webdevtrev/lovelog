@@ -49,6 +49,7 @@ struct PairingRuleTests {
 
     @Test func databaseMessagesBecomeFriendlyOnes() {
         #expect(PairingText.message(.conflict(message: "recipient already paired")).contains("already paired"))
+        #expect(PairingText.message(.conflict(message: "recipient already paired"), handle: "sam") == "@sam is already paired.")
         #expect(PairingText.message(.network).contains("offline"))
     }
 
@@ -154,6 +155,39 @@ struct PairingFlowTests {
         let moved = try await real.apis.reviews.reviews(ideaIds: [idea.id]).first { $0.authorId == real.profile?.id }
         #expect(moved?.body == "Loved the quiet room." && moved?.wasWrittenOnAnotherPhone == true)
         #expect(ReviewText.writtenOn(try #require(moved), session: real) == "Written on Riley's phone")
+    }
+
+    @Test func someoneCanAskToBeThePhonePartnerAndTheManagerConfirms() async throws {
+        let dana = try await newPerson("Dana"), morgan = try await newPerson("Morgan")
+        let us = UsStore()
+        #expect(await us.addOnThisPhone(name: "Mo", swapColors: false, session: dana))
+        let phone = try #require(dana.offlinePartner)
+        let couple = try #require(dana.couple?.id)
+
+        let sender = UsStore()
+        #expect(await sender.send(to: try #require(dana.profile?.id), session: morgan), "\(sender.message ?? "")")
+        let inbox = UsStore()
+        await inbox.load(session: dana)
+        let offer = try #require(inbox.state.value?.incoming.first)
+        #expect(offer.offer?.id == phone.id && !offer.isClaim)
+
+        #expect(await inbox.respond(offer, accept: true, session: dana), "\(inbox.message ?? "")")
+        await morgan.refresh()
+        #expect(dana.partner?.id == morgan.profile?.id && dana.offlinePartner == nil)
+        #expect(dana.couple?.id == couple && morgan.couple?.id == couple)
+        #expect(dana.profile?.color != morgan.profile?.color)
+    }
+
+    @Test func anOfferForARemovedPhonePartnerIsAnOrdinaryRequest() async throws {
+        let dana = try await newPerson("Dana"), sam = try await newPerson("Sam")
+        let us = UsStore()
+        #expect(await us.addOnThisPhone(name: "Mo", swapColors: false, session: dana))
+        #expect(await UsStore().send(to: try #require(dana.profile?.id), session: sam))
+        #expect(await us.endCouple(session: dana))
+        let request = try #require(us.state.value?.incoming.first)
+        #expect(request.offer == nil && !request.isClaim)
+        #expect(await us.respond(request, accept: true, session: dana), "\(us.message ?? "")")
+        #expect(dana.partner?.id == sam.profile?.id)
     }
 
     @Test func aPhonePartnersReviewIsHiddenUntilMineIsSaved() {

@@ -82,6 +82,7 @@ struct OnboardingStoreTests {
         #expect(couples.count == 1 && couples[0].status == .accepted)
         let partner = try await session.apis.profiles.profiles(ids: [couples[0].invitedId])
         #expect(partner.first?.color == "rose")             // the color Quinn didn't pick
+        #expect(session.couple?.id == couples[0].id)        // and the tabs open already knowing about them
     }
 
     @Test func prefillTakesOnlyTheFirstNameFromTheAccount() async throws {
@@ -169,14 +170,49 @@ struct OnboardingStoreTests {
         await store.continueFromName()
         await store.continueFromColor()
 
-        store.query = "casey"
-        for _ in 0..<30 where store.hits.isEmpty { try? await Task.sleep(for: .milliseconds(100)) }
-        #expect(store.hits.map(\.handle) == ["casey"])
-        store.selected = store.hits.first
-        await store.sendRequest()
+        let casey = try #require(try await session.apis.pairing.searchProfiles("casey").first)
+        await store.sendRequest(to: casey)
         #expect(store.outcome == .requested(name: "Casey"))
         let couples = try await session.apis.pairing.myCouples()
         #expect(couples.first?.status == .pending)
         try await session.apis.pairing.cancelRequest(couples[0].id)   // leave casey's inbox clean for other suites
+    }
+
+    private func onboardingAtPairStep(_ name: String) async throws -> (SessionStore, OnboardingStore, String) {
+        let (session, handle) = try await freshSession()
+        let store = OnboardingStore(session: session, profile: nil)
+        store.name = name; store.handle = handle; store.handleChanged()
+        await waitForHandle(store, .available)
+        await store.continueFromName()
+        await store.continueFromColor()
+        return (session, store, handle)
+    }
+
+    @Test func aRefusedRequestSaysWhyNextToThatPerson() async throws {
+        let (session, store, _) = try await onboardingAtPairStep("Wren")
+        let jordan = try #require(try await session.apis.pairing.searchProfiles("jordan").first)
+        await store.sendRequest(to: jordan)
+        #expect(store.outcome == nil)
+        #expect(store.pairing.sendFailure == SendFailure(recipient: jordan.id, message: "@jordan is already paired."))
+    }
+
+    @Test func aRequestWaitingDuringOnboardingCanBeAcceptedAndReachesTheTabsPaired() async throws {
+        let (session, store, handle) = try await onboardingAtPairStep("Newcomer")
+        let (host, hostStore, _) = try await onboardingAtPairStep("Host")
+        hostStore.skipPairing()
+        await hostStore.finish()
+        let us = UsStore()
+        #expect(await us.addOnThisPhone(name: "Morgan", swapColors: false, session: host))
+        let mine = try #require(try await host.apis.pairing.searchProfiles(handle).first)
+        #expect(await us.send(to: mine.id, claiming: host.offlinePartner?.id, session: host), "\(us.message ?? "")")
+
+        await store.loadRequests()
+        let request = try #require(store.incoming.first)
+        #expect(request.isClaim && request.offer == nil)
+        #expect(await store.pairing.respond(request, accept: true, session: session))
+        store.didPair(with: request.other.name)
+        await store.finish()
+        guard case .ready = session.phase else { Issue.record("expected ready, got \(session.phase)"); return }
+        #expect(session.partner?.name == "Host")
     }
 }

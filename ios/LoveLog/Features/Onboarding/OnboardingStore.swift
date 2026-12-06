@@ -8,6 +8,7 @@ enum HandleStatus: Equatable { case empty, invalid, checking, available, taken, 
 enum PairOutcome: Equatable {
     case skipped
     case requested(name: String)
+    case paired(name: String)
     case onThisPhone(name: String)
 }
 
@@ -24,14 +25,12 @@ final class OnboardingStore {
     var handle = ""
     var colorKey: String
     private(set) var handleStatus: HandleStatus = .empty
-    var query = "" { didSet { if query != oldValue { searchTask?.cancel(); searchTask = Task { await search() } } } }
-    private(set) var hits: [ProfileHit] = []
-    var selected: ProfileHit?
+    /// Requests in and out during the pair step: the same calls and messages as the Us tab.
+    let pairing = UsStore()
     var partnerName = ""
     private(set) var isWorking = false
     private(set) var error: AppError?
     private var handleTask: Task<Void, Never>?
-    private var searchTask: Task<Void, Never>?
     private var handleEdited = false
     private var lastSuggestion = ""
 
@@ -136,22 +135,17 @@ final class OnboardingStore {
 
     // MARK: Step 3: pair (three exits)
 
-    private func search() async {
-        let q = query.trimmingCharacters(in: .whitespaces)
-        selected = nil
-        guard q.count >= 2 else { hits = []; return }
-        try? await Task.sleep(for: .milliseconds(300))
-        guard !Task.isCancelled else { return }
-        hits = (try? await apis.pairing.searchProfiles(q)) ?? []
+    /// Someone may already have asked me. There's no push, so this runs on appear, pull and return.
+    func loadRequests() async { await pairing.load(session: session) }
+
+    var incoming: [PairRequest] { pairing.state.value?.incoming ?? [] }
+
+    func sendRequest(to hit: ProfileHit) async {
+        guard !isWorking else { return }
+        if await pairing.send(to: hit.id, handle: hit.handle, session: session) { outcome = .requested(name: hit.name) }
     }
 
-    func sendRequest() async {
-        guard let selected else { return }
-        await run {
-            try await self.apis.pairing.sendRequest(to: selected.id)
-            self.outcome = .requested(name: selected.name)
-        }
-    }
+    func didPair(with name: String) { outcome = .paired(name: name) }
 
     func addOnThisPhone() async {
         let trimmed = partnerName.trimmingCharacters(in: .whitespaces)
@@ -170,6 +164,7 @@ final class OnboardingStore {
         await run {
             let saved = try await self.apis.profiles.updateProfile(id: profile.id, onboardingStep: .done)
             self.session.adopt(saved)
+            await self.session.reloadProfile()      // loads the couple made during this step before the tabs show
         }
     }
 

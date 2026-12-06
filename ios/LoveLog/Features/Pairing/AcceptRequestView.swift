@@ -7,6 +7,8 @@ struct AcceptRequestView: View {
     @Environment(\.dismiss) private var dismiss
     let request: PairRequest
     let store: UsStore
+    /// Set during onboarding: it takes over once paired, so the confirmation and share steps are skipped.
+    var onPaired: (() -> Void)?
 
     @State private var keepMyColor = false
     /// Lived dates from the last time we were paired; nil if we never were.
@@ -40,12 +42,17 @@ struct AcceptRequestView: View {
     }
 
     private var title: String {
+        if let offer = request.offer { return "Is this \(offer.name)?" }
         if request.isClaim { return "\(request.other.name)'s been logging dates with you" }
         if pastDates != nil { return "You've paired with \(request.other.name) before" }
         return "Pair with \(request.other.name)?"
     }
 
     private var explanation: String {
+        if let offer = request.offer {
+            let who = request.other.handle.map { "\(request.other.name) (@\($0))" } ?? request.other.name
+            return "\(who) asked to pair. If that's \(offer.name), who's on this phone, accepting moves \(offer.name)'s reviews and your shared plans to their account. This can't be undone."
+        }
         if request.isClaim {
             return "Accept to pick up where you left off: your shared plans, memories, and the reviews you wrote on \(request.other.name)'s phone become yours."
         }
@@ -61,16 +68,19 @@ struct AcceptRequestView: View {
             ScrollView {
                 VStack(spacing: Spacing.m) {
                     rings
-                    Text(clash ? "You both picked \(colorName(request.other.color).lowercased())" : title)
+                    Text(clash && request.offer == nil ? "You both picked \(colorName(request.other.color).lowercased())" : title)
                         .font(AppFont.section).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("accept-title")
                     if clash {
-                        if request.isClaim || pastDates != nil { note(explanation) }
+                        if request.offer != nil || request.isClaim || pastDates != nil { note(explanation) }
                         note("Partners use one color each so you can tell whose is whose. You can swap later in Edit profile.")
                         colorChoice(keep: false)
                         colorChoice(keep: true)
                     } else {
                         note(explanation)
+                    }
+                    if let offer = request.offer {
+                        note("Not \(offer.name)? Decline. To pair with \(request.other.name) instead, remove \(offer.name) on the Us tab first.")
                     }
                     if let message = store.message {
                         Text(message).font(AppFont.caption).foregroundStyle(Palette.destructive)
@@ -80,10 +90,10 @@ struct AcceptRequestView: View {
                 .padding(Spacing.l)
             }
             VStack(spacing: Spacing.xs) {
-                AppButton(title: request.isClaim ? "Accept & sync" : pastDates != nil ? "Pair again" : "Accept & pair",
-                          fullWidth: true, id: "accept-confirm") {
+                AppButton(title: confirmTitle, fullWidth: true, id: "accept-confirm") {
                     Task {
-                        if await store.respond(request, accept: true, keepMyColor: keepMyColor, session: session) { step = .paired }
+                        guard await store.respond(request, accept: true, keepMyColor: keepMyColor, session: session) else { return }
+                        if let onPaired { onPaired(); dismiss() } else { step = .paired }
                     }
                 }
                 AppButton(title: "Decline", kind: .text, fullWidth: true, id: "accept-decline") {
@@ -93,6 +103,12 @@ struct AcceptRequestView: View {
             .disabled(store.isWorking)
             .padding(Spacing.m)
         }
+    }
+
+    private var confirmTitle: String {
+        if request.offer != nil { return "Yes, accept & sync" }
+        if request.isClaim { return "Accept & sync" }
+        return pastDates != nil ? "Pair again" : "Accept & pair"
     }
 
     private var paired: some View {
@@ -152,5 +168,30 @@ struct AcceptRequestView: View {
     private func color(_ key: String?) -> PersonColor { PersonColor.named(key ?? "", palette: session.palette) }
     private func colorName(_ key: String) -> String {
         session.palette.first { $0.key == key }?.label ?? (key == "rose" ? "Clay rose" : "Harbor teal")
+    }
+}
+
+/// Who is asking, at the top of an incoming request card (Us tab and onboarding).
+struct IncomingRequestSummary: View {
+    @Environment(SessionStore.self) private var session
+    let request: PairRequest
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(spacing: Spacing.s) {
+                InitialCircle(name: request.other.name, color: PersonColor.named(request.other.color, palette: session.palette))
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("\(request.other.name) wants to pair").font(AppFont.label).foregroundStyle(Palette.ink)
+                    if let handle = request.other.handle { Text("@\(handle)").font(AppFont.caption).foregroundStyle(Palette.inkSoft) }
+                }
+                Spacer(minLength: 0)
+            }
+            .accessibilityElement(children: .combine)
+            if let offer = request.offer {
+                Text("Is this the \(offer.name) on your phone? Nothing moves unless you say so.")
+                    .font(AppFont.caption).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("request-offer")
+            }
+        }
     }
 }

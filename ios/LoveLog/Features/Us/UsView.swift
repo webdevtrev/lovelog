@@ -28,6 +28,9 @@ struct UsView: View {
     }
 
     private var requests: UsState { store.state.value ?? UsState() }
+    private var showsPairCard: Bool {
+        session.couple == nil && requests.incoming.isEmpty && requests.outgoing.isEmpty && store.state.value != nil
+    }
 
     var body: some View {
         NavigationStack {
@@ -41,9 +44,11 @@ struct UsView: View {
                     }
                     ForEach(requests.incoming) { incomingCard($0) }
                     ForEach(requests.outgoing) { outgoingCard($0) }
-                    if session.couple == nil && requests.incoming.isEmpty && requests.outgoing.isEmpty && store.state.value != nil { pairCard }
-                    if let partner = session.offlinePartner, requests.outgoing.isEmpty { claimCard(partner) }
-                    if let message = store.message, sheet == nil {
+                    if showsPairCard { pairCard }
+                    // An offer to be the partner on this phone already is the way to hand them over.
+                    if let partner = session.offlinePartner, requests.outgoing.isEmpty,
+                       !requests.incoming.contains(where: { $0.offer?.id == partner.id }) { claimCard(partner) }
+                    if let message = store.message, sheet == nil, !(showsPairCard && store.sendFailure != nil) {
                         Text(message).font(AppFont.caption).foregroundStyle(Palette.destructive).accessibilityIdentifier("us-message")
                     }
                     account
@@ -143,9 +148,9 @@ struct UsView: View {
 
     private func incomingCard(_ request: PairRequest) -> some View {
         card {
-            person(request.other, title: "\(request.other.name) wants to pair")
+            IncomingRequestSummary(request: request)
             HStack(spacing: Spacing.xs) {
-                AppButton(title: "Accept", fullWidth: true, id: "us-accept") { sheet = .accept(request) }
+                AppButton(title: request.offer == nil ? "Accept" : "Review", fullWidth: true, id: "us-accept") { sheet = .accept(request) }
                 AppButton(title: "Decline", kind: .secondary, fullWidth: true, id: "us-decline") {
                     Task { _ = await store.respond(request, accept: false, session: session) }
                 }
@@ -170,7 +175,9 @@ struct UsView: View {
             Text("Pair with your partner").font(AppFont.cardTitle).foregroundStyle(Palette.ink)
             Text("Everything you've saved stays yours. Pairing just adds a shared list and independent reviews.")
                 .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
-            PartnerSearchField(isSending: store.isWorking) { hit in Task { _ = await store.send(to: hit.id, session: session) } }
+            PartnerSearchField(isSending: store.isWorking, failure: store.sendFailure) { hit in
+                Task { _ = await store.send(to: hit.id, handle: hit.handle, session: session) }
+            }
             Text("Partner not on Love Log?").font(AppFont.caption).foregroundStyle(Palette.inkSoft).frame(maxWidth: .infinity)
             AppButton(title: "Add them on this phone", kind: .secondary, fullWidth: true, id: "us-add-on-phone") { sheet = .addOnPhone }
         }
