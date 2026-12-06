@@ -32,9 +32,20 @@ struct RemotePhoto: View {
 
 /// Full screen, swipe between photos, pinch or double-tap to zoom.
 struct PhotoViewer: View {
+    @Environment(SessionStore.self) private var session
+    @Environment(\.dismiss) private var dismiss
     let photos: [MemoryPhoto]
     @State var index: Int
-    @Environment(\.dismiss) private var dismiss
+    /// Set where my partner could publish these photos.
+    var consent: PhotoConsentStore?
+    var partnerName = "your partner"
+
+    init(photos: [MemoryPhoto], index: Int, consent: PhotoConsentStore? = nil, partnerName: String = "your partner") {
+        self.photos = photos
+        _index = State(initialValue: index)
+        self.consent = consent
+        self.partnerName = partnerName
+    }
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -54,6 +65,29 @@ struct PhotoViewer: View {
             .padding(Spacing.m)
             .accessibilityLabel("Close")
             .accessibilityIdentifier("photo-viewer-close")
+        }
+        .overlay(alignment: .bottom) { consentBar }
+    }
+
+    @ViewBuilder private var consentBar: some View {
+        if let consent, photos.indices.contains(index), consent.canEdit(photos[index]) {
+            let photo = photos[index]
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Toggle(isOn: Binding(get: { consent.allowed.contains(photo.id) },
+                                     set: { value in Task { await consent.set(photo, to: value, session: session) } })) {
+                    Text("Let \(partnerName) share this photo").font(AppFont.label).foregroundStyle(.white)
+                }
+                .tint(session.personColor.color)
+                .disabled(consent.isWorking)
+                .accessibilityLabel("Let \(partnerName) share this photo")
+                .accessibilityIdentifier("photo-share-toggle")
+                Text(consent.message ?? "Only matters if \(partnerName) publishes this date. Turning it off removes it from a published date.")
+                    .font(AppFont.caption).foregroundStyle(.white.opacity(0.8))
+                    .accessibilityIdentifier("photo-share-note")
+            }
+            .padding(Spacing.m)
+            .background(.black.opacity(0.9), in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            .padding(Spacing.m)
         }
     }
 }

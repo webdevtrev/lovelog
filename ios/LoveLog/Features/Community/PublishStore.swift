@@ -15,6 +15,18 @@ final class PublishStore {
     /// Mine are ticked to start. A partner's photos are always an opt-in.
     func preselect(_ photos: [MemoryPhoto], me: UUID?) { picked = Set(photos.filter { $0.authorId == me }.map(\.id)) }
 
+    /// Editing a published date: tick what is published now, so saving changes only what the person changes.
+    func preselectPublished(_ idea: Idea, photos: [MemoryPhoto], session: SessionStore) async {
+        guard let rows = try? await session.apis.community.sharedPhotos(ideaIds: [idea.id]) else { return }
+        let published = Set(rows.compactMap { $0.reviewPhotos?.id })
+        picked = Self.published(published, among: photos, me: session.profile?.id, phonePartner: session.offlinePartner?.id)
+    }
+
+    /// The published photos that can still be kept: one that is no longer cleared drops out.
+    static func published(_ ids: Set<UUID>, among photos: [MemoryPhoto], me: UUID?, phonePartner: UUID?) -> Set<UUID> {
+        Set(photos.filter { ids.contains($0.id) && canPick($0, me: me, phonePartner: phonePartner) }.map(\.id))
+    }
+
     /// A real partner's photo needs their permission; mine and the partner-on-this-phone's don't.
     static func canPick(_ photo: MemoryPhoto, me: UUID?, phonePartner: UUID?) -> Bool {
         photo.authorId == me || photo.authorId == phonePartner || photo.shareable

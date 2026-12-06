@@ -96,6 +96,18 @@ select lives_ok($$select public.publish_idea(tests.u(101))$$, 'publish another w
 select tests.as_owner();
 select is((select shared_by from public.ideas where id = tests.u(100)), tests.u(1), 'it records who shared it');
 
+-- changing the photos of a published date keeps when (and by whom) it was published
+update public.ideas set shared_at = now() - interval '5 days' where id = tests.u(100);
+select tests.as_user(tests.u(1));
+select lives_ok($$select public.publish_idea(tests.u(100), '{}')$$, 'photos can be changed on a published date');
+select tests.as_owner();
+select is((select shared_at from public.ideas where id = tests.u(100)), now() - interval '5 days', 'the published time is kept');
+select is((select shared_by from public.ideas where id = tests.u(100)), tests.u(1), 'and so is who shared it');
+select is((select count(*) from public.idea_shared_photos where idea_id = tests.u(100)), 0::bigint, 'the photo list was replaced');
+select tests.as_user(tests.u(1));
+select lives_ok($$select public.publish_idea(tests.u(100), array[tests.u(300)])$$, 'and put back');
+select tests.as_owner();
+
 -- what a stranger can and cannot see ---------------------------------------
 select tests.as_user(tests.u(3));
 select is((select count(*) from public.discover_ideas()), 2::bigint, 'Discover lists both published dates');
