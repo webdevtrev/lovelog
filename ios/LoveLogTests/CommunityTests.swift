@@ -42,6 +42,15 @@ struct CommunityRuleTests {
         #expect(store.picked == [mine.id])
     }
 
+    @MainActor @Test func editingPublishedPhotosStartsFromWhatIsPublishedAndDropsWhatIsNoLongerCleared() {
+        let me = UUID(), partner = UUID()
+        let mine = MemoryPhoto(id: UUID(), path: "a", authorId: me, url: nil)
+        let other = MemoryPhoto(id: UUID(), path: "b", authorId: me, url: nil)
+        let withdrawn = MemoryPhoto(id: UUID(), path: "c", authorId: partner, url: nil)
+        let published: Set = [mine.id, withdrawn.id, UUID()]
+        #expect(PublishStore.published(published, among: [mine, other, withdrawn], me: me, phonePartner: nil) == [mine.id])
+    }
+
     @MainActor @Test func permissionIsOffToStartAndOnlyForMyOwnPhotosInACouplesMemory() {
         let me = UUID(), partner = UUID(), couple = UUID()
         func memory(coupleId: UUID?) -> Memory {
@@ -112,6 +121,29 @@ struct PhotoConsentDatabaseTests {
         // Not mine to change: the database leaves it alone and the call says so.
         await #expect(throws: (any Error).self) { try await jordan.apis.reviews.setShareable(photoId: theirs.id, false) }
         #expect(try await sam.apis.reviews.photos(reviewIds: [try #require(UUID(uuidString: "20000000-0000-4000-8000-000000000002"))]).first?.shareable == true)
+    }
+
+    @Test func photosOnAPublishedDateCanBeChangedAfterwards() async throws {
+        let jordan = try await session("jordan")
+        let idea = try await jordan.apis.ideas.idea(id: SeedDB.Idea.sunsetHike)
+        let hike = try #require(try await Memory.load([idea], api: jordan.apis.reviews, me: jordan.profile?.id).first)
+        let mine = try #require(hike.photos.first { $0.authorId == SeedDB.Person.jordan })
+
+        // Start from a known state: her photo published (another test may have withdrawn it from the seed's).
+        let store = PublishStore()
+        store.picked = [mine.id]
+        #expect(await store.publish(idea, photos: hike.photos, session: jordan))
+        store.picked = []
+        await store.preselectPublished(idea, photos: hike.photos, session: jordan)
+        #expect(store.picked == [mine.id])
+
+        store.picked = []
+        #expect(await store.publish(idea, photos: hike.photos, session: jordan))
+        #expect(try await jordan.apis.community.sharedPhotos(ideaIds: [idea.id]).isEmpty)
+
+        store.picked = [mine.id]             // put the seed back
+        #expect(await store.publish(idea, photos: hike.photos, session: jordan))
+        #expect(try await jordan.apis.community.sharedPhotos(ideaIds: [idea.id]).count == 1)
     }
 }
 

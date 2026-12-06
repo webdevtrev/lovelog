@@ -35,7 +35,7 @@ struct MemoryDetailView: View {
                         .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                     reflections
                     if !memory.photos.isEmpty { grid }
-                    if showsCommunity { CommunitySection(idea: actions.idea, store: community) { Task { await reload() } } }
+                    if showsCommunity { CommunitySection(idea: actions.idea, store: community, onEditPhotos: memory.photos.isEmpty ? nil : { publishing = true }) { Task { await reload() } } }
                     ErrorLine(error: actions.error)
                 }
                 .padding(Spacing.m)
@@ -62,7 +62,7 @@ struct MemoryDetailView: View {
             }
         }
         .task { await reload() }
-        .sheet(isPresented: $publishing) { PublishView(memory: memory, store: community) { Task { await reload() } } }
+        .sheet(isPresented: $publishing) { PublishView(memory: memory, store: community, isUpdate: actions.idea.isPublished) { Task { await reload() } } }
         .refreshable { await reload() }
         .fullScreenCover(item: $viewing, onDismiss: { Task { await reload() } }) {
             PhotoViewer(photos: memory.photos, index: $0.id, consent: $0.consent, partnerName: partnerName)

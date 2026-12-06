@@ -5,14 +5,16 @@ struct PublishView: View {
     @Environment(\.dismiss) private var dismiss
     let memory: Memory
     let store: PublishStore
+    /// True when the date is already published and only its photos are being changed.
+    var isUpdate = false
     var onPublished: () -> Void
 
     var body: some View {
         VStack(spacing: 0) {
-            SheetHeader(title: "Publish", onCancel: { dismiss() }, id: "publish")
+            SheetHeader(title: isUpdate ? "Photos" : "Publish", onCancel: { dismiss() }, id: "publish")
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.s) {
-                    Text("Share “\(memory.idea.title)” with the community").font(AppFont.section).foregroundStyle(Palette.ink)
+                    Text(isUpdate ? "Choose the photos for “\(memory.idea.title)”" : "Share “\(memory.idea.title)” with the community").font(AppFont.section).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                     Text("Others will see the title, description, place, category, an average rating, your first name and the photos you pick. Your written reviews stay private. You can unpublish at any time.")
                         .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
@@ -33,7 +35,7 @@ struct PublishView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Spacing.m)
             }
-            AppButton(title: "Publish to community", fullWidth: true, id: "publish-confirm") {
+            AppButton(title: isUpdate ? "Save photos" : "Publish to community", fullWidth: true, id: "publish-confirm") {
                 Task {
                     if await store.publish(memory.idea, photos: memory.photos, session: session) { dismiss(); onPublished() }
                 }
@@ -42,7 +44,11 @@ struct PublishView: View {
             .padding(Spacing.m)
         }
         .background(Palette.paper.ignoresSafeArea())
-        .onAppear { store.clearMessage(); store.preselect(memory.photos, me: session.profile?.id) }
+        .task {
+            store.clearMessage()
+            if isUpdate { await store.preselectPublished(memory.idea, photos: memory.photos, session: session) }
+            else { store.preselect(memory.photos, me: session.profile?.id) }
+        }
     }
 
     private func allowed(_ photo: MemoryPhoto) -> Bool {
@@ -76,6 +82,8 @@ struct CommunitySection: View {
     @Environment(SessionStore.self) private var session
     let idea: Idea
     let store: PublishStore
+    /// Opens the photo picker for a date that is already published.
+    var onEditPhotos: (() -> Void)?
     var onChanged: () -> Void
     @State private var confirming = false
 
@@ -100,6 +108,10 @@ struct CommunitySection: View {
                 }
             }
             if let message = store.message { Text(message).font(AppFont.caption).foregroundStyle(Palette.destructive) }
+            if let onEditPhotos, idea.hiddenAt == nil {
+                AppButton(title: "Change photos", kind: .secondary, fullWidth: true, id: "community-edit-photos", action: onEditPhotos)
+                    .disabled(store.isWorking)
+            }
             AppButton(title: "Unpublish from community", kind: .secondary, fullWidth: true, id: "community-unpublish") { confirming = true }
                 .disabled(store.isWorking)
         }
