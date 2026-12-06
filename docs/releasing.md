@@ -19,7 +19,7 @@ Each PR that changes what a person sees adds a line to **Unreleased** in `CHANGE
 scripts/dev/version.sh
 # Version  1.0.0 (build 412, commit count)
 # Commit   abc1234 on main
-# Last tag v0.1.0
+# Last tag none
 ```
 
 ## Check you are testing the right build
