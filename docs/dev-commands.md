@@ -53,6 +53,8 @@ It runs `xcodegen generate`, builds, installs the app, and (with a user name) ha
 
 By hand: open `ios/LoveLog.xcodeproj` in Xcode, pick the **LoveLog-Dev** scheme and a simulator, press Cmd+R. The Dev build reads `ios/Config/Dev.xcconfig`, which is gitignored: copy `ios/Config/Example.xcconfig` to it and fill it in. Never hand-edit the `.xcodeproj`; change `ios/project.yml` and regenerate.
 
+`scripts/dev/version.sh` prints the version, build number and commit this checkout would build (see `docs/releasing.md`).
+
 ## Switching test users: `scripts/dev/as.sh`
 
 Relaunches the **debug** app on the simulator already signed in as a demo person, without rebuilding.
