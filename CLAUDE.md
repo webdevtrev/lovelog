@@ -35,7 +35,7 @@ If something isn't covered, ask Trevor before inventing behavior.
 - Reviews are independent: a partner's review stays hidden until you've saved yours, and ratings are never averaged inside a couple.
 - Partners never share a color. Person colors are rose and teal for now (more may come); gold is never a person color.
 - Primary buttons, links and the active tab use the signed-in person's color. Destructive actions use `#B42318`.
-- Unpairing archives shared history read-only for both; re-pairing reopens it. Nothing is ever split or copied.
+- Unpairing archives shared history read-only and hidden for both; re-pairing reopens it. It is only reachable through Us → Past relationships: nothing else (tabs, widgets, Siri, prompts) ever surfaces it. Nothing is ever split or copied.
 - Community sharing is explicit, per memory, and reversible. Report and block must work wherever community content appears.
 
 ## Architecture rules

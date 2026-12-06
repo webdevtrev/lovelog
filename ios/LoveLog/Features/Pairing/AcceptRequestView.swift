@@ -57,7 +57,7 @@ struct AcceptRequestView: View {
             return "Accept to pick up where you left off: your shared plans, memories, and the reviews you wrote on \(request.other.name)'s phone become yours."
         }
         if let pastDates {
-            return "Your \(pastDates == 1 ? "date" : "\(pastDates) dates") together have been in your archive. Pairing again moves everything back into your shared Plan and Memories. Nothing was deleted."
+            return "Your \(pastDates == 1 ? "date" : "\(pastDates) dates") together \(pastDates == 1 ? "has" : "have") been kept in Past relationships. Pairing again moves everything back into your shared Plan and Memories. Nothing was deleted."
         }
         return "You'll share a Plan from here on, and each review dates on your own. Nothing you've saved is shared until you choose to."
     }

@@ -7,7 +7,7 @@ struct UsView: View {
     @State private var sheet: Sheet?
 
     private enum Sheet: Identifiable {
-        case editProfile, deleteAccount, addOnPhone, dates, share, about
+        case editProfile, deleteAccount, addOnPhone, dates, share, about, past
         case editPartner(Profile), claim(Profile), unpair(Profile)
         case accept(PairRequest)
 
@@ -15,6 +15,7 @@ struct UsView: View {
             switch self {
             case .editProfile: "editProfile"
             case .about: "about"
+            case .past: "past"
             case .deleteAccount: "deleteAccount"
             case .addOnPhone: "addOnPhone"
             case .dates: "dates"
@@ -69,6 +70,7 @@ struct UsView: View {
         switch sheet {
         case .editProfile: EditProfileView()
         case .about: AboutView()
+        case .past: PastRelationshipsView()
         case .deleteAccount: DeleteAccountView()
         case .addOnPhone: PhonePartnerView(store: store)
         case .editPartner(let partner): PhonePartnerView(store: store, partner: partner)
@@ -204,6 +206,7 @@ struct UsView: View {
         if let partner = session.partner, session.couple != nil {
             destructiveLink(partner.isPhoneOnly ? "Remove \(partner.name)" : "Unpair from \(partner.name)", id: "us-unpair") { sheet = .unpair(partner) }
         }
+        if requests.hasPastRelationships { row("Past relationships", id: "us-past") { sheet = .past } }
         row("About & support", id: "us-about") { sheet = .about }
         AppButton(title: "Sign out", kind: .text, id: "us-sign-out") { Task { await session.signOut() } }
         Divider().overlay(Palette.hairline)

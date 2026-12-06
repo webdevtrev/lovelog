@@ -23,6 +23,7 @@ struct UsState: Equatable, Sendable {
     var outgoing: [PairRequest] = []
     /// Lived dates of the current couple.
     var datesLived = 0
+    var hasPastRelationships = false
 }
 
 /// The relationship half of the Us tab, and every call that changes who I'm paired with.
@@ -58,6 +59,7 @@ final class UsStore {
             }
             var next = UsState(incoming: requests.filter { $0.couple.invitedId == me },
                                outgoing: requests.filter { $0.couple.inviterId == me })
+            next.hasPastRelationships = couples.contains { $0.isPast(for: me) }
             if let couple = couples.first(where: { $0.status == .accepted }) {
                 next.datesLived = try await session.apis.ideas.lived(couple: couple.id).count
             }
@@ -108,7 +110,7 @@ final class UsStore {
         }
     }
 
-    /// Unpair, or remove the partner on this phone. History moves to the read-only archive.
+    /// Unpair, or remove the partner on this phone. Shared history is hidden, read-only, under Past relationships.
     func endCouple(session: SessionStore) async -> Bool {
         await act(session) { try await session.apis.pairing.endCouple() }
     }

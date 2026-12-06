@@ -199,7 +199,7 @@ struct PairingFlowTests {
         #expect(ReviewText.visible([theirs, own], me: me, phonePartner: partner).count == 2)
     }
 
-    @Test func unpairingArchivesAndPairingAgainReopens() async throws {
+    @Test func unpairingHidesHistoryAndPairingAgainReopens() async throws {
         let ana = try await newPerson("Ana"), ben = try await newPerson("Ben")
         #expect(await UsStore().respond(try await request(from: ana, to: ben), accept: true, session: ben))
         await ana.refresh()
@@ -215,16 +215,24 @@ struct PairingFlowTests {
 
         #expect(await us.endCouple(session: ana))
         #expect(ana.couple == nil)
-        let archive = ArchiveStore()
-        await archive.load(session: ana)
-        #expect(archive.entries.map(\.id) == [couple] && archive.entries.first?.dates.map(\.id) == [idea.id])
+        let memories = MemoriesStore()
+        await memories.refresh(session: ana, force: true)
+        #expect(memories.state.value?.isEmpty == true)             // hidden outside Past relationships
+        await us.load(session: ana)
+        #expect(us.state.value?.hasPastRelationships == true)
+        let past = PastRelationshipsStore()
+        await past.load(session: ana)
+        #expect(past.state.value?.map(\.id) == [couple])
+        #expect(try await ana.apis.ideas.lived(couple: couple).map(\.id) == [idea.id])
         #expect(ana.person(try #require(ben.profile?.id))?.name == "Ben")
         await #expect(throws: AppError.notAllowed) { try await ana.apis.ideas.complete(id: idea.id) }
 
         #expect(await UsStore().respond(try await request(from: ben, to: ana), accept: true, session: ana))
         #expect(ana.couple?.id == couple)
-        await archive.load(session: ana)
-        #expect(archive.entries.isEmpty)
+        await past.load(session: ana)
+        #expect(past.state.value?.isEmpty == true)
+        await us.load(session: ana)
+        #expect(us.state.value?.hasPastRelationships == false)
     }
 
     @Test func eitherPartnerCanCompleteAndBothAreAskedToReview() async throws {
