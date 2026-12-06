@@ -1,0 +1,60 @@
+# Surprise date: Jordan keeps a new idea from Sam, then reveals it.
+# Needs a fresh `supabase db reset`.
+appId: webdevtrev.Lovelog
+---
+- launchApp:
+    clearState: true
+    arguments:
+      uiTestUser: jordan
+- extendedWaitUntil:
+    visible: "Plan"
+    timeout: 15000
+- tapOn: "Plan"
+- extendedWaitUntil:
+    visible: "Dinner at the pasta place.*"
+    timeout: 10000
+- tapOn:
+    id: plan-add
+- tapOn:
+    id: idea-editor-title
+- inputText: "Hot air balloon"
+- pressKey: Enter
+- scrollUntilVisible:
+    element:
+      id: idea-editor-surprise
+# The switch sits at the trailing edge of its row.
+- tapOn:
+    id: idea-editor-surprise
+    point: "90%,50%"
+- takeScreenshot: surprise-editor
+- tapOn:
+    id: idea-editor-action
+- extendedWaitUntil:
+    visible: "Hot air balloon.*"
+    timeout: 10000
+- takeScreenshot: surprise-plan
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: sam, DO: assertCannotSee, ARG: Hot air balloon }
+- tapOn: "Hot air balloon.*"
+- extendedWaitUntil:
+    visible:
+      id: idea-reveal
+    timeout: 10000
+- takeScreenshot: surprise-detail
+- tapOn:
+    id: idea-reveal
+- extendedWaitUntil:
+    visible: ".*can't be made a surprise again.*"
+    timeout: 5000
+- waitForAnimationToEnd
+- takeScreenshot: surprise-reveal-confirm
+- tapOn: "Reveal"
+- extendedWaitUntil:
+    notVisible:
+      id: idea-surprise-note
+    timeout: 10000
+- takeScreenshot: surprise-revealed
+- runScript:
+    file: ../partner/partner.js
+    env: { WHO: sam, DO: assertSees, ARG: Hot air balloon }

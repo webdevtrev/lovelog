@@ -9,6 +9,7 @@ struct IdeaDetailView: View {
     @State private var reviewing = false
     @State private var reviewingAsPartner: Profile?
     @State private var confirmingDelete = false
+    @State private var confirmingReveal = false
     @State private var day = Date.now
     @State private var calendarMessage: String?
 
@@ -17,6 +18,8 @@ struct IdeaDetailView: View {
     private var idea: Idea { store.idea }
     private var me: UUID? { session.profile?.id }
     private var canEdit: Bool { store.canEdit(me: me, couple: session.couple?.id) }
+    private var isSurprise: Bool { idea.visibility == .private }
+    private var partnerName: String { session.partner?.name ?? "Your partner" }
 
     var body: some View {
         ScrollView {
@@ -25,6 +28,7 @@ struct IdeaDetailView: View {
                 if let details = idea.description {
                     Text(details).font(AppFont.body).foregroundStyle(Palette.ink).padding(.top, Spacing.xxs)
                 }
+                if isSurprise { surpriseSection }
                 if idea.status == .completed { reviewSection }
                 ErrorLine(error: store.error)
                 if store.canDelete(me: me, couple: session.couple?.id) {
@@ -62,6 +66,12 @@ struct IdeaDetailView: View {
         } message: {
             Text(deleteWarning)
         }
+        .confirmationDialog("Reveal “\(idea.title)”?", isPresented: $confirmingReveal, titleVisibility: .visible) {
+            Button("Reveal") { Task { await store.reveal(session: session) } }
+                .accessibilityIdentifier("idea-reveal-confirm")
+        } message: {
+            Text("\(partnerName) will see it in Plan. It can't be made a surprise again.")
+        }
         .onChange(of: store.isDeleted) { if store.isDeleted { dismiss() } }
     }
 
@@ -71,13 +81,14 @@ struct IdeaDetailView: View {
             return shared ? "This removes the memory for both of you, including both reviews and all photos. It can't be undone."
                           : "This removes the memory, your review and its photos. It can't be undone."
         }
-        return shared ? "It disappears from both of your plans. It can't be undone." : "It can't be undone."
+        return shared && !isSurprise ? "It disappears from both of your plans. It can't be undone." : "It can't be undone."
     }
 
     @ViewBuilder private var header: some View {
         HStack(spacing: Spacing.xs) {
             IdeaText.statusBadge(idea)
             if let category = idea.category { Badge(text: category, style: .category(category)) }
+            if isSurprise { Badge.surprise }
         }
         Text(idea.title).font(AppFont.display).foregroundStyle(Palette.ink)
             .accessibilityAddTraits(.isHeader).accessibilityIdentifier("idea-title")
@@ -92,6 +103,23 @@ struct IdeaDetailView: View {
         }
     }
 
+    @ViewBuilder private var surpriseSection: some View {
+        Text("Only you can see this.")
+            .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
+            .padding(.top, Spacing.xs)
+            .accessibilityIdentifier("idea-surprise-note")
+        if canEdit {
+            AppButton(title: "Reveal now", kind: .secondary, fullWidth: true, id: "idea-reveal") { confirmingReveal = true }
+                .disabled(store.isWorking)
+        }
+    }
+
+    private var actionsNote: String {
+        if idea.coupleId == nil { return "Marks it done and adds it to your Review tab. Works even if it wasn't on the calendar." }
+        if isSurprise { return "Marks it done, reveals it to \(session.partner?.name ?? "your partner") and adds it to your Review tabs." }
+        return "Marks it done for both of you and adds it to your Review tabs. Works even if it wasn't on the calendar."
+    }
+
     private var actions: some View {
         VStack(spacing: Spacing.xs) {
             AppButton(title: "We did this", fullWidth: true, id: "idea-we-did-this") {
@@ -103,13 +131,17 @@ struct IdeaDetailView: View {
                 AppButton(title: "Add to Calendar", kind: .secondary, fullWidth: true, id: "idea-add-calendar") {
                     Task { calendarMessage = Self.message(for: await CalendarWriter.add(entry)) }
                 }
+                if isSurprise {
+                    Text("If you share that calendar, \(session.partner?.name ?? "your partner") could see it there.")
+                        .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.center)
+                        .accessibilityIdentifier("idea-calendar-warning")
+                }
                 if let calendarMessage {
                     Text(calendarMessage).font(AppFont.caption).foregroundStyle(Palette.inkSoft)
                         .accessibilityIdentifier("idea-calendar-message")
                 }
             }
-            Text(idea.coupleId == nil ? "Marks it done and adds it to your Review tab. Works even if it wasn't on the calendar."
-                                      : "Marks it done for both of you and adds it to your Review tabs. Works even if it wasn't on the calendar.")
+            Text(actionsNote)
                 .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.center)
         }
         .padding(Spacing.m)

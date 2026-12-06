@@ -187,6 +187,13 @@ struct IdeasAPI: Sendable {
         }
     }
 
+    /// Shows a surprise to the partner. One-way: the database refuses to hide a shared idea again.
+    func reveal(id: UUID) async throws {
+        try await client.perform {
+            _ = try await client.from("ideas").update(IdeaUpdate(visibility: .shared)).eq("id", value: id.uuidString).execute()
+        }
+    }
+
     func ideas(ids: [UUID]) async throws -> [Idea] {
         try await client.perform { try await client.from("ideas").select().in("id", values: ids.map(\.uuidString)).execute().value }
     }
