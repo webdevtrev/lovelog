@@ -86,7 +86,7 @@ struct PhotoViewer: View {
                     .accessibilityIdentifier("photo-share-note")
             }
             .padding(Spacing.m)
-            .background(.black.opacity(0.65), in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            .background(.black.opacity(0.9), in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
             .padding(Spacing.m)
         }
     }
