@@ -16,7 +16,8 @@ struct MemoryDetailView: View {
         _actions = State(initialValue: IdeaDetailStore(idea: memory.idea))
     }
 
-    private struct ViewerStart: Identifiable { let id: Int }
+    /// The permission store travels with the item: a separate @State is not yet set when the cover builds its content.
+    private struct ViewerStart: Identifiable { let id: Int; var consent: PhotoConsentStore? }
 
     var body: some View {
         ScrollView {
@@ -63,7 +64,9 @@ struct MemoryDetailView: View {
         .task { await reload() }
         .sheet(isPresented: $publishing) { PublishView(memory: memory, store: community) { Task { await reload() } } }
         .refreshable { await reload() }
-        .fullScreenCover(item: $viewing) { PhotoViewer(photos: memory.photos, index: $0.id) }
+        .fullScreenCover(item: $viewing, onDismiss: { Task { await reload() } }) {
+            PhotoViewer(photos: memory.photos, index: $0.id, consent: $0.consent, partnerName: partnerName)
+        }
         .confirmationDialog("Delete “\(memory.idea.title)”?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) { Task { await actions.delete(session: session) } }
         } message: {
@@ -71,6 +74,17 @@ struct MemoryDetailView: View {
                  : "This removes the memory for both of you, including both reviews and all photos. It can't be undone.")
         }
         .onChange(of: actions.isDeleted) { if actions.isDeleted { dismiss() } }
+    }
+
+    private var partnerName: String {
+        memory.idea.coupleId == session.couple?.id ? session.partner?.name ?? "your partner" : "your former partner"
+    }
+
+    /// Opens a photo full screen. The permission switch is only there when this memory's photos could be published by a partner.
+    private func open(_ index: Int) {
+        let editable = AppConfig.communityEnabled
+            ? PhotoConsentStore.editableIDs(memory, me: session.profile?.id, currentCouple: session.couple?.id, partner: session.partner) : []
+        viewing = ViewerStart(id: index, consent: editable.isEmpty ? nil : PhotoConsentStore(photos: memory.photos, editable: editable))
     }
 
     private var iReviewed: Bool { memory.reviews.contains { $0.authorId == session.profile?.id } }
@@ -96,7 +110,7 @@ struct MemoryDetailView: View {
     private var hero: some View {
         TabView(selection: $page) {
             ForEach(Array(memory.photos.enumerated()), id: \.element.id) { index, photo in
-                Button { viewing = ViewerStart(id: index) } label: {
+                Button { open(index) } label: {
                     RemotePhoto(photo: photo, tint: MemoryText.color(photo.authorId, session: session).tint)
                 }
                 .buttonStyle(.plain)
@@ -154,7 +168,7 @@ struct MemoryDetailView: View {
         FieldLabel(text: "Photos").padding(.top, Spacing.xs)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Spacing.xs), count: 3), spacing: Spacing.xs) {
             ForEach(Array(memory.photos.enumerated()), id: \.element.id) { index, photo in
-                Button { viewing = ViewerStart(id: index) } label: {
+                Button { open(index) } label: {
                     RemotePhoto(photo: photo, tint: MemoryText.color(photo.authorId, session: session).tint)
                         .aspectRatio(1, contentMode: .fit)
                         .clipShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))

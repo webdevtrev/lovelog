@@ -5,7 +5,7 @@
 //       file: ../partner/partner.js
 //       env: { WHO: casey, DO: invite, ARG: riley }
 //
-// DO: color <rose|teal> · invite <handle> · accept [keep-color] · assertSees <idea title> · assertCannotSee <idea title>
+// DO: color <rose|teal> · invite <handle> · accept [keep-color] · assertSees <idea title> · assertCannotSee <idea title> · assertShareable <photo id>:<true|false>
 // Needs `-e SUPABASE_ANON_KEY=...` on the `maestro test` command line. Local stack only.
 var url = typeof SUPABASE_URL === 'undefined' ? 'http://127.0.0.1:54321' : SUPABASE_URL
 if (url.indexOf('supabase.co') !== -1) throw new Error('Refusing to run against a hosted project.')
@@ -46,6 +46,10 @@ if (DO === 'color') {
 } else if (DO === 'assertSees' || DO === 'assertCannotSee') {
   var rows = request('GET', '/rest/v1/ideas?title=eq.' + encodeURIComponent(argument) + '&select=id')
   if ((rows.length > 0) !== (DO === 'assertSees')) throw new Error(WHO + ' ' + DO + ' "' + argument + '" failed')
+} else if (DO === 'assertShareable') {
+  var parts = argument.split(':')
+  var photos = request('GET', '/rest/v1/review_photos?id=eq.' + parts[0] + '&select=shareable')
+  if (photos.length !== 1 || String(photos[0].shareable) !== parts[1]) throw new Error('photo ' + parts[0] + ' shareable is not ' + parts[1])
 } else {
   throw new Error('unknown command ' + DO)
 }
