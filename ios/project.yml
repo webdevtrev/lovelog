@@ -92,6 +92,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # iPhone only. XcodeGen's per-target default is iPhone + iPad, which beats the project-level value and makes
+        # App Store Connect demand all four iPad orientations (upload error 90474).
+        TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
       configs:
         Debug-Dev:
@@ -116,6 +119,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: webdevtrev.Lovelog.widgets
+        TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
   LoveLogTests:
     type: bundle.unit-test
