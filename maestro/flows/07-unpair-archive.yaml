@@ -1,4 +1,4 @@
-# Flow 7: unpair, the archive is read-only, pair again and history reopens.
+# Flow 7: unpair, history is hidden but readable under Us -> Past relationships, pair again and it reopens.
 appId: webdevtrev.Lovelog
 ---
 - launchApp:
@@ -40,11 +40,28 @@ appId: webdevtrev.Lovelog
     visible:
       id: pair-search
     timeout: 10000
+# Nothing from the past couple shows up on its own.
 - tapOn: "Memories"
+- extendedWaitUntil:
+    visible:
+      id: memories-empty
+    timeout: 10000
+- assertNotVisible: "Pottery class.*"
+- assertNotVisible:
+    id: archive-row
+- takeScreenshot: memories-after-unpair
+- tapOn: "Us"
 - scrollUntilVisible:
     element:
+      id: us-past
+- takeScreenshot: us-past-row
+- tapOn:
+    id: us-past
+- extendedWaitUntil:
+    visible:
       id: archive-row
-- takeScreenshot: memories-after-unpair
+    timeout: 10000
+- takeScreenshot: past-relationships
 - tapOn:
     id: archive-row
 - extendedWaitUntil:
@@ -93,3 +110,6 @@ appId: webdevtrev.Lovelog
 - assertNotVisible:
     id: archive-row
 - takeScreenshot: reopened
+- tapOn: "Us"
+- assertNotVisible:
+    id: us-past

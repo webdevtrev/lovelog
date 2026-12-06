@@ -4,6 +4,8 @@ Before building or changing a screen, open its PNG in `screens/` and match it. F
 
 The plan and `docs/data-model.md` win where a mockup differs. Example: the plan's decisions on colors, review gating and archives were made after some screens were drawn.
 
+Out of date since #20: the Memories mockup and the unpair sheet show an archive in Memories. A past couple's dates are now hidden and only reachable through Us → Past relationships.
+
 Mockups show three groups of people:
 - **Jordan (rose) & Sam (teal):** a paired couple.
 - **Riley (rose):** solo.

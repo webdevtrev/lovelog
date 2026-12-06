@@ -27,6 +27,8 @@ struct MainTabView: View {
     }
 
     private var tabs: some View {
+        // Plan, Review and Memories start over when the couple changes: nothing from a past one may linger,
+        // not a cached list and not an open screen.
         TabView(selection: $selection) {
             if AppConfig.communityEnabled {
                 Tab("Discover", systemImage: "safari", value: AppTab.discover) {
@@ -34,15 +36,15 @@ struct MainTabView: View {
                 }
             }
             Tab("Plan", systemImage: "calendar", value: AppTab.plan) {
-                PlanView()
+                PlanView().id(session.couple?.id)
             }
             Tab("Review", systemImage: "star", value: AppTab.review) {
-                ReviewView()
+                ReviewView().id(session.couple?.id)
             }
             .badge(reviewDot.showsDot ? Text(" ") : nil)
             .accessibilityValue(reviewDot.showsDot ? "Reviews waiting" : "")
             Tab("Memories", systemImage: "photo.on.rectangle", value: AppTab.memories) {
-                MemoriesView()
+                MemoriesView().id(session.couple?.id)
             }
             Tab("Us", systemImage: "heart", value: AppTab.us) {
                 UsView()

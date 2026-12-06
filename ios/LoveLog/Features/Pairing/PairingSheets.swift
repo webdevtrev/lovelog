@@ -168,10 +168,10 @@ struct UnpairView: View {
             VStack(spacing: Spacing.s) {
                 Text(onPhone ? "Remove \(partner.name)?" : "Unpair from \(partner.name)?").font(AppFont.section)
                     .foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
-                Text("Nothing is deleted. Your \(lived == 1 ? "shared date moves" : "\(lived) shared dates move") to an archive, read-only.")
+                Text("Nothing is deleted. Your \(lived == 1 ? "shared date moves" : "\(lived) shared dates move") out of sight, read-only.")
                     .font(AppFont.caption).foregroundStyle(Palette.inkSoft).multilineTextAlignment(.center)
                 VStack(alignment: .leading, spacing: Spacing.s) {
-                    Text("Shared dates and their reviews stay viewable in Memories → Archive")
+                    Text("Shared dates and their reviews are hidden. You can open them in Us → Past relationships")
                     Divider()
                     Text("Your solo ideas and new plans are yours alone again")
                     Divider()

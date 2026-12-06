@@ -178,7 +178,7 @@ Ten phases to the App Store plus one after launch, built in order; each ends wit
 - [x] **P3.6 Hand-off review.** After my review saves, "Morgan's turn?" sheet → composer in Morgan's color writing `author_id = Morgan`; "written on Riley's phone" label wherever shown.
 - [x] **P3.7 Claim.** "Find Morgan on Love Log" sends the request with `claims_placeholder`; Morgan's accept screen explains the sync.
 - [x] **P3.8 Relationship dates** + derived stage on Us.
-- [x] **P3.9 Unpair, Archive, re-pair.** `end_couple`; Memories → Archive (read-only); re-pair reopens history.
+- [x] **P3.9 Unpair, Archive, re-pair.** `end_couple`; shared history is hidden, readable only through Us → Past relationships (#20); re-pair reopens it.
 
 **Done when:** Maestro flows 3 (pairing + color clash), 4 (share past ideas), 5 (phone-only partner + claim) and 7 (unpair, archive, re-pair) pass, with the partner played by `maestro/partner`.
 
@@ -213,7 +213,7 @@ See **Admin site** below; also deploy `purge-photos`, the Vault secrets and the 
 
 - [ ] **P7.1 App Group snapshot.** After each refresh the app writes a small JSON file (next planned date, recent memories with one cached photo each) to the App Group, then reloads widget timelines; widgets and Siri answers read it without touching Supabase.
 - [ ] **P7.2 "Next date" widget** (small, medium): title, day and place of the next scheduled idea, or "Nothing planned" opening Plan. No countdowns or nudges.
-- [ ] **P7.3 "On this day" widget** (medium, large): a memory from a year ago with its photo and both ratings, falling back to a random memory; configurable through App Intents (current couple or Archive).
+- [ ] **P7.3 "On this day" widget** (medium, large): a memory from a year ago with its photo and both ratings, falling back to a random memory; current couple or solo only, never a past couple's (#20).
 - [ ] **P7.4 "Add a date idea"** App Intent; Siri asks for a title if missing; saves to my couple or solo list.
 - [ ] **P7.5 "We did it"** App Intent; planned ideas exposed as App Entities so Siri asks which; runs `complete_idea`, leaving the review for the app.
 - [ ] **P7.6 "What's our next date?"** answered from the snapshot.
@@ -292,7 +292,7 @@ The database carries the product rules, so pgTAP carries the most weight; Maestr
 4. Share past ideas after pairing.
 5. Partner on this phone: hand-off review, then the partner claims the profile via script.
 6. Review gating: partner's review hidden until mine is saved.
-7. Unpair → Archive is read-only → re-pair reopens history.
+7. Unpair → history hidden, read-only under Us → Past relationships → re-pair reopens it.
 8. Publish → appears in Discover for a stranger → stranger adds it to their plans.
 9. Report and block; the third report hides it.
 10. Delete account; the partner's history stays.
