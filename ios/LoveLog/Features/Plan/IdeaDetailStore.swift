@@ -49,6 +49,15 @@ final class IdeaDetailStore {
         }
     }
 
+    /// Lets my partner see a surprise before we've lived it.
+    func reveal(session: SessionStore) async {
+        await work {
+            try await session.apis.ideas.reveal(id: idea.id)
+            session.changes.invalidate(.plan)
+            await load(session: session)
+        }
+    }
+
     func delete(session: SessionStore) async {
         await work {
             try await session.apis.ideas.delete(id: idea.id)

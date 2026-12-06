@@ -74,6 +74,13 @@ final class SessionStore {
     /// The partner when they live "on this phone".
     var offlinePartner: Profile? { partner?.managedBy != nil && partner?.managedBy == profile?.id ? partner : nil }
 
+    /// The partner an idea can be kept a surprise from: one with their own account. Solo there's nobody to
+    /// surprise, and a partner "on this phone" shares the screen.
+    var surprisePartner: Profile? {
+        guard couple != nil, let partner, !partner.isPhoneOnly else { return nil }
+        return partner
+    }
+
     /// Looks up me or my partner by id, so colors and names always come from profiles.
     func person(_ id: UUID) -> Profile? { [profile, partner].compactMap { $0 }.first { $0.id == id } ?? others[id] }
 

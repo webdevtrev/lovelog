@@ -10,6 +10,8 @@ final class IdeaEditorStore {
     var place: PickedPlace?
     var hasDate: Bool
     var date: Date
+    /// New ideas only: hidden from my partner until I reveal it or we live it.
+    var isSurprise = false
     private(set) var categories: [IdeaCategory] = []
     private(set) var isSaving = false
     private(set) var error: AppError?
@@ -47,7 +49,8 @@ final class IdeaEditorStore {
     /// A new idea goes to my couple when I have one, otherwise it's solo.
     func newIdea(creator: UUID, couple: UUID?) -> NewIdea {
         NewIdea(creatorId: creator, coupleId: couple, title: trimmedTitle, description: trimmedDetails, category: category,
-                placeName: place?.name, address: place?.address, location: place?.location, scheduledAt: hasDate ? date : nil)
+                placeName: place?.name, address: place?.address, location: place?.location, scheduledAt: hasDate ? date : nil,
+                visibility: isSurprise && couple != nil ? .private : .shared)
     }
 
     var edit: IdeaEdit {

@@ -88,6 +88,7 @@ struct IdeaSummaryCard: View {
                                         name: session.person(idea.creatorId)?.name),
                  badge: IdeaText.statusBadge(idea),
                  secondBadge: idea.category.map { Badge(text: $0, style: .category($0)) },
+                 isSurprise: idea.visibility == .private,
                  creatorColor: PersonColor.named(session.person(idea.creatorId)?.color ?? "", palette: session.palette),
                  id: "idea-card-\(idea.id.uuidString.lowercased())")
     }

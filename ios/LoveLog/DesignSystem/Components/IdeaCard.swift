@@ -7,6 +7,7 @@ struct IdeaCard: View {
     let meta: String
     let badge: Badge
     var secondBadge: Badge?
+    var isSurprise = false
     let creatorColor: PersonColor
     /// Shown under the meta line: the signed-in person's rating, or empty stars while a review is owed.
     var rating: ShowRating = .none
@@ -18,14 +19,19 @@ struct IdeaCard: View {
         case owed
     }
 
+    @ViewBuilder private var badges: some View {
+        badge
+        if let secondBadge { secondBadge }
+        if isSurprise { Badge.surprise }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             creatorColor.color.frame(height: 3)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                if let secondBadge {
-                    HStack(spacing: Spacing.xs) { badge; secondBadge }
-                } else {
-                    badge
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Spacing.xs) { badges }
+                    VStack(alignment: .leading, spacing: Spacing.xxs) { badges }
                 }
                 Text(title)
                     .font(AppFont.cardTitle)

@@ -39,6 +39,8 @@ struct IdeaEditorView: View {
                     FieldLabel(text: "Date · optional")
                     dateField
 
+                    if store.editing == nil, let partner = session.surprisePartner { surpriseToggle(partner.name) }
+
                     ErrorLine(error: store.error)
                     AppButton(title: "Save idea", fullWidth: true, id: "idea-editor-save", action: save)
                         .disabled(!store.canSave)
@@ -51,6 +53,21 @@ struct IdeaEditorView: View {
         .background(Palette.paper)
         .task { await store.loadCategories(session.apis.profiles) }
         .sheet(isPresented: $pickingPlace) { PlacePickerView { store.place = $0 } }
+    }
+
+    private func surpriseToggle(_ name: String) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Toggle(isOn: $store.isSurprise) {
+                Label("Keep it a surprise", systemImage: "gift").font(AppFont.body).foregroundStyle(Palette.ink)
+            }
+            .tint(session.personColor.color)
+            .fieldStyle()
+            .accessibilityLabel("Keep it a surprise")
+            .accessibilityIdentifier("idea-editor-surprise")
+            Text("\(name) won't see it until you reveal it or mark it done.")
+                .font(AppFont.caption).foregroundStyle(Palette.inkSoft)
+        }
+        .padding(.top, Spacing.xs)
     }
 
     private var categoryPicker: some View {

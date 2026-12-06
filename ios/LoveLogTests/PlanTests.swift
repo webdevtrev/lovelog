@@ -43,6 +43,15 @@ struct IdeaEditorRuleTests {
         #expect(store.newIdea(creator: me, couple: nil).coupleId == nil)
     }
 
+    @Test func aSurpriseNeedsSomeoneToSurprise() {
+        let store = IdeaEditorStore()
+        store.title = "Weekend away"
+        #expect(store.newIdea(creator: UUID(), couple: UUID()).visibility == .shared)
+        store.isSurprise = true
+        #expect(store.newIdea(creator: UUID(), couple: UUID()).visibility == .private)
+        #expect(store.newIdea(creator: UUID(), couple: nil).visibility == .shared)
+    }
+
     @Test func clearingAFieldWritesNull() throws {
         let data = try JSONEncoder().encode(IdeaEdit(title: "T"))
         let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -75,6 +84,30 @@ struct PlanDatabaseTests {
         #expect(ids.isSuperset(of: [SeedDB.Idea.pastaDinner, SeedDB.Idea.kayak, SeedDB.Idea.sunsetHike]))
         #expect(!ids.contains(SeedDB.Idea.caseyCrawl))          // readable because published, but not mine
         #expect(!ids.contains(SeedDB.Idea.rileyMarket))
+    }
+
+    @Test func onlyAPartnerWithTheirOwnAccountCanBeSurprised() async throws {
+        #expect(try await session("jordan").surprisePartner?.id == SeedDB.Person.sam)
+        #expect(try await session("riley").surprisePartner == nil)          // solo
+        #expect(try await session("dana").surprisePartner == nil)           // Morgan lives on Dana's phone
+    }
+
+    @Test func aSurpriseStaysHiddenUntilRevealed() async throws {
+        let jordan = try await session("jordan"), sam = try await session("sam")
+        let editor = IdeaEditorStore()
+        editor.title = "Surprise test"
+        editor.isSurprise = true
+        let saved = try #require(await editor.save(session: jordan))
+        #expect(saved.visibility == .private)
+        await #expect(throws: (any Error).self) { try await sam.apis.ideas.idea(id: saved.id) }
+
+        let detail = IdeaDetailStore(idea: saved)
+        await detail.reveal(session: jordan)
+        #expect(detail.error == nil && detail.idea.visibility == .shared)
+        #expect(try await sam.apis.ideas.idea(id: saved.id).title == "Surprise test")
+
+        await detail.delete(session: jordan)
+        #expect(detail.isDeleted)
     }
 
     @Test func savingAnIdeaPutsItInTheRightPlanAndEditingCanClearFields() async throws {
