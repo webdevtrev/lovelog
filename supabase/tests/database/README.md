@@ -14,6 +14,7 @@ On this machine the Docker socket is OrbStack's: `export DOCKER_HOST=unix://$HOM
 | --- | --- |
 | `pairing` | add_offline_partner, send/cancel/respond, color clash, claim, re-pair, end_couple, colors, relationship dates |
 | `ideas_rls` | who reads/inserts/edits/deletes ideas, complete_idea, share_idea_with_partner, the read-only archive |
+| `surprise_ideas` | a surprise starts private and can be revealed; a shared idea can never be hidden |
 | `reviews` | the four reviewed/not-reviewed combinations, review writes, phone-only partner reviews, pending_reviews |
 | `community` | publish/unpublish, Discover (nearest, radius, paging), stats, add_to_my_plans, reports + auto-hide, block |
 | `moderation` | admin RPCs, restore/remove, suspension, purge backlog, admin-only access |

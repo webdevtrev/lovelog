@@ -40,6 +40,19 @@ curl -s -o /dev/null -w '%{http_code}' -H "apikey: $KEY" -H 'Content-Type: appli
 
 (Use `rashmi@` instead of `jordan@` if you have run `as.sh` since the last reset; see below.)
 
+## Building the app: `scripts/dev/build.sh`
+
+```sh
+scripts/dev/build.sh            # generate the project, build LoveLog-Dev, install on the simulator
+scripts/dev/build.sh rashmi     # the same, then start the local backend and launch as Rashmi
+SIM_NAME="iPhone 17" scripts/dev/build.sh    # a different simulator
+NO_GEN=1 scripts/dev/build.sh                # skip `xcodegen generate`
+```
+
+It runs `xcodegen generate`, builds, installs the app, and (with a user name) hands off to `as.sh`, which starts OrbStack and Supabase if needed. A build failure prints the compiler errors and the log path.
+
+By hand: open `ios/LoveLog.xcodeproj` in Xcode, pick the **LoveLog-Dev** scheme and a simulator, press Cmd+R. The Dev build reads `ios/Config/Dev.xcconfig`, which is gitignored: copy `ios/Config/Example.xcconfig` to it and fill it in. Never hand-edit the `.xcodeproj`; change `ios/project.yml` and regenerate.
+
 ## Switching test users: `scripts/dev/as.sh`
 
 Relaunches the **debug** app on the simulator already signed in as a demo person, without rebuilding.

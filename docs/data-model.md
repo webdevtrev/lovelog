@@ -94,7 +94,7 @@ erDiagram
 | Web admin moderation | `admins` table + `admin_report_queue()`, `admin_moderate_idea(idea, 'restore' or 'remove')`, `admin_set_suspended()`; every action logged in `moderation_actions` |
 | Removed ideas stay removed | `remove` unpublishes and keeps `hidden_at`; `publish_idea()` refuses hidden ideas and suspended users |
 | Account deletion keeps a partner's memories | `delete_my_account()`: if another real account is in the couple, the couple ends and the person becomes a tombstone (name only, visible to the former partner); if they're the last account, that couple's ideas, reviews and photos are deleted |
-| Private idea ("surprise date") | `ideas.visibility = 'private'`: only the creator can read, edit, delete or complete it; completing it sets `shared`, and a lived idea can't be private (`idea_private_only_while_planned`) |
+| Private idea ("surprise date") | `ideas.visibility = 'private'`: only the creator can read, edit, delete or complete it; completing it sets `shared`, and a lived idea can't be private (`idea_private_only_while_planned`); it can only start private, and once shared it can't be hidden again (trigger `ideas_surprise_only_at_creation`) |
 | One active partner at a time (database level) | trigger `couples_one_active_per_person` refuses a second accepted couple for either person |
 | Pairing search | `search_profiles(query)`: handle prefix only, 2+ characters, 10 results; hides yourself, suspended, archived, deleted and people who blocked you |
 | Handle check | `handle_available(handle)`: format + case-insensitive uniqueness, your own handle counts as available |

@@ -2,6 +2,9 @@ import SwiftUI
 
 /// Status reads through badge text, never through card color alone.
 struct Badge: View {
+    /// Only its creator ever sees this one.
+    static let surprise = Badge(text: "Surprise", style: .lived, systemImage: "gift")
+
     enum Style: Equatable {
         /// "planned": a teal wash.
         case planned
@@ -19,15 +22,20 @@ struct Badge: View {
 
     let text: String
     var style: Style = .planned
+    var systemImage: String?
 
     var body: some View {
-        Text(text)
+        HStack(spacing: Spacing.xxs) {
+            if let systemImage { Image(systemName: systemImage).accessibilityHidden(true) }
+            Text(text)
+        }
             .font(style == .date ? AppFont.data : AppFont.badge)
             .foregroundStyle(foreground)
             .padding(.horizontal, Spacing.xs + 2)
             .padding(.vertical, Spacing.xxs)
             .background(background, in: Capsule())
             .overlay { if style == .date { Capsule(style: .circular).strokeBorder(Palette.hairline, lineWidth: 1) } }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(text)
     }
 
