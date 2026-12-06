@@ -1,11 +1,16 @@
 # Dev commands: Supabase and the test-user switcher
 
 Everything here runs against the **local** stack. Never point any of it at the hosted project (see "Never" in `CLAUDE.md`).
-Run commands from the repo root. On this machine Docker is OrbStack, so if `supabase` can't find Docker:
+Run commands from the repo root. On this machine Docker is OrbStack, and its `docker` command is not on the default PATH, so
+`supabase start` fails with "docker: command not found" until you set **both** of these in the terminal (they last for that
+terminal window only; put them in `~/.zshrc` to make them permanent). OrbStack must be running (`open -a OrbStack`).
 
 ```sh
+export PATH="$HOME/.orbstack/bin:$PATH"
 export DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock
 ```
+
+`scripts/dev/as.sh` sets these itself and starts OrbStack and Supabase if needed, so `as.sh` is the easiest way to bring the stack up.
 
 ## Supabase CLI (version pinned in `.github/workflows/ci.yml`)
 
