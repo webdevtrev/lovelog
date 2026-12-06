@@ -85,7 +85,7 @@ erDiagram
 | Needs review is computed | `pending_reviews` view (includes offline partner, excludes archive) |
 | Partner's review hidden until yours is saved | reviews SELECT policy via `has_reviewed()` |
 | But you can see that they've reviewed | `reviewed_by(ideas)` (0008): who has reviewed, nothing else; participants only, archive included |
-| Publish with photos from either review | `publish_idea(idea, photo_ids)`; `idea_shared_photos` |
+| Publish with photos from either review; calling it again changes the photos and keeps the original published time and sharer | `publish_idea(idea, photo_ids)`; `idea_shared_photos` |
 | Community stats (adds, completed, views, avg) | `community_stats()`; avg spans original + copies |
 | Discover list/map, nearest sort, category | `discover_ideas(near, radius, limit, offset, category)`; GiST index on published locations; your own couple's dates (current or past) are left out (0009) |
 | Report + block (App Review 1.2) | `reports`, `blocks`, `block_idea_owners()`; blocked owners vanish from feed, map, detail and photos |
